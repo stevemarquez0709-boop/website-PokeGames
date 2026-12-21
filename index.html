@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PokeGames Store</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101010;
+  color: white;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #191919;
+  border-bottom: 1px solid #b99b50;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #e8c66b;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: linear-gradient(135deg, #252016, #101010);
+}
+
+.hero h1 {
+  font-size: 42px;
+  color: #e8c66b;
+}
+
+.hero p { color: #ccc; }
+
+.btn {
+  display: inline-block;
+  background: #d7b45b;
+  color: #111;
+  padding: 13px 24px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+section { padding: 45px 7%; }
+
+h2 { color: #e8c66b; }
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #202020;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #39332a;
+  text-align: center;
+}
+
+.symbol { font-size: 55px; }
+
+.card p { color: #bbb; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #191919;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">POKEGAMES STORE</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#produk">Produk</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Welcome to PokeGames Store!</h1>
+  <p>Your Destination for Pokémon TCG Collection.</p>
+  <p>Koleksi kartu Pokémon favoritmu ada di sini!</p>
+  <a href="#produk" class="btn">Lihat Produk</a>
+</div>
+
+<section id="produk">
+  <h2>Our Products</h2>
+
+  <div class="products">
+
+    <div class="card">
+      <div class="symbol">⚡</div>
+      <h3>Pokémon Cards</h3>
+      <p>Koleksi kartu Pokémon pilihan.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🎴</div>
+      <h3>Booster Pack</h3>
+      <p>Berbagai pilihan booster pack.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">💎</div>
+      <h3>Rare Cards</h3>
+      <p>Kartu spesial untuk kolektor.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📦</div>
+      <h3>Booster Box</h3>
+      <p>Koleksi booster box Pokémon.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="kontak">
+  <h2>Contact Us</h2>
+  <p>Tertarik dengan produk kami?</p>
+  <p>Hubungi admin PokeGames Store untuk informasi dan pemesanan.</p>
+</section>
+
+<footer>
+  © 2026 PokeGames Store. All Rights Reserved.
+</footer>
+
+</body>
+</html>
