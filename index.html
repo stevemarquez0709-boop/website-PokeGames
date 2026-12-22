@@ -1,175 +1,400 @@
+
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PokeGames Store</title>
+<title>POKEGROUP PLAY | Pokémon TCG</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  margin: 0;
-  background: #080808;
+  background: #0b0b0b;
   color: white;
   font-family: Arial, sans-serif;
 }
 
+/* HEADER */
 header {
-  padding: 18px 7%;
+  background: #090909;
+  padding: 15px 6%;
   display: flex;
   align-items: center;
-  gap: 15px;
-  border-bottom: 1px solid #b68b32;
-  background: #080808;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #c9a343;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .logo {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-  border-radius: 10px;
-}
-
-header h2 {
-  color: #e7bd60;
-  margin: 0;
+  color: #e6bd60;
+  font-size: 24px;
+  font-weight: bold;
   letter-spacing: 2px;
 }
 
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #e6bd60;
+}
+
+.customer {
+  color: #e6bd60;
+  font-size: 13px;
+}
+
+/* HERO */
 .hero {
-  min-height: 440px;
-  padding: 35px 5%;
+  padding: 25px 5%;
   text-align: center;
-  background:
-    radial-gradient(ellipse at center, #29200c 0%, #101010 48%, #050505 100%);
-  overflow: hidden;
+  background: radial-gradient(circle, #35250b, #111, #080808);
+}
+
+.banner {
+  width: 100%;
+  max-width: 1350px;
+  display: block;
+  margin: auto;
+  border: 3px solid #bd963f;
+  border-radius: 12px;
 }
 
 .hero h1 {
-  color: #f1c96e;
+  color: #edc45e;
   font-size: 38px;
-  margin: 12px 0 5px;
+  margin-top: 25px;
   letter-spacing: 3px;
 }
 
 .hero p {
-  color: #c9c9c9;
+  color: #ddd;
+  margin: 12px 0;
 }
 
-.pokemon-banner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  max-width: 850px;
-  margin: 10px auto;
-}
-
-.pokemon-banner img {
-  width: 30%;
-  max-width: 230px;
-  height: 220px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 15px #b58a35);
-  transition: .3s;
-}
-
-.pokemon-banner img:hover {
-  transform: scale(1.1);
-}
-
-.gold-line {
-  width: 120px;
-  height: 3px;
-  background: #d5a943;
-  margin: 18px auto;
-}
-
+/* SECTION */
 .section {
-  padding: 35px 7%;
+  padding: 55px 7%;
   text-align: center;
 }
 
 .section h2 {
   color: #e8bd61;
+  font-size: 30px;
+  margin-bottom: 10px;
 }
 
+.subtitle {
+  color: #aaa;
+  margin-bottom: 30px;
+}
+
+.gold-line {
+  width: 100px;
+  height: 3px;
+  background: #d5a943;
+  margin: 15px auto 25px;
+}
+
+/* CATEGORY */
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 18px;
-  margin-top: 25px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 950px;
+  margin: auto;
 }
 
 .product {
-  background: #151515;
-  border: 1px solid #8d6a28;
-  border-radius: 12px;
-  padding: 22px 12px;
+  background: #171717;
+  border: 2px solid #92702e;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.product:hover {
+  transform: translateY(-7px);
+  border-color: #f1cb6d;
+  box-shadow: 0 5px 25px #b58a3533;
+}
+
+.product img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background: #101010;
+  padding: 12px;
 }
 
 .product h3 {
-  color: #e8bd61;
+  color: #edc45e;
+  font-size: 23px;
+  margin: 15px 5px 8px;
 }
 
 .product p {
-  color: #aaa;
+  color: #bbb;
+  font-size: 14px;
+  margin: 0 10px 18px;
 }
 
+.btn {
+  display: inline-block;
+  background: #c49a3c;
+  color: #080808;
+  padding: 11px 25px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 20px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #f0d17d;
+}
+
+/* CUSTOMER SERVICE */
+.contact {
+  background: #171717;
+  padding: 45px 20px;
+  text-align: center;
+  border-top: 1px solid #98752d;
+  border-bottom: 1px solid #98752d;
+}
+
+.contact h2 {
+  color: #e8bd61;
+  margin-bottom: 12px;
+}
+
+.contact p {
+  color: #ccc;
+  margin-bottom: 15px;
+}
+
+/* FOOTER */
 footer {
   text-align: center;
-  padding: 25px;
+  padding: 30px 15px;
+  background: #080808;
+}
+
+footer h3 {
+  color: #e8bd61;
+  margin-bottom: 15px;
+}
+
+.social a {
+  display: inline-block;
+  color: #e8bd61;
+  text-decoration: none;
+  margin: 8px 12px;
+  font-weight: bold;
+}
+
+footer p {
   color: #888;
-  border-top: 1px solid #6c5121;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+/* MOBILE */
+@media(max-width: 700px) {
+  header {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .customer {
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .product img {
+    height: 250px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
-  <img class="logo"
-  src="WhatsApp%20Image%202026-12-22%20at%2007.28.58.jpeg"
-  alt="Logo PokeGames">
-  <h2>POKEGAMES STORE</h2>
+  <div class="logo">POKEGROUP PLAY</div>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#products">OUR PRODUCTS</a>
+    <a href="#contact">CONTACT US</a>
+  </nav>
+
+  <div class="customer">
+    CUSTOMER SERVICE<br>
+    <strong>0877-8619-8998</strong>
+  </div>
 </header>
 
-<section class="hero">
-  <div class="pokemon-banner">
-    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png" alt="Gengar">
-    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu">
-    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard">
-  </div>
+<!-- HOME -->
+<section class="hero" id="home">
+
+  <!-- Replace with your uploaded banner -->
+  <img
+    class="banner"
+    src="assets/banner.jpg"
+    alt="Pokémon TCG Banner">
+
+  <h1>THE WORLD OF POKÉMON TCG</h1>
+
+  <p>
+    Discover amazing cards, explore special booster packs,
+    and find your next favorite collectible!
+  </p>
+
+  <a href="#products" class="btn">EXPLORE PRODUCTS</a>
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+
+  <h2>OUR PRODUCTS</h2>
 
   <div class="gold-line"></div>
-  <h1>POKEGAMES STORE</h1>
-  <p>Your Pokémon TCG Collection Starts Here</p>
-</section>
 
-<section class="section">
-  <h2>OUR COLLECTION</h2>
+  <p class="subtitle">
+    Find your favorite Pokémon collectibles!
+  </p>
 
   <div class="products">
+
+    <!-- SINGLE CARDS -->
     <div class="product">
-      <h3>Booster Pack</h3>
-      <p>Koleksi kartu Pokémon</p>
+
+      <img
+        src="assets/single-cards.jpg"
+        alt="Single Pokémon Cards">
+
+      <h3>SINGLE CARDS</h3>
+
+      <p>
+        Discover individual Pokémon cards
+        and complete your collection!
+      </p>
+
+      <a href="single-cards.html" class="btn">
+        VIEW COLLECTION
+      </a>
+
     </div>
 
+    <!-- SPECIAL BOOSTER PACK -->
     <div class="product">
-      <h3>Booster Box</h3>
-      <p>Temukan kartu incaranmu</p>
+
+      <img
+        src="assets/special-set.jpg"
+        alt="Special Booster Pack">
+
+      <h3>SET SPECIAL BOOSTER PACK</h3>
+
+      <p>
+        Explore exclusive booster packs
+        and discover exciting collections!
+      </p>
+
+      <a href="special-set.html" class="btn">
+        VIEW COLLECTION
+      </a>
+
     </div>
 
-    <div class="product">
-      <h3>Single Card</h3>
-      <p>Kartu pilihan kolektor</p>
-    </div>
   </div>
 </section>
 
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+  <h2>NEED HELP?</h2>
+
+  <p>
+    Have questions about our Pokémon TCG collection?
+    Feel free to contact our customer service!
+  </p>
+
+  <a
+    href="https://wa.me/6287786198998"
+    class="btn"
+    target="_blank">
+    CONTACT CUSTOMER SERVICE
+  </a>
+
+  <p>WhatsApp: 0877-8619-8998</p>
+
+</section>
+
+<!-- FOOTER -->
 <footer>
-  © 2026 PokeGames Store
+
+  <h3>POKEGROUP PLAY</h3>
+
+  <p>FOLLOW OUR ADVENTURE</p>
+
+  <div class="social">
+
+    <a href="https://www.tiktok.com/@pokegroub_play"
+       target="_blank">
+       TikTok
+    </a>
+
+    <a href="https://www.instagram.com/pokegroub_play"
+       target="_blank">
+       Instagram
+    </a>
+
+  </div>
+
+  <p>@pokegroub_play</p>
+
+  <p>
+    COLLECT YOUR FAVORITES. ENJOY THE ADVENTURE!
+  </p>
+
+  <p>© 2026 POKEGROUP PLAY. ALL RIGHTS RESERVED.</p>
+
 </footer>
 
 </body>
