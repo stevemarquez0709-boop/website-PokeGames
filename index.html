@@ -4,90 +4,124 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PokeGames Store</title>
+
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101010;
+  background: #080808;
   color: white;
+  font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 22px 7%;
+  padding: 18px 7%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background: #191919;
-  border-bottom: 1px solid #b99b50;
-  flex-wrap: wrap;
   gap: 15px;
+  border-bottom: 1px solid #b68b32;
+  background: #080808;
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #e8c66b;
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 10px;
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 15px;
+header h2 {
+  color: #e7bd60;
+  margin: 0;
+  letter-spacing: 2px;
 }
 
 .hero {
+  min-height: 440px;
+  padding: 35px 5%;
   text-align: center;
-  padding: 85px 20px;
-  background: linear-gradient(135deg, #252016, #101010);
+  background:
+    radial-gradient(ellipse at center, #29200c 0%, #101010 48%, #050505 100%);
+  overflow: hidden;
 }
 
 .hero h1 {
-  font-size: 42px;
-  color: #e8c66b;
+  color: #f1c96e;
+  font-size: 38px;
+  margin: 12px 0 5px;
+  letter-spacing: 3px;
 }
 
-.hero p { color: #ccc; }
-
-.btn {
-  display: inline-block;
-  background: #d7b45b;
-  color: #111;
-  padding: 13px 24px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 15px;
+.hero p {
+  color: #c9c9c9;
 }
 
-section { padding: 45px 7%; }
-
-h2 { color: #e8c66b; }
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 20px;
+.pokemon-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  max-width: 850px;
+  margin: 10px auto;
 }
 
-.card {
-  background: #202020;
-  padding: 20px;
-  border-radius: 12px;
-  border: 1px solid #39332a;
+.pokemon-banner img {
+  width: 30%;
+  max-width: 230px;
+  height: 220px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px #b58a35);
+  transition: .3s;
+}
+
+.pokemon-banner img:hover {
+  transform: scale(1.1);
+}
+
+.gold-line {
+  width: 120px;
+  height: 3px;
+  background: #d5a943;
+  margin: 18px auto;
+}
+
+.section {
+  padding: 35px 7%;
   text-align: center;
 }
 
-.symbol { font-size: 55px; }
+.section h2 {
+  color: #e8bd61;
+}
 
-.card p { color: #bbb; }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.product {
+  background: #151515;
+  border: 1px solid #8d6a28;
+  border-radius: 12px;
+  padding: 22px 12px;
+}
+
+.product h3 {
+  color: #e8bd61;
+}
+
+.product p {
+  color: #aaa;
+}
 
 footer {
   text-align: center;
   padding: 25px;
-  background: #191919;
-  color: #aaa;
+  color: #888;
+  border-top: 1px solid #6c5121;
 }
 </style>
 </head>
@@ -95,61 +129,47 @@ footer {
 <body>
 
 <header>
-  <div class="logo">POKEGAMES STORE</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#produk">Produk</a>
-    <a href="#kontak">Kontak</a>
-  </nav>
+  <img class="logo"
+  src="WhatsApp%20Image%202026-12-22%20at%2007.28.58.jpeg"
+  alt="Logo PokeGames">
+  <h2>POKEGAMES STORE</h2>
 </header>
 
-<div class="hero" id="home">
-  <h1>Welcome to PokeGames Store!</h1>
-  <p>Your Destination for Pokémon TCG Collection.</p>
-  <p>Koleksi kartu Pokémon favoritmu ada di sini!</p>
-  <a href="#produk" class="btn">Lihat Produk</a>
-</div>
+<section class="hero">
+  <div class="pokemon-banner">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png" alt="Gengar">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard">
+  </div>
 
-<section id="produk">
-  <h2>Our Products</h2>
+  <div class="gold-line"></div>
+  <h1>POKEGAMES STORE</h1>
+  <p>Your Pokémon TCG Collection Starts Here</p>
+</section>
+
+<section class="section">
+  <h2>OUR COLLECTION</h2>
 
   <div class="products">
-
-    <div class="card">
-      <div class="symbol">⚡</div>
-      <h3>Pokémon Cards</h3>
-      <p>Koleksi kartu Pokémon pilihan.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🎴</div>
+    <div class="product">
       <h3>Booster Pack</h3>
-      <p>Berbagai pilihan booster pack.</p>
+      <p>Koleksi kartu Pokémon</p>
     </div>
 
-    <div class="card">
-      <div class="symbol">💎</div>
-      <h3>Rare Cards</h3>
-      <p>Kartu spesial untuk kolektor.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">📦</div>
+    <div class="product">
       <h3>Booster Box</h3>
-      <p>Koleksi booster box Pokémon.</p>
+      <p>Temukan kartu incaranmu</p>
     </div>
 
+    <div class="product">
+      <h3>Single Card</h3>
+      <p>Kartu pilihan kolektor</p>
+    </div>
   </div>
 </section>
 
-<section id="kontak">
-  <h2>Contact Us</h2>
-  <p>Tertarik dengan produk kami?</p>
-  <p>Hubungi admin PokeGames Store untuk informasi dan pemesanan.</p>
-</section>
-
 <footer>
-  © 2026 PokeGames Store. All Rights Reserved.
+  © 2026 PokeGames Store
 </footer>
 
 </body>
