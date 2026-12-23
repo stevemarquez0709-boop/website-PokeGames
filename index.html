@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PokeGames Play | Pokémon TCG Store</title>
+
 <style>
 :root {
   --bg:#050b18;
@@ -34,48 +36,20 @@ header {
   flex-wrap:wrap;
   gap:16px;
 }
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.brand-mark {
-  width:62px;
-  height:62px;
-  object-fit:contain;
-}
-.brand-name {
-  font-weight:900;
-  color:var(--cyan);
-  font-size:20px;
-}
-.version {
-  display:block;
-  color:#dffaff;
-  font-size:10px;
-  margin-top:5px;
-}
-nav {
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-}
-nav a {
-  color:white;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-}
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-mark { width:62px; height:62px; object-fit:contain; }
+.brand-name { font-weight:900; color:var(--cyan); font-size:20px; }
+.version { display:block; color:#dffaff; font-size:10px; margin-top:5px; }
+nav { display:flex; gap:18px; flex-wrap:wrap; }
+nav a { color:white; text-decoration:none; font-size:13px; font-weight:bold; }
 nav a:hover { color:var(--cyan); }
+
 .hero {
   text-align:center;
   padding:80px 20px;
   background:linear-gradient(120deg,#061329,#0c3152);
 }
-.hero h1 {
-  color:var(--cyan);
-  font-size:clamp(32px,6vw,54px);
-}
+.hero h1 { color:var(--cyan); font-size:clamp(32px,6vw,54px); }
 .hero p { color:#d1e3f8; line-height:1.7; }
 .btn {
   display:inline-block;
@@ -95,15 +69,10 @@ nav a:hover { color:var(--cyan); }
   font-weight:bold;
   letter-spacing:2px;
 }
-section {
-  padding:50px 7%;
-  scroll-margin-top:100px;
-}
-.heading {
-  text-align:center;
-  margin-bottom:30px;
-}
+section { padding:50px 7%; scroll-margin-top:100px; }
+.heading { text-align:center; margin-bottom:30px; }
 .heading h2 { color:var(--cyan); }
+
 .categories,.products {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
@@ -116,16 +85,14 @@ section {
   padding:20px;
   text-align:center;
 }
-.category {
-  cursor:pointer;
-  transition:.3s;
-}
+.category { cursor:pointer; transition:.3s; }
 .category:hover {
   transform:translateY(-6px);
   box-shadow:0 0 20px #16baff55;
 }
 .category .symbol { font-size:45px; }
-.category h3 { color:var(--cyan); }
+.category h3,.card h3 { color:var(--cyan); }
+
 .card img {
   width:100%;
   height:220px;
@@ -133,10 +100,11 @@ section {
   background:#071326;
   border-radius:8px;
 }
-.card h3 { color:var(--cyan); }
 .card p { color:#c5d6ea; }
-.stock { color:#65e6a5; }
+.stock { color:#65e6a5 !important; font-weight:bold; }
+.sold-out { color:#ff7777 !important; font-weight:bold; }
 .price { line-height:1.8; }
+
 .order {
   display:block;
   background:#078bc7;
@@ -148,6 +116,12 @@ section {
   margin-top:12px;
 }
 .order:hover { background:#16baff; }
+.order.disabled {
+  background:#465365;
+  color:#c4cedb;
+  pointer-events:none;
+}
+
 .customer {
   background:#0b1830;
   border:1px solid #16baff;
@@ -157,13 +131,10 @@ section {
   padding:25px;
   text-align:center;
 }
-.customer img {
-  width:100%;
-  max-height:400px;
-  object-fit:contain;
-}
+.customer img { width:100%; max-height:400px; object-fit:contain; }
 .customer h3 { color:var(--cyan); }
 .customer p { line-height:1.8; }
+
 footer {
   text-align:center;
   padding:25px;
@@ -171,7 +142,72 @@ footer {
   color:#9fb5cf;
   border-top:1px solid #1679b8;
 }
-/* Pokemon-inspired decorations */
+
+/* FILTER PANEL */
+.filter-panel {
+  background:rgba(11,24,48,.95);
+  border:1px solid #17649a;
+  border-radius:14px;
+  padding:22px;
+  margin:0 0 25px;
+}
+.filter-panel h3 { color:var(--cyan); margin-top:0; }
+.filter-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:15px;
+}
+.filter-group label {
+  display:block;
+  color:#d1e3f8;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+.filter-group input,.filter-group select {
+  width:100%;
+  padding:12px;
+  border-radius:7px;
+  border:1px solid #17649a;
+  background:#071326;
+  color:white;
+  outline:none;
+}
+.filter-group input:focus,.filter-group select:focus {
+  border-color:var(--cyan);
+}
+.filter-actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.filter-btn {
+  border:0;
+  padding:11px 18px;
+  border-radius:7px;
+  background:#087fc1;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.filter-btn:hover { background:#16baff; }
+.filter-btn.reset { background:#34445b; }
+.result-count {
+  color:#a9c6df;
+  font-size:13px;
+  margin:15px 0;
+}
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px 15px;
+  background:#0b1830;
+  border:1px solid #17649a;
+  border-radius:12px;
+  color:#d1e3f8;
+}
+
 .page-side-decor {
   position:fixed;
   top:0;
@@ -208,9 +244,11 @@ footer {
   nav { justify-content:center; }
   .page-side-decor { width:18px; opacity:.5; }
   .ornament { font-size:14px; }
+  section { padding:40px 6%; }
 }
 </style>
 </head>
+
 <body>
 
 <div class="page-side-decor left">
@@ -233,12 +271,10 @@ footer {
 
 <header>
   <div class="brand">
-    <img class="brand-mark"
-         src="pokegames-logo.jpeg"
-         alt="PokeGames Logo">
+    <img class="brand-mark" src="pokegames-logo.jpeg" alt="PokeGames Logo">
     <div>
       <div class="brand-name">POKEGAMES PLAY</div>
-      <span class="version">WEBSITE UPDATE 1.1</span>
+      <span class="version">WEBSITE UPDATE 1.3</span>
     </div>
   </div>
   <nav>
@@ -248,7 +284,7 @@ footer {
   </nav>
 </header>
 
-<div class="update">✦ POKEGAMES PLAY UPDATE 1.2 ✦</div>
+<div class="update">✦ POKEGAMES PLAY UPDATE 1.3 ✦</div>
 
 <div class="hero" id="home">
   <h1>WELCOME TO POKEGAMES PLAY!</h1>
@@ -287,6 +323,58 @@ footer {
     <h2 id="product-title">SELECT YOUR COLLECTION</h2>
     <p id="product-subtitle">Click a category to explore products.</p>
   </div>
+
+  <div class="filter-panel">
+    <h3>🔎 FIND YOUR PRODUCTS</h3>
+
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label for="searchInput">Search Product</label>
+        <input id="searchInput" type="search"
+          placeholder="Search product name..."
+          oninput="applyFilters()">
+      </div>
+
+      <div class="filter-group">
+        <label for="sortSelect">Sort By Price</label>
+        <select id="sortSelect" onchange="applyFilters()">
+          <option value="recommended">Recommended</option>
+          <option value="low">Price: Lowest to Highest</option>
+          <option value="high">Price: Highest to Lowest</option>
+          <option value="newest">Newest Arrivals</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="stockSelect">Availability</label>
+        <select id="stockSelect" onchange="applyFilters()">
+          <option value="all">All Products</option>
+          <option value="in">In Stock Only</option>
+          <option value="out">Out of Stock</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="minPrice">Minimum Price (IDR)</label>
+        <input id="minPrice" type="number" min="0"
+          placeholder="e.g. 50000" oninput="applyFilters()">
+      </div>
+
+      <div class="filter-group">
+        <label for="maxPrice">Maximum Price (IDR)</label>
+        <input id="maxPrice" type="number" min="0"
+          placeholder="e.g. 500000" oninput="applyFilters()">
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button class="filter-btn reset" onclick="resetFilters()">
+        RESET FILTERS
+      </button>
+    </div>
+  </div>
+
+  <p class="result-count" id="resultCount"></p>
   <div class="products" id="products"></div>
 </section>
 
@@ -297,7 +385,7 @@ footer {
   </div>
   <div class="customer">
     <img src="images/customer-service.webp"
-         alt="PokeGames Customer Service">
+      alt="PokeGames Customer Service">
     <h3>POKEGAMES CUSTOMER SERVICE</h3>
     <p>WhatsApp: 0877-8619-8998</p>
     <a class="btn" href="https://wa.me/6287786198998">
@@ -313,25 +401,73 @@ footer {
 </footer>
 
 <script>
+/*
+  PRICE = harga dalam rupiah tanpa titik.
+  STOCK = jumlah stok tersedia.
+  STOCK 0 berarti SOLD OUT.
+*/
+
 const products = {
   single: [
-    {name:"Metagross SAR English",usd:"$51.54",idr:"Rp950.000",img:"metagross-sar.jpg"},
-    {name:"Canari SAR English",usd:"$29.84",idr:"Rp600.000",img:"canari-sar.jpg"},
-    {name:"Palkia X 30th",usd:"$4.88",idr:"Rp90.000",img:"palkia-x.jpg"},
-    {name:"All 30th Pikachu",usd:"$0.016",idr:"Rp300.000",img:"pikachu-30th.jpg"}
+    {
+      name:"Metagross SAR English",
+      usd:"$51.54",
+      price:950000,
+      stock:1,
+      img:"metagross-sar.jpg"
+    },
+    {
+      name:"Canari SAR English",
+      usd:"$29.84",
+      price:600000,
+      stock:1,
+      img:"canari-sar.jpg"
+    },
+    {
+      name:"Palkia X 30th",
+      usd:"$4.88",
+      price:90000,
+      stock:1,
+      img:"palkia-x.jpg"
+    },
+    {
+      name:"All 30th Pikachu",
+      usd:"$0.016",
+      price:300000,
+      stock:1,
+      img:"pikachu-30th.jpg"
+    }
   ],
+
   special: [
-    {name:"Aura Badai",usd:"$2.98",idr:"Rp55.000",stock:"3x",img:"aura-badai.jpg"}
+    {
+      name:"Aura Badai",
+      usd:"$2.98",
+      price:55000,
+      stock:3,
+      img:"aura-badai.jpg"
+    }
   ],
+
   booster: [
-    {name:"30th Booster Pack",usd:"$3.26",idr:"Rp60.000",img:"booster-30th.jpg"}
+    {
+      name:"30th Booster Pack",
+      usd:"$3.26",
+      price:60000,
+      stock:1,
+      img:"booster-30th.jpg"
+    }
   ]
 };
 
+let currentCategory = null;
+
+function formatPrice(price) {
+  return "Rp" + price.toLocaleString("id-ID");
+}
+
 function showProducts(category) {
-  const area = document.getElementById("products");
-  const title = document.getElementById("product-title");
-  const subtitle = document.getElementById("product-subtitle");
+  currentCategory = category;
 
   const names = {
     single:"SINGLE CARDS",
@@ -339,28 +475,111 @@ function showProducts(category) {
     booster:"BOOSTER PACK"
   };
 
-  title.textContent = names[category];
-  subtitle.textContent = "Available Pokémon TCG Collection";
+  document.getElementById("product-title").textContent = names[category];
+  document.getElementById("product-subtitle").textContent =
+    "Available Pokémon TCG Collection";
 
-  area.innerHTML = products[category].map(item => `
-    <div class="card">
-      <img src="images/${item.img}" alt="${item.name}">
-      <h3>${item.name}</h3>
-      <p class="stock">STOCK: ${item.stock || "1x"}</p>
-      <div class="price">
-        USD ${item.usd}<br>
-        IDR ${item.idr}
-      </div>
-      <a class="order"
-         href="https://wa.me/6287786198998?text=${encodeURIComponent('Hello PokeGames! I want to order ' + item.name)}"
-         target="_blank">
-         ORDER NOW
-      </a>
-    </div>
-  `).join("");
+  resetFilters(false);
+  applyFilters();
 
   document.getElementById("product-list")
     .scrollIntoView({behavior:"smooth"});
+}
+
+function applyFilters() {
+  if (!currentCategory) {
+    document.getElementById("products").innerHTML =
+      '<div class="empty">Please select a product category above first.</div>';
+    document.getElementById("resultCount").textContent = "";
+    return;
+  }
+
+  const search = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+  const sort = document.getElementById("sortSelect").value;
+  const stockFilter = document.getElementById("stockSelect").value;
+  const min = document.getElementById("minPrice").value;
+  const max = document.getElementById("maxPrice").value;
+
+  let list = [...products[currentCategory]];
+
+  list = list.filter(item => {
+    const matchesSearch = item.name.toLowerCase().includes(search);
+    const matchesStock =
+      stockFilter === "all" ||
+      (stockFilter === "in" && item.stock > 0) ||
+      (stockFilter === "out" && item.stock === 0);
+
+    const matchesMin = min === "" || item.price >= Number(min);
+    const matchesMax = max === "" || item.price <= Number(max);
+
+    return matchesSearch && matchesStock && matchesMin && matchesMax;
+  });
+
+  if (sort === "low") {
+    list.sort((a,b) => a.price - b.price);
+  } else if (sort === "high") {
+    list.sort((a,b) => b.price - a.price);
+  } else if (sort === "newest") {
+    list.reverse();
+  }
+
+  document.getElementById("resultCount").textContent =
+    "Showing " + list.length + " of " +
+    products[currentCategory].length + " products";
+
+  const area = document.getElementById("products");
+
+  if (list.length === 0) {
+    area.innerHTML =
+      '<div class="empty">No products found. Try changing your filters.</div>';
+    return;
+  }
+
+  area.innerHTML = list.map(item => {
+    const available = item.stock > 0;
+
+    return `
+      <div class="card">
+        <img src="images/${item.img}" alt="${item.name}"
+          onerror="this.style.opacity='0.3'">
+
+        <h3>${item.name}</h3>
+
+        <p class="${available ? 'stock' : 'sold-out'}">
+          ${available ? 'IN STOCK: ' + item.stock + 'x' : 'SOLD OUT'}
+        </p>
+
+        <div class="price">
+          USD ${item.usd}<br>
+          IDR ${formatPrice(item.price)}
+        </div>
+
+        ${available ? `
+          <a class="order"
+            href="https://wa.me/6287786198998?text=${encodeURIComponent(
+              'Hello PokeGames! I want to order ' + item.name
+            )}"
+            target="_blank" rel="noopener">
+            ORDER NOW
+          </a>
+        ` : `
+          <span class="order disabled">SOLD OUT</span>
+        `}
+      </div>
+    `;
+  }).join("");
+}
+
+function resetFilters(refresh = true) {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("sortSelect").value = "recommended";
+  document.getElementById("stockSelect").value = "all";
+  document.getElementById("minPrice").value = "";
+  document.getElementById("maxPrice").value = "";
+
+  if (refresh) applyFilters();
 }
 </script>
 
