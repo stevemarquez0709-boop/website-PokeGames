@@ -1,463 +1,368 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PokeGames Play | Update 1.1</title>
-
+<title>PokeGames Play | Pokémon TCG Store</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg:#050b18;
+  --panel:#0b1830;
+  --blue:#16baff;
+  --cyan:#69e8ff;
+  --white:#f4f8ff;
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
-  font-family: Arial, sans-serif;
-  background: #090909;
-  color: white;
+  margin:0;
+  background:radial-gradient(circle at 50% -10%,#123a68,#071326 50%,var(--bg));
+  font-family:Arial,sans-serif;
+  color:var(--white);
+  overflow-x:hidden;
 }
-
-/* HEADER */
 header {
-  background: #101010;
-  border-bottom: 2px solid #d5ad46;
-  padding: 12px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(4,11,25,.96);
+  border-bottom:1px solid #1679b8;
+  padding:14px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
 }
-
-.logo-area {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-}
-
 .brand {
-  color: #e5bd55;
-  font-size: 21px;
-  font-weight: bold;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
-
+.brand-mark {
+  width:62px;
+  height:62px;
+  object-fit:contain;
+}
+.brand-name {
+  font-weight:900;
+  color:var(--cyan);
+  font-size:20px;
+}
 .version {
-  color: #fff;
-  font-size: 10px;
-  background: #a67c20;
-  padding: 5px 9px;
-  border-radius: 20px;
-  display: inline-block;
-  margin-top: 5px;
+  display:block;
+  color:#dffaff;
+  font-size:10px;
+  margin-top:5px;
 }
-
 nav {
-  display: flex;
-  gap: 20px;
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
 }
-
 nav a {
-  text-decoration: none;
-  color: white;
-  font-size: 13px;
-  font-weight: bold;
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
 }
-
-nav a:hover {
-  color: #e5bd55;
-}
-
-/* HERO */
+nav a:hover { color:var(--cyan); }
 .hero {
-  min-height: 440px;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.45)),
-    url("images/banner.jpg") center/cover no-repeat;
-  display: flex;
-  align-items: center;
-  padding: 50px 8%;
-  position: relative;
+  text-align:center;
+  padding:80px 20px;
+  background:linear-gradient(120deg,#061329,#0c3152);
 }
-
-.hero-content {
-  max-width: 650px;
-}
-
-.update {
-  display: inline-block;
-  background: #d5ad46;
-  color: black;
-  font-weight: bold;
-  padding: 8px 16px;
-  border-radius: 30px;
-  font-size: 12px;
-  margin-bottom: 20px;
-}
-
 .hero h1 {
-  font-size: 48px;
-  color: #e5bd55;
-  margin-bottom: 15px;
+  color:var(--cyan);
+  font-size:clamp(32px,6vw,54px);
 }
-
-.hero p {
-  color: #ddd;
-  line-height: 1.7;
-  font-size: 16px;
-  margin-bottom: 25px;
+.hero p { color:#d1e3f8; line-height:1.7; }
+.btn {
+  display:inline-block;
+  background:linear-gradient(100deg,#087fc1,#20c6ed);
+  color:#001321;
+  font-weight:bold;
+  padding:13px 22px;
+  border-radius:8px;
+  text-decoration:none;
+  margin-top:12px;
 }
-
-.gold-button {
-  display: inline-block;
-  background: linear-gradient(135deg,#f4d477,#b88b27);
-  color: #111;
-  text-decoration: none;
-  padding: 13px 25px;
-  border-radius: 7px;
-  font-weight: bold;
+.update {
+  background:#087fc1;
+  color:white;
+  text-align:center;
+  padding:9px;
+  font-weight:bold;
+  letter-spacing:2px;
 }
-
-/* DECORATION */
-.decor {
-  text-align: center;
-  padding: 25px 10px;
-  color: #d5ad46;
-  font-size: 25px;
-  letter-spacing: 8px;
-  border-bottom: 1px solid #29231a;
-}
-
-/* SECTIONS */
 section {
-  padding: 55px 7%;
+  padding:50px 7%;
+  scroll-margin-top:100px;
 }
-
-.section-title {
-  text-align: center;
-  color: #e5bd55;
-  font-size: 30px;
-  margin-bottom: 12px;
+.heading {
+  text-align:center;
+  margin-bottom:30px;
 }
-
-.section-subtitle {
-  text-align: center;
-  color: #aaa;
-  margin-bottom: 35px;
-  font-size: 14px;
+.heading h2 { color:var(--cyan); }
+.categories,.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
 }
-
-/* PRODUCTS */
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 22px;
-  max-width: 1150px;
-  margin: auto;
+.category,.card {
+  background:var(--panel);
+  border:1px solid #17649a;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
 }
-
-.product-card {
-  background: linear-gradient(145deg,#1b1b1b,#101010);
-  border: 1px solid #806322;
-  border-radius: 14px;
-  overflow: hidden;
-  text-align: center;
-  padding: 15px;
-  transition: .3s;
+.category {
+  cursor:pointer;
+  transition:.3s;
 }
-
-.product-card:hover {
-  transform: translateY(-7px);
-  border-color: #f4d477;
-  box-shadow: 0 8px 25px #d5ad4620;
+.category:hover {
+  transform:translateY(-6px);
+  box-shadow:0 0 20px #16baff55;
 }
-
-.product-card img {
-  width: 100%;
-  height: 225px;
-  object-fit: contain;
-  background: #202020;
-  border-radius: 9px;
-  padding: 8px;
+.category .symbol { font-size:45px; }
+.category h3 { color:var(--cyan); }
+.card img {
+  width:100%;
+  height:220px;
+  object-fit:contain;
+  background:#071326;
+  border-radius:8px;
 }
-
-.product-card h3 {
-  color: #f0ce70;
-  margin: 16px 0 9px;
-  font-size: 17px;
+.card h3 { color:var(--cyan); }
+.card p { color:#c5d6ea; }
+.stock { color:#65e6a5; }
+.price { line-height:1.8; }
+.order {
+  display:block;
+  background:#078bc7;
+  color:white;
+  padding:12px;
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:12px;
 }
-
-.product-card p {
-  color: #ccc;
-  margin: 6px 0;
-  font-size: 14px;
+.order:hover { background:#16baff; }
+.customer {
+  background:#0b1830;
+  border:1px solid #16baff;
+  border-radius:15px;
+  max-width:750px;
+  margin:auto;
+  padding:25px;
+  text-align:center;
 }
-
-.product-price {
-  font-size: 19px !important;
-  color: white !important;
-  font-weight: bold;
+.customer img {
+  width:100%;
+  max-height:400px;
+  object-fit:contain;
 }
-
-.stock {
-  color: #74d69b !important;
-}
-
-.order-button {
-  display: block;
-  text-decoration: none;
-  background: #d5ad46;
-  color: black;
-  font-weight: bold;
-  padding: 11px;
-  margin-top: 15px;
-  border-radius: 7px;
-}
-
-/* SPECIAL BANNER */
-.special {
-  background: linear-gradient(135deg,#211a0c,#111);
-  border-top: 1px solid #a78330;
-  border-bottom: 1px solid #a78330;
-}
-
-/* CONTACT */
-.contact-box {
-  max-width: 700px;
-  margin: auto;
-  text-align: center;
-  background: #171717;
-  border: 1px solid #806322;
-  border-radius: 15px;
-  padding: 35px 20px;
-}
-
-.contact-box p {
-  color: #ccc;
-  margin: 15px 0;
-}
-
-.social-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.social-links a {
-  color: #e5bd55;
-  border: 1px solid #806322;
-  text-decoration: none;
-  padding: 11px 15px;
-  border-radius: 7px;
-}
-
-/* FOOTER */
+.customer h3 { color:var(--cyan); }
+.customer p { line-height:1.8; }
 footer {
-  text-align: center;
-  padding: 25px;
-  background: #050505;
-  border-top: 1px solid #806322;
-  color: #888;
-  font-size: 12px;
+  text-align:center;
+  padding:25px;
+  background:#030814;
+  color:#9fb5cf;
+  border-top:1px solid #1679b8;
 }
-
-footer strong {
-  color: #e5bd55;
+/* Pokemon-inspired decorations */
+.page-side-decor {
+  position:fixed;
+  top:0;
+  bottom:0;
+  width:40px;
+  z-index:3;
+  pointer-events:none;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-around;
+  align-items:center;
 }
-
-@media(max-width:650px) {
-  header {
-    flex-direction: column;
-    gap: 13px;
-  }
-
-  nav {
-    gap: 15px;
-  }
-
-  nav a {
-    font-size: 11px;
-  }
-
-  .hero {
-    min-height: 350px;
-    padding: 35px 7%;
-  }
-
-  .hero h1 {
-    font-size: 34px;
-  }
-
-  section {
-    padding: 40px 5%;
-  }
+.page-side-decor.left { left:2px; }
+.page-side-decor.right { right:2px; }
+.ornament {
+  font-size:25px;
+  filter:drop-shadow(0 0 8px #16baff);
+  animation:float 4s infinite ease-in-out;
+}
+.ball {
+  width:22px;
+  height:22px;
+  border:2px solid white;
+  border-radius:50%;
+  background:linear-gradient(red 45%,white 45%);
+  box-shadow:0 0 10px #16baff;
+}
+@keyframes float {
+  0%,100% { transform:translateY(-5px); }
+  50% { transform:translateY(7px); }
+}
+@media(max-width:600px) {
+  header { justify-content:center; }
+  nav { justify-content:center; }
+  .page-side-decor { width:18px; opacity:.5; }
+  .ornament { font-size:14px; }
 }
 </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
+<div class="page-side-decor left">
+  <span class="ornament">⚡</span>
+  <span class="ball"></span>
+  <span class="ornament">⭐</span>
+  <span class="ornament">🔥</span>
+  <span class="ball"></span>
+  <span class="ornament">💧</span>
+</div>
+
+<div class="page-side-decor right">
+  <span class="ornament">⭐</span>
+  <span class="ornament">⚡</span>
+  <span class="ball"></span>
+  <span class="ornament">🌿</span>
+  <span class="ornament">🎴</span>
+  <span class="ball"></span>
+</div>
+
 <header>
-  <div class="logo-area">
-    <img src="images/pokegames-logo.png" class="logo" alt="PokeGames Logo">
+  <div class="brand">
+    <img class="brand-mark"
+         src="images/pokegames-logo.png"
+         alt="PokeGames Logo">
     <div>
-      <div class="brand">POKEGAMES PLAY</div>
+      <div class="brand-name">POKEGAMES PLAY</div>
       <span class="version">WEBSITE UPDATE 1.1</span>
     </div>
   </div>
-
   <nav>
     <a href="#home">HOME</a>
-    <a href="#products">OUR PRODUCTS</a>
+    <a href="#shop">OUR PRODUCTS</a>
     <a href="#contact">CONTACT US</a>
   </nav>
 </header>
 
-<!-- HERO BANNER -->
+<div class="update">✦ POKEGAMES PLAY UPDATE 1.1 ✦</div>
+
 <div class="hero" id="home">
-  <div class="hero-content">
-    <span class="update">✦ NEW WEBSITE UPDATE 1.1 ✦</span>
-    <h1>WELCOME TO<br>POKEGAMES PLAY!</h1>
-    <p>
-      Your destination for Pokémon Trading Card Game.
-      Discover amazing cards, special collections,
-      and booster packs with us!
-    </p>
-    <a href="#products" class="gold-button">EXPLORE PRODUCTS</a>
-  </div>
+  <h1>WELCOME TO POKEGAMES PLAY!</h1>
+  <p>Your Destination for Pokémon Trading Card Collection.</p>
+  <p>Collect Your Favorite Cards and Discover Something Special!</p>
+  <a href="#shop" class="btn">EXPLORE COLLECTION</a>
 </div>
 
-<!-- POKEMON DECORATION -->
-<div class="decor">
-  ⚡ ✦ POKÉMON TCG ✦ ⚡
-</div>
+<section id="shop">
+  <div class="heading">
+    <h2>OUR PRODUCTS</h2>
+    <p>Choose your favorite collection below.</p>
+  </div>
 
-<!-- SINGLE CARDS -->
-<section id="products">
-  <h2 class="section-title">SINGLE CARDS</h2>
-  <p class="section-subtitle">
-    Discover your favorite Pokémon cards.
-  </p>
-
-  <div class="products">
-
-    <div class="product-card">
-      <img src="images/metagross-sar.jpg" alt="Metagross SAR">
-      <h3>Metagross SAR English</h3>
-      <p>USD $51.54</p>
-      <p class="product-price">Rp950.000</p>
-      <a class="order-button" href="https://wa.me/6287786198998">ORDER NOW</a>
+  <div class="categories">
+    <div class="category" onclick="showProducts('single')">
+      <div class="symbol">⚡</div>
+      <h3>SINGLE CARDS</h3>
+      <p>Explore individual Pokémon cards.</p>
     </div>
-
-    <div class="product-card">
-      <img src="images/canari-sar.jpg" alt="Canari SAR">
-      <h3>Canari SAR English</h3>
-      <p>USD $29.84</p>
-      <p class="product-price">Rp600.000</p>
-      <a class="order-button" href="https://wa.me/6287786198998">ORDER NOW</a>
+    <div class="category" onclick="showProducts('special')">
+      <div class="symbol">💎</div>
+      <h3>SPECIAL SET</h3>
+      <p>Discover exclusive collections.</p>
     </div>
-
-    <div class="product-card">
-      <img src="images/palkia-x.jpg" alt="Palkia X">
-      <h3>Palkia X 30th</h3>
-      <p>USD $4.88</p>
-      <p class="product-price">Rp90.000</p>
-      <a class="order-button" href="https://wa.me/6287786198998">ORDER NOW</a>
+    <div class="category" onclick="showProducts('booster')">
+      <div class="symbol">🎴</div>
+      <h3>BOOSTER PACK</h3>
+      <p>Open your next Pokémon adventure.</p>
     </div>
-
-    <div class="product-card">
-      <img src="images/pikachu-30th.jpg" alt="All 30th Pikachu">
-      <h3>All 30th Pikachu</h3>
-      <p>USD $0.016</p>
-      <p class="product-price">Rp300.000</p>
-      <a class="order-button" href="https://wa.me/6287786198998">ORDER NOW</a>
-    </div>
-
   </div>
 </section>
 
-<!-- SPECIAL SET -->
-<section class="special">
-  <h2 class="section-title">✦ SPECIAL SET ✦</h2>
-  <p class="section-subtitle">
-    Special collection for Pokémon TCG collectors.
-  </p>
-
-  <div class="products">
-
-    <div class="product-card">
-      <img src="images/aura-badai.jpg" alt="Aura Badai">
-      <h3>Aura Badai</h3>
-      <p class="stock">STOCK: 3x</p>
-      <p>USD $2.98</p>
-      <p class="product-price">Rp55.000</p>
-      <a class="order-button" href="https://wa.me/6287786198998">ORDER NOW</a>
-    </div>
-
+<section id="product-list">
+  <div class="heading">
+    <h2 id="product-title">SELECT YOUR COLLECTION</h2>
+    <p id="product-subtitle">Click a category to explore products.</p>
   </div>
+  <div class="products" id="products"></div>
 </section>
 
-<!-- BOOSTER PACK -->
-<section>
-  <h2 class="section-title">BOOSTER PACK</h2>
-  <p class="section-subtitle">
-    Open your next Pokémon TCG adventure!
-  </p>
-
-  <div class="products">
-
-    <div class="product-card">
-      <img src="images/booster-30th.jpg" alt="30th Booster Pack">
-      <h3>30th Booster Pack</h3>
-      <p>USD $3.26</p>
-      <p class="product-price">Rp60.000</p>
-      <a class="order-button" href="https://wa.me/6287786198998">ORDER NOW</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
 <section id="contact">
-  <h2 class="section-title">CONTACT US</h2>
-  <p class="section-subtitle">
-    Have questions? Contact our team!
-  </p>
-
-  <div class="contact-box">
-    <h2 style="color:#e5bd55;">POKEGAMES CUSTOMER SERVICE</h2>
+  <div class="heading">
+    <h2>CONTACT US</h2>
+    <p>Need help? Our customer service is ready to assist you!</p>
+  </div>
+  <div class="customer">
+    <img src="images/customer-service.webp"
+         alt="PokeGames Customer Service">
+    <h3>POKEGAMES CUSTOMER SERVICE</h3>
     <p>WhatsApp: 0877-8619-8998</p>
-
-    <div class="social-links">
-      <a href="https://wa.me/6287786198998">WHATSAPP CS</a>
-      <a href="https://chat.whatsapp.com/BxY4sfwAqDnCY9UnKYaUod">WHATSAPP GROUP</a>
-      <a href="https://www.tiktok.com/@pokegroub_play">TIKTOK</a>
-      <a href="https://www.instagram.com/pokegroub_play">INSTAGRAM</a>
-    </div>
+    <a class="btn" href="https://wa.me/6287786198998">
+      CONTACT CUSTOMER SERVICE
+    </a>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <p><strong>POKEGAMES PLAY</strong></p>
-  <p>Pokémon Trading Card Game Store</p>
-  <p style="margin-top:10px;">Website Version 1.1 | © 2026 PokeGames Play</p>
+  <strong>POKEGAMES PLAY</strong><br>
+  Pokémon Trading Card Store<br>
+  © 2026 PokeGames Play. All Rights Reserved.
 </footer>
+
+<script>
+const products = {
+  single: [
+    {name:"Metagross SAR English",usd:"$51.54",idr:"Rp950.000",img:"metagross-sar.jpg"},
+    {name:"Canari SAR English",usd:"$29.84",idr:"Rp600.000",img:"canari-sar.jpg"},
+    {name:"Palkia X 30th",usd:"$4.88",idr:"Rp90.000",img:"palkia-x.jpg"},
+    {name:"All 30th Pikachu",usd:"$0.016",idr:"Rp300.000",img:"pikachu-30th.jpg"}
+  ],
+  special: [
+    {name:"Aura Badai",usd:"$2.98",idr:"Rp55.000",stock:"3x",img:"aura-badai.jpg"}
+  ],
+  booster: [
+    {name:"30th Booster Pack",usd:"$3.26",idr:"Rp60.000",img:"booster-30th.jpg"}
+  ]
+};
+
+function showProducts(category) {
+  const area = document.getElementById("products");
+  const title = document.getElementById("product-title");
+  const subtitle = document.getElementById("product-subtitle");
+
+  const names = {
+    single:"SINGLE CARDS",
+    special:"SPECIAL SET",
+    booster:"BOOSTER PACK"
+  };
+
+  title.textContent = names[category];
+  subtitle.textContent = "Available Pokémon TCG Collection";
+
+  area.innerHTML = products[category].map(item => `
+    <div class="card">
+      <img src="images/${item.img}" alt="${item.name}">
+      <h3>${item.name}</h3>
+      <p class="stock">STOCK: ${item.stock || "1x"}</p>
+      <div class="price">
+        USD ${item.usd}<br>
+        IDR ${item.idr}
+      </div>
+      <a class="order"
+         href="https://wa.me/6287786198998?text=${encodeURIComponent('Hello PokeGames! I want to order ' + item.name)}"
+         target="_blank">
+         ORDER NOW
+      </a>
+    </div>
+  `).join("");
+
+  document.getElementById("product-list")
+    .scrollIntoView({behavior:"smooth"});
+}
+</script>
 
 </body>
 </html>
