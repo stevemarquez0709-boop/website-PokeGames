@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>How to Buy | PokeGames Play</title>
+<title>PokeGames Play | Pokémon TCG Store</title>
 
 <style>
 :root {
@@ -16,164 +14,154 @@
   --white:#f4f8ff;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
-  font-family:Arial,sans-serif;
+  background:var(--bg);
   color:var(--white);
-  background:radial-gradient(circle at 50% -10%,#123a68,#071326 50%,var(--bg));
+  font-family:Arial,sans-serif;
 }
 
 header {
-  padding:20px 6%;
+  background:#08152a;
+  padding:15px 20px;
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  background:rgba(4,11,25,.96);
-  border-bottom:1px solid #1679b8;
+  gap:15px;
+  border-bottom:1px solid var(--blue);
+  position:sticky;
+  top:0;
+  z-index:100;
 }
 
-.brand {
-  color:var(--cyan);
-  font-size:21px;
-  font-weight:900;
+.logo {
+  width:55px;
+  height:55px;
+  object-fit:contain;
 }
 
-.version {
-  display:block;
-  font-size:10px;
-  margin-top:5px;
-  color:#dffaff;
-}
-
-.home-btn {
-  padding:11px 18px;
+.menu-button {
+  background:transparent;
   border:1px solid var(--blue);
-  border-radius:8px;
   color:var(--cyan);
-  background:#0b2947;
+  font-size:26px;
+  padding:5px 12px;
+  cursor:pointer;
+  border-radius:8px;
+}
+
+nav {
+  display:none;
+  position:absolute;
+  top:85px;
+  left:15px;
+  background:#0b1830;
+  border:1px solid var(--blue);
+  border-radius:10px;
+  min-width:190px;
+  padding:10px;
+  box-shadow:0 0 15px #16baff55;
+}
+
+nav.show { display:block; }
+
+nav a {
+  display:block;
+  color:white;
   text-decoration:none;
-  font-size:13px;
+  padding:13px;
+  border-radius:6px;
+}
+
+nav a:hover {
+  background:#12365a;
+  color:var(--cyan);
+}
+
+.hero {
+  text-align:center;
+  padding:65px 20px;
+  background:linear-gradient(135deg,#07152b,#102c50);
+}
+
+.hero h1 {
+  color:var(--cyan);
+  font-size:38px;
+  text-shadow:0 0 15px #16baff;
+}
+
+.hero p {
+  color:#d6eaff;
+  line-height:1.7;
+}
+
+.section {
+  padding:35px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.section h2 {
+  color:var(--cyan);
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.product {
+  background:var(--panel);
+  border:1px solid #16466b;
+  border-radius:12px;
+  padding:15px;
+  text-align:center;
+}
+
+.product img {
+  width:100%;
+  height:190px;
+  object-fit:contain;
+}
+
+.product h3 { color:var(--cyan); }
+
+.price {
+  font-size:18px;
   font-weight:bold;
 }
 
-.home-btn:hover {
-  background:#087fc1;
-  color:white;
-}
-
-.banner {
-  text-align:center;
-  padding:65px 20px;
-  background:linear-gradient(120deg,#061329,#0c3152);
-}
-
-.banner h1 {
-  color:var(--cyan);
-  font-size:clamp(30px,6vw,48px);
-}
-
-.banner p {
-  color:#d1e3f8;
-  line-height:1.7;
-}
-
-.container {
-  max-width:850px;
-  margin:45px auto;
-  padding:0 20px;
-}
-
-.step {
-  display:flex;
-  gap:20px;
-  align-items:flex-start;
-  padding:23px;
-  margin-bottom:20px;
-  background:var(--panel);
-  border:1px solid #17649a;
-  border-radius:13px;
-  transition:.3s;
-}
-
-.step:hover {
-  transform:translateY(-4px);
-  box-shadow:0 0 18px #16baff44;
-}
-
-.number {
-  min-width:45px;
-  height:45px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:10px;
-  background:linear-gradient(120deg,#087fc1,#20c6ed);
-  color:#001321;
-  font-size:21px;
-  font-weight:900;
-}
-
-.step h2 {
-  color:var(--cyan);
-  font-size:18px;
-  margin:3px 0 10px;
-}
-
-.step p {
-  color:#c5d6ea;
-  line-height:1.7;
-  margin:0;
-}
-
-.note {
-  margin-top:30px;
-  padding:22px;
+.contact {
   text-align:center;
   background:#0b1830;
-  border:1px solid var(--blue);
+  padding:30px 15px;
   border-radius:12px;
 }
 
-.note h2 {
-  color:var(--cyan);
-}
-
-.note p {
-  color:#d1e3f8;
-  line-height:1.7;
+.contact a {
+  display:inline-block;
+  background:#16baff;
+  color:#00101d;
+  padding:13px 22px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
 }
 
 footer {
-  margin-top:60px;
-  padding:25px;
   text-align:center;
-  background:#030814;
-  border-top:1px solid #1679b8;
-  color:#9fb5cf;
+  padding:20px;
+  color:#8ba9c7;
+  border-top:1px solid #16466b;
 }
 
 @media(max-width:600px) {
-  header {
-    padding:15px 5%;
-  }
-
-  .brand {
-    font-size:17px;
-  }
-
-  .step {
-    padding:17px;
-    gap:13px;
-  }
-
-  .number {
-    min-width:38px;
-    height:38px;
-  }
+  .hero h1 { font-size:28px; }
+  header { padding:12px; }
 }
 </style>
 </head>
@@ -181,92 +169,93 @@ footer {
 <body>
 
 <header>
-  <div class="brand">
-    POKEGAMES PLAY
-    <span class="version">WEBSITE UPDATE 1.3</span>
-  </div>
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
 
-  <a href="index.html" class="home-btn">← BACK TO HOME</a>
+  <nav id="menu">
+    <a href="index.html#home" onclick="toggleMenu()">HOME</a>
+    <a href="index.html#contact" onclick="toggleMenu()">CONTACT US</a>
+    <a href="how-to-buy.html">HOW TO BUY</a>
+  </nav>
+
+  <img src="images/pokegames-logo.jpeg" class="logo" alt="PokeGames Logo">
+  <strong>PokeGames Play</strong>
 </header>
 
-<div class="banner">
-  <h1>HOW TO BUY</h1>
-  <p>Your Guide to Shopping at PokeGames Play.</p>
-  <p>Follow These Simple Steps to Get Your Favorite Cards!</p>
-</div>
+<section class="hero" id="home">
+  <h1>POKEGAMES PLAY</h1>
+  <p>YOUR TRUSTED POKÉMON TCG STORE</p>
+  <p>Discover Pokémon cards, special collections, and exclusive products.</p>
+</section>
 
-<div class="container">
+<section class="section" id="shop">
+  <h2>OUR PRODUCTS</h2>
 
-  <div class="step">
-    <div class="number">01</div>
-    <div>
-      <h2>EXPLORE OUR COLLECTION</h2>
-      <p>
-        Visit our homepage and explore our Pokémon TCG collections,
-        including Single Cards, Special Sets, and Booster Packs.
-      </p>
+  <div class="products">
+
+    <div class="product">
+      <img src="images/metagross-sar.jpg" alt="Metagross SAR">
+      <h3>Metagross SAR</h3>
+      <p>English</p>
+      <p class="price">Rp950.000</p>
+      <p>Stock: 1</p>
     </div>
-  </div>
 
-  <div class="step">
-    <div class="number">02</div>
-    <div>
-      <h2>CHOOSE YOUR PRODUCT</h2>
-      <p>
-        Select your favorite product and check its details,
-        price, and availability.
-      </p>
+    <div class="product">
+      <img src="images/canari-sar.jpg" alt="Canari SAR">
+      <h3>Canari SAR</h3>
+      <p>English</p>
+      <p class="price">Rp600.000</p>
+      <p>Stock: 1</p>
     </div>
-  </div>
 
-  <div class="step">
-    <div class="number">03</div>
-    <div>
-      <h2>CLICK ORDER NOW</h2>
-      <p>
-        Click the ORDER NOW button on your selected product
-        to start your order.
-      </p>
+    <div class="product">
+      <img src="images/palkia-x.jpg" alt="Palkia X">
+      <h3>Palkia X 30th</h3>
+      <p class="price">Rp90.000</p>
+      <p>Stock: 1</p>
     </div>
-  </div>
 
-  <div class="step">
-    <div class="number">04</div>
-    <div>
-      <h2>CONFIRM YOUR ORDER</h2>
-      <p>
-        You will be redirected to WhatsApp.
-        Confirm your selected product and order details
-        with our customer service team.
-      </p>
+    <div class="product">
+      <img src="images/pikachu-30th.jpg" alt="All 30th Pikachu">
+      <h3>All 30th Pikachu</h3>
+      <p class="price">Rp300.000</p>
+      <p>Stock: 1</p>
     </div>
-  </div>
 
-  <div class="step">
-    <div class="number">05</div>
-    <div>
-      <h2>COMPLETE YOUR PURCHASE</h2>
-      <p>
-        Follow the payment and delivery instructions
-        provided by our customer service team.
-      </p>
+    <div class="product">
+      <img src="images/aura-badai.jpg" alt="Aura Badai">
+      <h3>Aura Badai</h3>
+      <p class="price">Rp55.000</p>
+      <p>Stock: 3</p>
     </div>
-  </div>
 
-  <div class="note">
-    <h2>THANK YOU FOR SHOPPING WITH US!</h2>
-    <p>
-      PokeGames Play — Your Destination for Pokémon Trading Card Collection.
-    </p>
-  </div>
+    <div class="product">
+      <img src="images/booster-30th.jpg" alt="30th Booster Pack">
+      <h3>30th Booster Pack</h3>
+      <p class="price">Rp60.000</p>
+      <p>Stock: 1</p>
+    </div>
 
-</div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h2>CONTACT US</h2>
+  <div class="contact">
+    <p>Have questions? Contact our team.</p>
+    <a href="https://wa.me/6287786189988" target="_blank">CONTACT VIA WHATSAPP</a>
+  </div>
+</section>
 
 <footer>
-  <strong>POKEGAMES PLAY</strong><br>
-  Pokémon Trading Card Store<br>
-  © 2026 PokeGames Play. All Rights Reserved.
+  PokeGames Play | WEBSITE UPDATE 1.3
 </footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("show");
+}
+</script>
 
 </body>
 </html>
