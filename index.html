@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PokeGames Play | Pokémon TCG Store</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--bg:#050b18;--panel:#0b1830;--blue:#16baff;--cyan:#69e8ff;--white:#f4f8ff}
 *{box-sizing:border-box}
@@ -45,7 +48,7 @@ section{padding:45px 7%;scroll-margin-top:90px}
 .category h3,.card h3{color:var(--cyan)}
 .games-feature{padding:20px;margin-bottom:25px;border:2px solid #ffe18a;border-radius:15px;background:linear-gradient(110deg,#50320b,#b88625,#f5d879,#9b6919);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;color:#241500}
 .games-title{font-size:42px;font-weight:900;color:#fff5c4;letter-spacing:5px}
-.games-product{background:#fff6d8;border-radius:10px;padding:13px 18px;color:#3b2600}
+.games-product{background:#fff6d8;border-radius:10px;padding:13px 18px;color:#3b2600;min-width:200px}
 .games-product h3{color:#80520a}
 .games-product button{padding:10px;background:#54320a;color:white;border:0;border-radius:7px}
 .card img{width:100%;height:210px;object-fit:contain;background:#071326;border-radius:8px}
@@ -54,13 +57,12 @@ section{padding:45px 7%;scroll-margin-top:90px}
 .sold-out{color:#ff7777!important}
 .order{width:100%;padding:12px;background:#078bc7;color:white;border:0;border-radius:7px;font-weight:bold;margin-top:10px}
 .filter-overlay,.cart-overlay,.register-overlay{display:none;position:fixed;inset:0;z-index:110;background:#000c;padding:15px;overflow:auto}
-.filter-overlay.show,.cart-overlay.show{display:flex;justify-content:center;align-items:center}
-.register-overlay.show{display:flex;justify-content:center;align-items:center}
+.filter-overlay.show,.cart-overlay.show,.register-overlay.show{display:flex;justify-content:center;align-items:center}
 .filter-page,.cart-box,.register-box{width:100%;max-width:650px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--blue);border-radius:15px;padding:20px}
 .filter-page{max-width:900px}
 .filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .filter-group label,.register-field label{display:block;margin-bottom:7px}
-.filter-group input,.register-field input{width:100%;padding:13px;background:#071326;color:white;border:1px solid #17649a;border-radius:7px;font-size:16px}
+.filter-group input,.filter-group select,.register-field input{width:100%;padding:13px;background:#071326;color:white;border:1px solid #17649a;border-radius:7px;font-size:16px}
 .filter-actions{display:flex;gap:10px;margin-top:18px}
 .filter-actions button,.register-submit{flex:1;padding:13px;border:0;border-radius:8px;font-weight:bold}
 .filter-btn{background:#34445b;color:white}
@@ -79,12 +81,13 @@ footer{text-align:center;padding:25px;background:#030814;color:#9fb5cf}
 .cart-total{font-size:20px;font-weight:bold;color:var(--cyan)}
 .checkout-btn,.clear-cart{width:100%;padding:13px;border:0;border-radius:8px;margin-top:8px}
 .checkout-btn{background:linear-gradient(100deg,#087fc1,#20c6ed)}
+.checkout-btn:disabled{opacity:.5;cursor:not-allowed}
 .clear-cart{background:#34445b;color:white}
 .register-box{max-width:460px}
 .register-field{margin:14px 0}
 .register-submit{width:100%;margin-top:10px}
 .register-note{font-size:12px;color:#b8cce2;line-height:1.6;text-align:center}
-#toast{position:fixed;top:90px;right:18px;z-index:200;background:#0b1830;border:1px solid var(--cyan);border-radius:9px;padding:14px;opacity:0;pointer-events:none;transition:.3s}
+#toast{position:fixed;top:90px;right:18px;z-index:200;background:#0b1830;border:1px solid var(--cyan);border-radius:9px;padding:14px;opacity:0;pointer-events:none;transition:.3s;max-width:90%}
 #toast.show{opacity:1}
 #snowContainer{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
 .snowflake{position:absolute;top:-20px;color:white;animation:snowfall linear infinite}
@@ -103,14 +106,16 @@ section{padding:35px 5%}
 }
 </style>
 </head>
+
 <body>
 <div id="snowContainer"></div>
 <div id="toast"></div>
+
 <header>
 <button class="menu-button" onclick="toggleMenu()">☰</button>
 <div class="brand">
 <img class="brand-mark" src="pokegames-logo.jpeg" alt="PokeGames Logo">
-<div><div class="brand-name">POKEGAMES</div><span class="version">WEBSITE UPDATE 1.9</span></div>
+<div><div class="brand-name">POKEGAMES</div><span class="version">WEBSITE UPDATE 2.0</span></div>
 </div>
 <nav id="mainMenu">
 <a href="index.html#home" onclick="closeMenu()">HOME</a>
@@ -120,47 +125,60 @@ section{padding:35px 5%}
 <button class="register-button" id="registerButton" onclick="openRegister()">👤 REGISTER</button>
 <button class="cart-button" onclick="openCart()">🛒 CART <span class="cart-count" id="cartCount">0</span></button>
 </header>
+
 <div class="xmas-banner">🎄 10% X-MAS SALE 🎄<span>ENJOY 10% OFF YOUR TOTAL PURCHASE!</span></div>
-<div class="update">✦ POKEGAMES UPDATE 1.9 ✦</div>
+<div class="update">✦ POKEGAMES UPDATE 2.0 ✦</div>
+
 <div class="hero" id="home">
 <h1>WELCOME TO POKEGAMES PLAY!</h1>
 <p>Your Destination for Pokémon Trading Card Collection.</p>
 <p>Collect Your Favorite Cards and Discover Something Special!</p>
 <a href="#shop" class="btn">EXPLORE COLLECTIONS</a>
 </div>
+
 <section id="shop">
 <div class="collection-top">
 <div class="heading"><h2>OUR COLLECTIONS</h2><p>Choose your favorite collection below.</p></div>
 <button class="filter-toggle" onclick="openFilters()">☷ FILTER</button>
 </div>
+
 <div class="games-feature">
 <div class="games-title">✨ GAMES ✨</div>
-<div class="games-product">
-<h3>🎁 MYSTERY PACK</h3><p>STOCK: UNLIMITED ∞</p><p>USD $0.81</p><p>Rp15.000</p>
-<button onclick="addToCart('games',0)">🛒 ADD TO CART</button>
+<div class="games-product" id="gamesProduct">
+<h3>Loading products...</h3>
 </div>
 </div>
+
 <div class="categories">
 <div class="category" onclick="showProducts('single')"><div class="symbol">⚡</div><h3>SINGLE CARDS</h3><p>Explore individual Pokémon cards.</p></div>
 <div class="category" onclick="showProducts('special')"><div class="symbol">💎</div><h3>SPECIAL SET</h3><p>Discover exclusive collections.</p></div>
 <div class="category" onclick="showProducts('booster')"><div class="symbol">🎴</div><h3>BOOSTER PACK</h3><p>Open your next Pokémon adventure.</p></div>
 </div>
 </section>
+
 <section id="product-list" style="display:none">
-<div class="heading"><h2 id="product-title">SELECT YOUR COLLECTION</h2><p id="product-subtitle">Click a category to explore products.</p></div>
-<p id="resultCount"></p><div class="products" id="products"></div>
+<div class="heading">
+<h2 id="product-title">SELECT YOUR COLLECTION</h2>
+<p id="product-subtitle">Click a category to explore products.</p>
+</div>
+<p id="resultCount"></p>
+<div class="products" id="products"></div>
 </section>
+
 <section id="contact">
 <div class="heading"><h2>CONTACT US</h2><p>Need help? Our customer service is ready to assist you!</p></div>
 <div class="customer">
 <img src="images/CS%20pokegames.jpeg" alt="PokeGames Customer Service">
-<h3>POKEGAMES CUSTOMER SERVICE</h3><p>WhatsApp: 0877-8619-8998</p>
+<h3>POKEGAMES CUSTOMER SERVICE</h3>
+<p>WhatsApp: 0877-8619-8998</p>
 <a class="btn" href="https://wa.me/6287786198998">CONTACT CUSTOMER SERVICE</a>
 </div>
 </section>
+
 <footer><strong>POKEGAMES PLAY</strong><br>🎄 Merry Christmas & Happy Collecting! 🎄<br>Pokémon Trading Card Store<br>© 2026 PokeGames Play. All Rights Reserved.</footer>
 
-<div class="filter-overlay" id="filterOverlay"><div class="filter-page">
+<div class="filter-overlay" id="filterOverlay">
+<div class="filter-page">
 <div class="cart-header"><h2>🔎 FILTER PRODUCTS</h2><button class="close-cart" onclick="closeFilters()">✕</button></div>
 <div class="filter-grid">
 <div class="filter-group"><label>Search Product</label><input id="searchInput" type="search" placeholder="Search product..."></div>
@@ -169,8 +187,12 @@ section{padding:35px 5%}
 <div class="filter-group"><label>Minimum Price (IDR)</label><input id="minPrice" type="number" min="0" step="1000"></div>
 <div class="filter-group"><label>Maximum Price (IDR)</label><input id="maxPrice" type="number" min="0" step="1000"></div>
 </div>
-<div class="filter-actions"><button class="filter-btn" onclick="resetFilters()">RESET FILTERS</button><button class="confirm-filter" onclick="confirmFilters()">✓ CONFIRM FILTER</button></div>
-</div></div>
+<div class="filter-actions">
+<button class="filter-btn" onclick="resetFilters()">RESET FILTERS</button>
+<button class="confirm-filter" onclick="confirmFilters()">✓ CONFIRM FILTER</button>
+</div>
+</div>
+</div>
 
 <div class="register-overlay" id="registerOverlay" onclick="if(event.target===this)closeRegister()">
 <div class="register-box">
@@ -182,7 +204,8 @@ section{padding:35px 5%}
 <button class="register-submit">REGISTER NOW</button>
 </form>
 <p class="register-note">Registration will open WhatsApp. Press SEND to complete.</p>
-</div></div>
+</div>
+</div>
 
 <div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
 <div class="cart-box">
@@ -195,77 +218,368 @@ section{padding:35px 5%}
 <p class="cart-total"><span>TOTAL PAYMENT</span><span id="cartTotalPrice">Rp0</span></p>
 <button class="checkout-btn" id="checkoutButton" onclick="checkoutWhatsApp()" disabled>ORDER NOW VIA WHATSAPP</button>
 <button class="clear-cart" onclick="clearCart()">CLEAR CART</button>
-</div></div></div>
+</div>
+</div>
+</div>
 
 <script>
-const $=id=>document.getElementById(id);
-function notify(m){$("toast").textContent="✦ "+m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
+const $ = id => document.getElementById(id);
+
+const SUPABASE_URL = "https://fklfcnunlfovjakhofej.supabase.co";
+const SUPABASE_KEY = "sb_publishable_v-TGdvuh1aa1vUg6Ju32eA_ybeKpHSr";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function notify(m){
+  $("toast").textContent = "✦ " + m;
+  $("toast").classList.add("show");
+  setTimeout(() => $("toast").classList.remove("show"), 3500);
+}
+
 function toggleMenu(){$("mainMenu").classList.toggle("show")}
 function closeMenu(){$("mainMenu").classList.remove("show")}
 
-/* Data produk: tetap sama dengan Update 1.8 */
-const products={
-single:[
-{name:"Metagross SAR English",usd:"$51.54",price:950000,stock:1,img:"metagross-sar.jpg"},
-{name:"Canari SAR English",usd:"$29.84",price:600000,stock:1,img:"canari-sar.jpg"},
-{name:"Palkia X 30th",usd:"$4.88",price:90000,stock:1,img:"palkia-x.jpg"},
-{name:"All 30th Pikachu",usd:"$0.016",price:300000,stock:0,img:"pikachu-30th.jpg"}],
-special:[{name:"Aura Badai",usd:"$2.98",price:55000,stock:3,img:"aura-badai.jpg"}],
-booster:[{name:"30th Booster Pack",usd:"$3.26",price:60000,stock:42,img:"booster-30th.jpg"}],
-games:[{name:"Mystery Pack",usd:"$0.81",price:15000,stock:Infinity,img:"mystery-pack.jpg"}]
+let products = {
+  single: [],
+  special: [],
+  booster: [],
+  games: []
 };
-let currentCategory=null,cart=[],sortValue="recommended",stockValue="all";
-function money(n){return "Rp"+n.toLocaleString("id-ID")}
-function openRegister(){if(localStorage.getItem("pg_registered"))return notify("You are already registered!");$("registerOverlay").classList.add("show")}
-function closeRegister(){$("registerOverlay").classList.remove("show")}
-function submitRegistration(e){
-e.preventDefault();
-const name=$("registerName").value.trim(),phone=$("registerPhone").value.trim();
-if(!name||!phone)return;
-const msg="Hello PokeGames Play! I would like to register as a member.\n\nName: "+name+"\nPhone Number: "+phone+"\n\nPlease register my details. Thank you!";
-window.open("https://wa.me/6287786198998?text="+encodeURIComponent(msg),"_blank");
-localStorage.setItem("pg_registered","1");
-$("registerButton").style.display="none";
-closeRegister();$("registerForm").reset();
-notify("Registration message prepared in WhatsApp!");
+
+let currentCategory = null;
+let cart = [];
+let sortValue = "recommended";
+let stockValue = "all";
+
+function money(n){
+  return "Rp" + Number(n || 0).toLocaleString("id-ID");
 }
-function updateRegisterButton(){if(localStorage.getItem("pg_registered"))$("registerButton").style.display="none"}
+
+function normalizeCategory(category){
+  const c = String(category || "").toLowerCase().trim();
+
+  if(c.includes("single")) return "single";
+  if(c.includes("special")) return "special";
+  if(c.includes("booster")) return "booster";
+  if(c.includes("game")) return "games";
+
+  return c;
+}
+
+function productImage(image){
+  if(!image) return "";
+  if(image.startsWith("http://") || image.startsWith("https://")) return image;
+  if(image.startsWith("images/")) return image;
+  return "images/" + image;
+}
+
+async function loadProducts(){
+  try{
+    const {data,error} = await db
+      .from("products")
+      .select("*")
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    products = {
+      single: [],
+      special: [],
+      booster: [],
+      games: []
+    };
+
+    data.forEach(p => {
+      const category = normalizeCategory(p.category);
+
+      if(!products[category]) return;
+
+      products[category].push({
+        id: p.id,
+        name: p.name,
+        usd: p.usd || "",
+        price: Number(p.price) || 0,
+        stock: Number(p.stock) || 0,
+        img: p.image || ""
+      });
+    });
+
+    renderGames();
+
+    if(currentCategory) applyFilters();
+
+    console.log("Supabase products loaded:",products);
+  }catch(error){
+    console.error("Supabase product error:",error);
+    $("gamesProduct").innerHTML = "<h3>Products could not be loaded</h3><p>Check Supabase permissions.</p>";
+    notify("Product loading error: " + error.message);
+  }
+}
+
+function renderGames(){
+  const container = $("gamesProduct");
+  const games = products.games;
+
+  if(!games.length){
+    container.innerHTML = "<h3>🎁 GAMES</h3><p>No games products available.</p>";
+    return;
+  }
+
+  container.innerHTML = games.map((p,i) => `
+    <div style="margin-bottom:12px">
+      <h3>🎁 ${p.name}</h3>
+      <p>STOCK: ${p.stock > 0 ? p.stock + "x" : "SOLD OUT"}</p>
+      ${p.usd ? `<p>USD ${p.usd}</p>` : ""}
+      <p>${money(p.price)}</p>
+      ${p.stock > 0
+        ? `<button onclick="addToCart('games',${i})">🛒 ADD TO CART</button>`
+        : `<p class="sold-out">SOLD OUT</p>`}
+    </div>
+  `).join("");
+}
+
+function openRegister(){
+  if(localStorage.getItem("pg_registered")) return notify("You are already registered!");
+  $("registerOverlay").classList.add("show");
+}
+
+function closeRegister(){
+  $("registerOverlay").classList.remove("show");
+}
+
+function submitRegistration(e){
+  e.preventDefault();
+
+  const name = $("registerName").value.trim();
+  const phone = $("registerPhone").value.trim();
+
+  if(!name || !phone) return;
+
+  const msg = "Hello PokeGames Play! I would like to register as a member.\n\nName: " + name + "\nPhone Number: " + phone + "\n\nPlease register my details. Thank you!";
+
+  window.open("https://wa.me/6287786198998?text=" + encodeURIComponent(msg),"_blank");
+
+  localStorage.setItem("pg_registered","1");
+  $("registerButton").style.display = "none";
+  closeRegister();
+  $("registerForm").reset();
+  notify("Registration message prepared in WhatsApp!");
+}
+
+function updateRegisterButton(){
+  if(localStorage.getItem("pg_registered")){
+    $("registerButton").style.display = "none";
+  }
+}
+
 function openFilters(){$("filterOverlay").classList.add("show")}
 function closeFilters(){$("filterOverlay").classList.remove("show")}
-function confirmFilters(){sortValue=$("sortSelect").value;stockValue=$("stockSelect").value;applyFilters();closeFilters();if(currentCategory)$("product-list").scrollIntoView({behavior:"smooth"})}
-function resetFilters(){ $("searchInput").value="";$("minPrice").value="";$("maxPrice").value="";$("sortSelect").value="recommended";$("stockSelect").value="all";sortValue="recommended";stockValue="all";applyFilters()}
-function showProducts(c){currentCategory=c;$("product-list").style.display="block";$("product-title").textContent={single:"SINGLE CARDS",special:"SPECIAL SET",booster:"BOOSTER PACK"}[c];$("product-subtitle").textContent="Available Pokémon TCG Collection";applyFilters();$("product-list").scrollIntoView({behavior:"smooth"})}
+
+function confirmFilters(){
+  sortValue = $("sortSelect").value;
+  stockValue = $("stockSelect").value;
+  applyFilters();
+  closeFilters();
+
+  if(currentCategory){
+    $("product-list").scrollIntoView({behavior:"smooth"});
+  }
+}
+
+function resetFilters(){
+  $("searchInput").value = "";
+  $("minPrice").value = "";
+  $("maxPrice").value = "";
+  $("sortSelect").value = "recommended";
+  $("stockSelect").value = "all";
+  sortValue = "recommended";
+  stockValue = "all";
+  applyFilters();
+}
+
+function showProducts(c){
+  currentCategory = c;
+  $("product-list").style.display = "block";
+
+  $("product-title").textContent = {
+    single:"SINGLE CARDS",
+    special:"SPECIAL SET",
+    booster:"BOOSTER PACK",
+    games:"GAMES"
+  }[c] || c.toUpperCase();
+
+  $("product-subtitle").textContent = "Available Pokémon TCG Collection";
+
+  applyFilters();
+  $("product-list").scrollIntoView({behavior:"smooth"});
+}
+
 function applyFilters(){
-if(!currentCategory)return;
-let search=$("searchInput").value.toLowerCase().trim(),min=$("minPrice").value,max=$("maxPrice").value;
-let list=products[currentCategory].map((p,i)=>({...p,index:i})).filter(p=>p.name.toLowerCase().includes(search)&&(stockValue==="all"||(stockValue==="in"&&p.stock>0)||(stockValue==="out"&&p.stock===0))&&(min===""||p.price>=Number(min))&&(max===""||p.price<=Number(max)));
-if(sortValue==="low")list.sort((a,b)=>a.price-b.price);
-if(sortValue==="high")list.sort((a,b)=>b.price-a.price);
-if(sortValue==="newest")list.reverse();
-$("resultCount").textContent=`Showing ${list.length} of ${products[currentCategory].length} products`;
-$("products").innerHTML=list.length?list.map(p=>`<div class="card"><img src="images/${p.img}" alt="${p.name}"><h3>${p.name}</h3><p class="${p.stock>0?'stock':'sold-out'}">${p.stock===Infinity?'UNLIMITED STOCK ∞':p.stock>0?'IN STOCK: '+p.stock+'x':'SOLD OUT'}</p><div>USD ${p.usd}<br>IDR ${money(p.price)}</div>${p.stock>0?`<button class="order" onclick="addToCart('${currentCategory}',${p.index})">🛒 ADD TO CART</button>`:'<p class="sold-out">SOLD OUT</p>'}</div>`).join(""):'<div class="empty">No products found.</div>';
+  if(!currentCategory) return;
+
+  const source = products[currentCategory] || [];
+  const search = $("searchInput").value.toLowerCase().trim();
+  const min = $("minPrice").value;
+  const max = $("maxPrice").value;
+
+  let list = source
+    .map((p,i) => ({...p,index:i}))
+    .filter(p =>
+      p.name.toLowerCase().includes(search) &&
+      (
+        stockValue === "all" ||
+        (stockValue === "in" && p.stock > 0) ||
+        (stockValue === "out" && p.stock <= 0)
+      ) &&
+      (min === "" || p.price >= Number(min)) &&
+      (max === "" || p.price <= Number(max))
+    );
+
+  if(sortValue === "low") list.sort((a,b) => a.price - b.price);
+  if(sortValue === "high") list.sort((a,b) => b.price - a.price);
+  if(sortValue === "newest") list.reverse();
+
+  $("resultCount").textContent =
+    `Showing ${list.length} of ${source.length} products`;
+
+  $("products").innerHTML = list.length
+    ? list.map(p => `
+      <div class="card">
+        ${p.img ? `<img src="${productImage(p.img)}" alt="${p.name}">` : ""}
+        <h3>${p.name}</h3>
+        <p class="${p.stock > 0 ? "stock" : "sold-out"}">
+          ${p.stock > 0 ? "IN STOCK: " + p.stock + "x" : "SOLD OUT"}
+        </p>
+        ${p.usd ? `<div>USD ${p.usd}<br></div>` : ""}
+        <div>IDR ${money(p.price)}</div>
+        ${p.stock > 0
+          ? `<button class="order" onclick="addToCart('${currentCategory}',${p.index})">🛒 ADD TO CART</button>`
+          : `<p class="sold-out">SOLD OUT</p>`}
+      </div>
+    `).join("")
+    : '<div class="empty">No products found.</div>';
 }
-function addToCart(c,i){let p=products[c][i],old=cart.find(x=>x.name===p.name);if((old?.quantity||0)>=p.stock)return notify("Maximum stock reached!");if(old)old.quantity++;else cart.push({...p,quantity:1});updateCart();notify(p.name+" added to cart!")}
+
+function addToCart(c,i){
+  const p = products[c][i];
+  if(!p) return;
+
+  const old = cart.find(x => x.id === p.id);
+
+  if((old?.quantity || 0) >= p.stock){
+    return notify("Maximum stock reached!");
+  }
+
+  if(old) old.quantity++;
+  else cart.push({...p,quantity:1});
+
+  updateCart();
+  notify(p.name + " added to cart!");
+}
+
 function updateCart(){
-let count=cart.reduce((s,x)=>s+x.quantity,0),sub=cart.reduce((s,x)=>s+x.price*x.quantity,0),off=Math.round(sub*.1);
-$("cartCount").textContent=count;$("cartTotalItems").textContent=count;$("cartSubtotal").textContent=money(sub);$("cartDiscount").textContent="-"+money(off);$("cartTotalPrice").textContent=money(sub-off);$("checkoutButton").disabled=!cart.length;
-$("cartItems").innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-item"><img src="images/${x.img}" alt="${x.name}"><div><h3>${x.name}</h3><p>Unit Price: ${money(x.price)}</p><p>Subtotal: ${money(x.price*x.quantity)}</p><div class="cart-controls"><button class="qty-btn" onclick="changeQuantity(${i},-1)">−</button><span>${x.quantity}</span><button class="qty-btn" onclick="changeQuantity(${i},1)">+</button><button class="remove-btn" onclick="removeFromCart(${i})">REMOVE</button></div></div></div>`).join(""):'<div class="cart-empty">🛒<h3>Your cart is empty</h3></div>';
+  const count = cart.reduce((s,x) => s + x.quantity,0);
+  const sub = cart.reduce((s,x) => s + x.price * x.quantity,0);
+  const off = Math.round(sub * .1);
+
+  $("cartCount").textContent = count;
+  $("cartTotalItems").textContent = count;
+  $("cartSubtotal").textContent = money(sub);
+  $("cartDiscount").textContent = "-" + money(off);
+  $("cartTotalPrice").textContent = money(sub-off);
+  $("checkoutButton").disabled = !cart.length;
+
+  $("cartItems").innerHTML = cart.length
+    ? cart.map((x,i) => `
+      <div class="cart-item">
+        ${x.img ? `<img src="${productImage(x.img)}" alt="${x.name}">` : ""}
+        <div>
+          <h3>${x.name}</h3>
+          <p>Unit Price: ${money(x.price)}</p>
+          <p>Subtotal: ${money(x.price*x.quantity)}</p>
+          <div class="cart-controls">
+            <button class="qty-btn" onclick="changeQuantity(${i},-1)">−</button>
+            <span>${x.quantity}</span>
+            <button class="qty-btn" onclick="changeQuantity(${i},1)">+</button>
+            <button class="remove-btn" onclick="removeFromCart(${i})">REMOVE</button>
+          </div>
+        </div>
+      </div>
+    `).join("")
+    : '<div class="cart-empty">🛒<h3>Your cart is empty</h3></div>';
 }
-function changeQuantity(i,n){let x=cart[i];if(n>0&&x.quantity>=x.stock)return notify("Maximum stock reached!");x.quantity+=n;if(x.quantity<=0)cart.splice(i,1);updateCart()}
-function removeFromCart(i){cart.splice(i,1);updateCart()}
-function clearCart(){cart=[];updateCart();notify("Cart cleared")}
-function openCart(){$("cartOverlay").classList.add("show");updateCart()}
-function closeCart(){$("cartOverlay").classList.remove("show")}
+
+function changeQuantity(i,n){
+  const x = cart[i];
+  if(!x) return;
+
+  if(n > 0 && x.quantity >= x.stock){
+    return notify("Maximum stock reached!");
+  }
+
+  x.quantity += n;
+
+  if(x.quantity <= 0) cart.splice(i,1);
+
+  updateCart();
+}
+
+function removeFromCart(i){
+  cart.splice(i,1);
+  updateCart();
+}
+
+function clearCart(){
+  cart = [];
+  updateCart();
+  notify("Cart cleared");
+}
+
+function openCart(){
+  $("cartOverlay").classList.add("show");
+  updateCart();
+}
+
+function closeCart(){
+  $("cartOverlay").classList.remove("show");
+}
+
 function checkoutWhatsApp(){
-if(!cart.length)return;
-let sub=cart.reduce((s,x)=>s+x.price*x.quantity,0),off=Math.round(sub*.1);
-let msg="Hello PokeGames Play! I would like to place an order:\n\n";
-cart.forEach((x,i)=>msg+=(i+1)+". "+x.name+"\nQuantity: "+x.quantity+"\nUnit Price: "+money(x.price)+"\nSubtotal: "+money(x.price*x.quantity)+"\n\n");
-msg+="SUBTOTAL: "+money(sub)+"\nX-MAS DISCOUNT (10%): -"+money(off)+"\nFINAL PAYMENT: "+money(sub-off)+"\n\nPlease confirm my order. Thank you!";
-window.open("https://wa.me/6287786198998?text="+encodeURIComponent(msg),"_blank");
+  if(!cart.length) return;
+
+  const sub = cart.reduce((s,x) => s + x.price*x.quantity,0);
+  const off = Math.round(sub*.1);
+
+  let msg = "Hello PokeGames Play! I would like to place an order:\n\n";
+
+  cart.forEach((x,i) => {
+    msg += (i+1) + ". " + x.name +
+      "\nQuantity: " + x.quantity +
+      "\nUnit Price: " + money(x.price) +
+      "\nSubtotal: " + money(x.price*x.quantity) + "\n\n";
+  });
+
+  msg += "SUBTOTAL: " + money(sub) +
+    "\nX-MAS DISCOUNT (10%): -" + money(off) +
+    "\nFINAL PAYMENT: " + money(sub-off) +
+    "\n\nPlease confirm my order. Thank you!";
+
+  window.open("https://wa.me/6287786198998?text=" + encodeURIComponent(msg),"_blank");
 }
-for(let i=0;i<30;i++){let s=document.createElement("span");s.className="snowflake";s.textContent="❄";s.style.left=Math.random()*100+"%";s.style.fontSize=8+Math.random()*10+"px";s.style.animationDuration=6+Math.random()*8+"s";s.style.animationDelay=Math.random()*8+"s";$("snowContainer").appendChild(s)}
-updateRegisterButton();updateCart();
+
+for(let i=0;i<30;i++){
+  const s = document.createElement("span");
+  s.className = "snowflake";
+  s.textContent = "❄";
+  s.style.left = Math.random()*100 + "%";
+  s.style.fontSize = 8 + Math.random()*10 + "px";
+  s.style.animationDuration = 6 + Math.random()*8 + "s";
+  s.style.animationDelay = Math.random()*8 + "s";
+  $("snowContainer").appendChild(s);
+}
+
+updateRegisterButton();
+updateCart();
+loadProducts();
 </script>
 </body>
 </html>
