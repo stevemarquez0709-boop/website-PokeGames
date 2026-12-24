@@ -5,12 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PokeGames Play | Pokémon TCG Store</title>
+
 <style>
 :root{--bg:#050b18;--panel:#0b1830;--blue:#16baff;--cyan:#69e8ff;--white:#f4f8ff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(circle at 50% -10%,#123a68,#071326 50%,var(--bg));font-family:Arial;color:var(--white);overflow-x:hidden}
 button{cursor:pointer}
+
 header{position:sticky;top:0;z-index:20;background:#040b19f5;border-bottom:1px solid #1679b8;padding:12px 5%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
 .brand-mark{width:55px;height:55px;object-fit:contain}
@@ -24,6 +26,7 @@ nav{display:none;position:absolute;top:100%;left:5%;background:var(--panel);bord
 nav.show{display:flex}
 nav a{padding:13px;color:white;text-decoration:none;font-weight:bold}
 nav a:hover{color:var(--cyan);background:#123a68}
+
 .xmas-banner{text-align:center;padding:13px;background:linear-gradient(100deg,#8b111d,#d49a24,#8b111d);font-weight:bold;letter-spacing:2px}
 .xmas-banner span{display:block;font-size:12px;margin-top:5px}
 .hero{text-align:center;padding:75px 20px;background:linear-gradient(120deg,#061329,#0c3152)}
@@ -31,103 +34,56 @@ nav a:hover{color:var(--cyan);background:#123a68}
 .hero p{color:#d1e3f8;line-height:1.7}
 .btn{display:inline-block;background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px}
 .update{text-align:center;background:#087fc1;padding:9px;font-weight:bold;letter-spacing:2px}
+
 section{padding:45px 7%;scroll-margin-top:90px}
 .heading{text-align:center;margin-bottom:25px}
 .heading h2,.customer h3{color:var(--cyan)}
+.collection-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+.collection-top .heading{flex:1;margin:0}
+.collection-top .heading h2{margin-top:0}
+.filter-toggle{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321;border:0;border-radius:8px;font-weight:900;font-size:14px;white-space:nowrap;box-shadow:0 3px 12px #16baff33}
+.filter-toggle:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.filter-toggle svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.filter-toggle.active{background:#123a68;color:var(--cyan);border:1px solid var(--cyan)}
+
 .categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
 .category,.card{background:var(--panel);border:1px solid #17649a;border-radius:12px;padding:18px;text-align:center}
 .category{cursor:pointer}
 .category:hover{transform:translateY(-5px);box-shadow:0 0 18px #16baff55}
 .symbol{font-size:42px}
 .category h3,.card h3{color:var(--cyan)}
+
 .games-feature{padding:20px;margin-bottom:25px;border:2px solid #ffe18a;border-radius:15px;background:linear-gradient(110deg,#50320b,#b88625,#f5d879,#9b6919);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;color:#241500}
 .games-title{font-size:42px;font-weight:900;color:#fff5c4;letter-spacing:5px;text-shadow:0 3px 8px #563300}
 .games-product{background:#fff6d8;border-radius:10px;padding:13px 18px;color:#3b2600}
 .games-product h3{color:#80520a}
 .games-product button{padding:10px;background:#54320a;color:white;border:0;border-radius:7px}
+
 .card img{width:100%;height:210px;object-fit:contain;background:#071326;border-radius:8px}
 .card p{color:#c5d6ea}
 .stock{color:#65e6a5!important;font-weight:bold}
 .sold-out{color:#ff7777!important}
 .order{width:100%;padding:12px;background:#078bc7;color:white;border:0;border-radius:7px;font-weight:bold;margin-top:10px}
+
 .filter-panel,.customer{background:var(--panel);border:1px solid #17649a;border-radius:13px;padding:20px;margin-bottom:22px}
-.filter-panel h3{color:var(--cyan)}
+.filter-panel{display:none;animation:filterOpen .25s ease}
+.filter-panel.show{display:block}
+@keyframes filterOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.filter-panel h3{color:var(--cyan);margin-top:0}
 .filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px}
 .filter-group label{display:block;font-size:13px;margin-bottom:7px}
 .filter-group input{width:100%;padding:13px;background:#071326;color:white;border:1px solid #17649a;border-radius:7px;outline:none;font-size:16px}
 .filter-group input:focus{border-color:var(--cyan);box-shadow:0 0 9px #16baff44}
 
-/* CUSTOM PRICE BUTTONS */
-.price-input{
-display:flex;
-align-items:stretch;
-width:100%;
-height:54px;
-background:#071326;
-border:1px solid #17649a;
-border-radius:8px;
-overflow:hidden;
-transition:.2s;
-}
-.price-input:focus-within{
-border-color:var(--cyan);
-box-shadow:0 0 9px #16baff55;
-}
-.price-input input{
-flex:1;
-min-width:0;
-width:100%;
-height:100%;
-padding:10px 12px;
-background:transparent;
-color:white;
-border:0;
-outline:none;
-border-radius:0;
-font-size:16px;
-appearance:textfield;
--moz-appearance:textfield;
-}
-.price-input input::-webkit-inner-spin-button,
-.price-input input::-webkit-outer-spin-button{
--webkit-appearance:none;
-appearance:none;
-margin:0;
-}
-.price-arrows{
-display:flex;
-flex-direction:column;
-width:50px;
-min-width:50px;
-border-left:1px solid #17649a;
-}
-.price-arrows button{
-flex:1;
-width:100%;
-padding:0;
-border:0;
-background:#12365a;
-color:#69e8ff;
-font-size:21px;
-font-weight:900;
-line-height:1;
-display:flex;
-align-items:center;
-justify-content:center;
-touch-action:manipulation;
-}
-.price-arrows button:first-child{
-border-bottom:1px solid #17649a;
-}
-.price-arrows button:hover{
-background:#16baff;
-color:#031321;
-}
-.price-arrows button:active{
-background:#69e8ff;
-color:#031321;
-transform:scale(.96);
-}
+.price-input{display:flex;align-items:stretch;width:100%;height:54px;background:#071326;border:1px solid #17649a;border-radius:8px;overflow:hidden;transition:.2s}
+.price-input:focus-within{border-color:var(--cyan);box-shadow:0 0 9px #16baff55}
+.price-input input{flex:1;min-width:0;width:100%;height:100%;padding:10px 12px;background:transparent;color:white;border:0;outline:none;border-radius:0;font-size:16px;appearance:textfield;-moz-appearance:textfield}
+.price-input input::-webkit-inner-spin-button,.price-input input::-webkit-outer-spin-button{-webkit-appearance:none;appearance:none;margin:0}
+.price-arrows{display:flex;flex-direction:column;width:50px;min-width:50px;border-left:1px solid #17649a}
+.price-arrows button{flex:1;width:100%;padding:0;border:0;background:#12365a;color:#69e8ff;font-size:21px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.price-arrows button:first-child{border-bottom:1px solid #17649a}
+.price-arrows button:hover{background:#16baff;color:#031321}
+.price-arrows button:active{background:#69e8ff;color:#031321;transform:scale(.96)}
 
 .custom-select{position:relative;width:100%}
 .custom-select-btn{width:100%;padding:11px;background:#071326;color:#69e8ff;border:1px solid #17649a;border-radius:7px;text-align:left;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
@@ -140,10 +96,12 @@ transform:scale(.96);
 .filter-btn{padding:10px 17px;background:#087fc1;color:white;border:0;border-radius:7px;margin-top:14px}
 .result-count{color:#a9c6df;font-size:13px}
 .empty{text-align:center;padding:30px;background:var(--panel);border-radius:10px}
+
 .customer{max-width:750px;margin:auto;text-align:center}
 .customer img{width:100%;max-height:400px;object-fit:contain}
 .customer p{line-height:1.8}
 footer{text-align:center;padding:25px;background:#030814;color:#9fb5cf}
+
 .cart-overlay{display:none;position:fixed;inset:0;z-index:100;background:#000b;padding:15px;overflow:auto}
 .cart-overlay.show{display:flex;justify-content:center;align-items:center}
 .cart-box{width:100%;max-width:650px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--blue);border-radius:15px;padding:20px}
@@ -165,11 +123,13 @@ footer{text-align:center;padding:25px;background:#030814;color:#9fb5cf}
 .checkout-btn:disabled{opacity:.4}
 .clear-cart{width:100%;margin-top:8px}
 .cart-empty{text-align:center;padding:25px}
+
 #toast{position:fixed;top:90px;right:18px;z-index:200;background:#0b1830;color:white;border:1px solid var(--cyan);border-left:5px solid #16baff;border-radius:9px;padding:14px 20px;box-shadow:0 0 20px #16baff66;opacity:0;transform:translateX(130%);transition:.3s;max-width:85%;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(0)}
 #snowContainer{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
 .snowflake{position:absolute;top:-20px;color:white;animation:snowfall linear infinite}
 @keyframes snowfall{to{transform:translateY(110vh) translateX(40px)}}
+
 @media(max-width:600px){
 header{padding:10px 4%;gap:8px}
 .brand-mark{width:40px;height:40px}
@@ -181,9 +141,17 @@ header{padding:10px 4%;gap:8px}
 section{padding:35px 5%}
 .price-arrows{width:52px;min-width:52px}
 .price-arrows button{font-size:22px}
+.collection-top{align-items:center;gap:8px}
+.collection-top .heading{text-align:left}
+.collection-top .heading h2{font-size:19px;margin-bottom:6px}
+.collection-top .heading p{font-size:12px;margin-top:0}
+.filter-toggle{padding:10px 12px;font-size:12px;gap:5px}
+.filter-toggle svg{width:17px;height:17px}
+.filter-panel{padding:15px}
 }
 </style>
 </head>
+
 <body>
 <div id="snowContainer"></div>
 <div id="toast"></div>
@@ -192,7 +160,10 @@ section{padding:35px 5%}
 <button class="menu-button" onclick="toggleMenu()">☰</button>
 <div class="brand">
 <img class="brand-mark" src="pokegames-logo.jpeg" alt="PokeGames Logo">
-<div><div class="brand-name">POKEGAMES</div><span class="version">WEBSITE UPDATE 1.7</span></div>
+<div>
+<div class="brand-name">POKEGAMES</div>
+<span class="version">WEBSITE UPDATE 1.8</span>
+</div>
 </div>
 <nav id="mainMenu">
 <a href="index.html#home" onclick="closeMenu()">HOME</a>
@@ -202,8 +173,10 @@ section{padding:35px 5%}
 <button class="cart-button" onclick="openCart()">🛒 CART <span class="cart-count" id="cartCount">0</span></button>
 </header>
 
-<div class="xmas-banner">🎄 10% X-MAS SALE 🎄<span>ENJOY 10% OFF YOUR TOTAL PURCHASE!</span></div>
-<div class="update">✦ POKEGAMES UPDATE 1.7 ✦</div>
+<div class="xmas-banner">🎄 10% X-MAS SALE 🎄
+<span>ENJOY 10% OFF YOUR TOTAL PURCHASE!</span>
+</div>
+<div class="update">✦ POKEGAMES UPDATE 1.8 ✦</div>
 
 <div class="hero" id="home">
 <h1>WELCOME TO POKEGAMES PLAY!</h1>
@@ -213,26 +186,58 @@ section{padding:35px 5%}
 </div>
 
 <section id="shop">
-<div class="heading"><h2>OUR COLLECTIONS</h2><p>Choose your favorite collection below.</p></div>
+
+<div class="collection-top">
+<div class="heading">
+<h2>OUR COLLECTIONS</h2>
+<p>Choose your favorite collection below.</p>
+</div>
+
+<button class="filter-toggle" id="filterToggle" onclick="toggleFilters()" aria-expanded="false">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 6h16M7 12h10M10 18h4"/>
+<path d="M8 4v4M16 10v4M12 16v4"/>
+</svg>
+FILTER
+</button>
+</div>
+
 <div class="games-feature">
 <div class="games-title">✨ GAMES ✨</div>
 <div class="games-product">
-<h3>🎁 MYSTERY PACK</h3><p>STOCK: UNLIMITED ∞</p><p>USD $0.81</p><p>Rp15.000</p>
+<h3>🎁 MYSTERY PACK</h3>
+<p>STOCK: UNLIMITED ∞</p>
+<p>USD $0.81</p>
+<p>Rp15.000</p>
 <button onclick="addToCart('games',0)">🛒 ADD TO CART</button>
 </div>
 </div>
-<div class="categories">
-<div class="category" onclick="showProducts('single')"><div class="symbol">⚡</div><h3>SINGLE CARDS</h3><p>Explore individual Pokémon cards.</p></div>
-<div class="category" onclick="showProducts('special')"><div class="symbol">💎</div><h3>SPECIAL SET</h3><p>Discover exclusive collections.</p></div>
-<div class="category" onclick="showProducts('booster')"><div class="symbol">🎴</div><h3>BOOSTER PACK</h3><p>Open your next Pokémon adventure.</p></div>
-</div>
-</section>
 
-<section id="product-list">
-<div class="heading"><h2 id="product-title">SELECT YOUR COLLECTION</h2><p id="product-subtitle">Click a category to explore products.</p></div>
-<div class="filter-panel">
+<div class="categories">
+<div class="category" onclick="showProducts('single')">
+<div class="symbol">⚡</div>
+<h3>SINGLE CARDS</h3>
+<p>Explore individual Pokémon cards.</p>
+</div>
+
+<div class="category" onclick="showProducts('special')">
+<div class="symbol">💎</div>
+<h3>SPECIAL SET</h3>
+<p>Discover exclusive collections.</p>
+</div>
+
+<div class="category" onclick="showProducts('booster')">
+<div class="symbol">🎴</div>
+<h3>BOOSTER PACK</h3>
+<p>Open your next Pokémon adventure.</p>
+</div>
+</div>
+
+<div class="filter-panel" id="filterPanel">
 <h3>🔎 FIND YOUR PRODUCTS</h3>
+
 <div class="filter-grid">
+
 <div class="filter-group">
 <label>Search Product</label>
 <input id="searchInput" type="search" placeholder="Search product..." oninput="applyFilters()">
@@ -288,15 +293,27 @@ section{padding:35px 5%}
 </div>
 </div>
 </div>
+
 </div>
 <button class="filter-btn" onclick="resetFilters()">RESET FILTERS</button>
+</div>
+
+</section>
+
+<section id="product-list" style="display:none">
+<div class="heading">
+<h2 id="product-title">SELECT YOUR COLLECTION</h2>
+<p id="product-subtitle">Click a category to explore products.</p>
 </div>
 <p class="result-count" id="resultCount"></p>
 <div class="products" id="products"></div>
 </section>
 
 <section id="contact">
-<div class="heading"><h2>CONTACT US</h2><p>Need help? Our customer service is ready to assist you!</p></div>
+<div class="heading">
+<h2>CONTACT US</h2>
+<p>Need help? Our customer service is ready to assist you!</p>
+</div>
 <div class="customer">
 <img src="images/CS%20pokegames.jpeg" alt="PokeGames Customer Service" onerror="this.alt='Image not found - check file location'">
 <h3>POKEGAMES CUSTOMER SERVICE</h3>
@@ -305,11 +322,19 @@ section{padding:35px 5%}
 </div>
 </section>
 
-<footer><strong>POKEGAMES PLAY</strong><br>🎄 Merry Christmas & Happy Collecting! 🎄<br>Pokémon Trading Card Store<br>© 2026 PokeGames Play. All Rights Reserved.</footer>
+<footer>
+<strong>POKEGAMES PLAY</strong><br>
+🎄 Merry Christmas & Happy Collecting! 🎄<br>
+Pokémon Trading Card Store<br>
+© 2026 PokeGames Play. All Rights Reserved.
+</footer>
 
 <div class="cart-overlay" id="cartOverlay" onclick="overlayClick(event)">
 <div class="cart-box">
-<div class="cart-header"><h2>🛒 YOUR SHOPPING CART</h2><button class="close-cart" onclick="closeCart()">✕</button></div>
+<div class="cart-header">
+<h2>🛒 YOUR SHOPPING CART</h2>
+<button class="close-cart" onclick="closeCart()">✕</button>
+</div>
 <div id="cartItems"></div>
 <div class="cart-summary">
 <p><span>Total Items</span><strong id="cartTotalItems">0</strong></p>
@@ -336,6 +361,16 @@ window.toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
 function toggleMenu(){$("mainMenu").classList.toggle("show")}
 function closeMenu(){$("mainMenu").classList.remove("show")}
 
+/* FILTER BUTTON */
+function toggleFilters(){
+const panel=$("filterPanel");
+const button=$("filterToggle");
+const isOpen=panel.classList.toggle("show");
+button.classList.toggle("active",isOpen);
+button.setAttribute("aria-expanded",isOpen);
+}
+
+/* SNOW EFFECT */
 for(let i=0;i<30;i++){
 let s=document.createElement("span");
 s.className="snowflake";
@@ -347,6 +382,7 @@ s.style.animationDelay=Math.random()*8+"s";
 $("snowContainer").appendChild(s);
 }
 
+/* PRODUCT DATA */
 const products={
 single:[
 {name:"Metagross SAR English",usd:"$51.54",price:950000,stock:1,img:"metagross-sar.jpg"},
@@ -418,18 +454,32 @@ document.querySelectorAll(".custom-select").forEach(el=>el.classList.remove("ope
 
 const money=n=>"Rp"+n.toLocaleString("id-ID");
 
+/* SHOW PRODUCTS */
 function showProducts(c){
 currentCategory=c;
-$("product-title").textContent={single:"SINGLE CARDS",special:"SPECIAL SET",booster:"BOOSTER PACK"}[c];
+
+$("product-list").style.display="block";
+$("product-title").textContent={
+single:"SINGLE CARDS",
+special:"SPECIAL SET",
+booster:"BOOSTER PACK"
+}[c];
+
 $("product-subtitle").textContent="Available Pokémon TCG Collection";
+
 resetFilters(false);
 applyFilters();
+
 $("product-list").scrollIntoView({behavior:"smooth"});
 }
 
+/* CART */
 function addToCart(c,i){
 let p=products[c][i],old=cart.find(x=>x.name===p.name);
-if((old?.quantity||0)>=p.stock){notify("Maximum stock reached!");return}
+if((old?.quantity||0)>=p.stock){
+notify("Maximum stock reached!");
+return;
+}
 if(old)old.quantity++;
 else cart.push({...p,quantity:1});
 updateCart();
@@ -467,7 +517,10 @@ $("cartItems").innerHTML=cart.length?cart.map((x,i)=>`
 
 function changeQuantity(i,n){
 let x=cart[i];
-if(n>0&&x.quantity>=x.stock){notify("Maximum stock reached!");return}
+if(n>0&&x.quantity>=x.stock){
+notify("Maximum stock reached!");
+return;
+}
 x.quantity+=n;
 if(x.quantity<=0){
 cart.splice(i,1);
@@ -499,6 +552,7 @@ function overlayClick(e){if(e.target.id==="cartOverlay")closeCart()}
 
 function checkoutWhatsApp(){
 if(!cart.length)return;
+
 let sub=cart.reduce((s,x)=>s+x.price*x.quantity,0);
 let off=Math.round(sub*.1);
 let msg="Hello PokeGames Play! I would like to place an order:\n\n";
@@ -511,6 +565,7 @@ msg+="SUBTOTAL: "+money(sub)+"\nX-MAS DISCOUNT (10%): -"+money(off)+"\nFINAL PAY
 window.open("https://wa.me/6287786198998?text="+encodeURIComponent(msg),"_blank");
 }
 
+/* PRODUCT FILTERING */
 function applyFilters(){
 if(!currentCategory){
 $("products").innerHTML='<div class="empty">Please select a product category above first.</div>';
@@ -547,6 +602,7 @@ ${p.stock>0?`<button class="order" onclick="addToCart('${currentCategory}',${p.i
 </div>`).join(""):'<div class="empty">No products found.</div>';
 }
 
+/* RESET FILTERS */
 function resetFilters(refresh=true){
 ["searchInput","minPrice","maxPrice"].forEach(id=>$(id).value="");
 
@@ -559,6 +615,7 @@ $("stockLabel").textContent="All Products";
 document.querySelectorAll("#sortDropdown .custom-option").forEach(btn=>{
 btn.classList.toggle("active",btn.dataset.value===sortValue);
 });
+
 document.querySelectorAll("#stockDropdown .custom-option").forEach(btn=>{
 btn.classList.toggle("active",btn.dataset.value===stockValue);
 });
