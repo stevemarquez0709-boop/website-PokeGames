@@ -56,16 +56,79 @@ section{padding:45px 7%;scroll-margin-top:90px}
 .filter-group label{display:block;font-size:13px;margin-bottom:7px}
 .filter-group input{width:100%;padding:13px;background:#071326;color:white;border:1px solid #17649a;border-radius:7px;outline:none;font-size:16px}
 .filter-group input:focus{border-color:var(--cyan);box-shadow:0 0 9px #16baff44}
-.filter-group input[type="number"]{height:50px;min-height:50px;appearance:auto}
-.filter-group input[type="number"]::-webkit-inner-spin-button,
-.filter-group input[type="number"]::-webkit-outer-spin-button{
-opacity:1;
-transform:scale(1.6);
-transform-origin:center;
-cursor:pointer;
-width:25px;
-height:35px;
+
+/* CUSTOM PRICE BUTTONS */
+.price-input{
+display:flex;
+align-items:stretch;
+width:100%;
+height:54px;
+background:#071326;
+border:1px solid #17649a;
+border-radius:8px;
+overflow:hidden;
+transition:.2s;
 }
+.price-input:focus-within{
+border-color:var(--cyan);
+box-shadow:0 0 9px #16baff55;
+}
+.price-input input{
+flex:1;
+min-width:0;
+width:100%;
+height:100%;
+padding:10px 12px;
+background:transparent;
+color:white;
+border:0;
+outline:none;
+border-radius:0;
+font-size:16px;
+appearance:textfield;
+-moz-appearance:textfield;
+}
+.price-input input::-webkit-inner-spin-button,
+.price-input input::-webkit-outer-spin-button{
+-webkit-appearance:none;
+appearance:none;
+margin:0;
+}
+.price-arrows{
+display:flex;
+flex-direction:column;
+width:50px;
+min-width:50px;
+border-left:1px solid #17649a;
+}
+.price-arrows button{
+flex:1;
+width:100%;
+padding:0;
+border:0;
+background:#12365a;
+color:#69e8ff;
+font-size:21px;
+font-weight:900;
+line-height:1;
+display:flex;
+align-items:center;
+justify-content:center;
+touch-action:manipulation;
+}
+.price-arrows button:first-child{
+border-bottom:1px solid #17649a;
+}
+.price-arrows button:hover{
+background:#16baff;
+color:#031321;
+}
+.price-arrows button:active{
+background:#69e8ff;
+color:#031321;
+transform:scale(.96);
+}
+
 .custom-select{position:relative;width:100%}
 .custom-select-btn{width:100%;padding:11px;background:#071326;color:#69e8ff;border:1px solid #17649a;border-radius:7px;text-align:left;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
 .custom-select-btn:hover,.custom-select.open .custom-select-btn{border-color:#69e8ff;box-shadow:0 0 10px #16baff44}
@@ -116,6 +179,8 @@ header{padding:10px 4%;gap:8px}
 .games-feature{justify-content:center;text-align:center}
 .games-title{width:100%;font-size:36px}
 section{padding:35px 5%}
+.price-arrows{width:52px;min-width:52px}
+.price-arrows button{font-size:22px}
 }
 </style>
 </head>
@@ -204,11 +269,24 @@ section{padding:35px 5%}
 
 <div class="filter-group">
 <label>Minimum Price (IDR)</label>
+<div class="price-input">
 <input id="minPrice" type="number" min="0" step="1000" placeholder="50000" oninput="sanitizePrice(this);applyFilters()" onkeydown="if(event.key==='-')event.preventDefault()">
+<div class="price-arrows">
+<button type="button" aria-label="Increase minimum price" onclick="changePrice('minPrice',1000)">▲</button>
+<button type="button" aria-label="Decrease minimum price" onclick="changePrice('minPrice',-1000)">▼</button>
 </div>
+</div>
+</div>
+
 <div class="filter-group">
 <label>Maximum Price (IDR)</label>
+<div class="price-input">
 <input id="maxPrice" type="number" min="0" step="1000" placeholder="500000" oninput="sanitizePrice(this);applyFilters()" onkeydown="if(event.key==='-')event.preventDefault()">
+<div class="price-arrows">
+<button type="button" aria-label="Increase maximum price" onclick="changePrice('maxPrice',1000)">▲</button>
+<button type="button" aria-label="Decrease maximum price" onclick="changePrice('maxPrice',-1000)">▼</button>
+</div>
+</div>
 </div>
 </div>
 <button class="filter-btn" onclick="resetFilters()">RESET FILTERS</button>
@@ -296,6 +374,16 @@ let value=Number(input.value);
 if(!Number.isFinite(value)||value<0)value=0;
 value=Math.floor(value/1000)*1000;
 input.value=value;
+}
+
+function changePrice(id,amount){
+const input=$(id);
+let value=input.value===""?0:Number(input.value);
+if(!Number.isFinite(value))value=0;
+value=Math.max(0,value+amount);
+value=Math.floor(value/1000)*1000;
+input.value=value;
+applyFilters();
 }
 
 function toggleDropdown(id){
