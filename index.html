@@ -19,7 +19,8 @@ header{position:sticky;top:0;z-index:20;background:#040b19f5;border-bottom:1px s
 .version{font-size:10px;color:#dffaff}
 .menu-button,.cart-button{background:var(--panel);border:1px solid var(--blue);color:var(--cyan);border-radius:8px;padding:10px;font-weight:bold}
 .menu-button{font-size:23px}
-.cart-button{margin-left:auto}
+.cart-button{margin-left:0}
+.register-button{background:linear-gradient(100deg,#087fc1,#20c6ed);border:0;color:#001321;border-radius:8px;padding:10px 13px;font-weight:900}
 .cart-count{background:#e83d55;border-radius:50%;padding:4px 8px;color:white}
 nav{display:none;position:absolute;top:100%;left:5%;background:var(--panel);border:1px solid var(--blue);border-radius:10px;padding:10px;min-width:180px;flex-direction:column}
 nav.show{display:flex}
@@ -145,6 +146,21 @@ footer{text-align:center;padding:25px;background:#030814;color:#9fb5cf}
 .clear-cart{width:100%;margin-top:8px}
 .cart-empty{text-align:center;padding:25px}
 
+/* REGISTER MEMBER */
+.register-overlay{display:none;position:fixed;inset:0;z-index:130;background:#000c;padding:16px;overflow:auto;align-items:center;justify-content:center}
+.register-overlay.show{display:flex}
+.register-box{width:100%;max-width:460px;background:var(--panel);border:1px solid var(--blue);border-radius:16px;padding:22px;box-shadow:0 12px 40px #0009}
+.register-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #17649a;padding-bottom:12px;margin-bottom:18px}
+.register-header h2{margin:0;color:var(--cyan);font-size:22px}
+.register-close{background:#34445b;color:white;border:0;border-radius:7px;padding:9px 12px;font-size:17px}
+.register-field{margin:14px 0;text-align:left}
+.register-field label{display:block;margin-bottom:7px;font-size:14px;font-weight:bold;color:#d9edff}
+.register-field input{width:100%;padding:13px;background:#071326;color:white;border:1px solid #17649a;border-radius:8px;outline:none;font-size:16px}
+.register-field input:focus{border-color:var(--cyan);box-shadow:0 0 9px #16baff44}
+.register-submit{width:100%;padding:14px;margin-top:10px;background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321;border:0;border-radius:8px;font-weight:900;font-size:15px}
+.register-note{font-size:12px;line-height:1.6;color:#b8cce2;text-align:center;margin:13px 0 0}
+@media(max-width:600px){.register-button{font-size:11px;padding:9px 10px}.cart-button{font-size:11px;padding:8px}.register-box{padding:17px}}
+
 #toast{position:fixed;top:90px;right:18px;z-index:200;background:#0b1830;color:white;border:1px solid var(--cyan);border-left:5px solid #16baff;border-radius:9px;padding:14px 20px;box-shadow:0 0 20px #16baff66;opacity:0;transform:translateX(130%);transition:.3s;max-width:85%;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(0)}
 #snowContainer{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
@@ -183,7 +199,7 @@ section{padding:35px 5%}
 <img class="brand-mark" src="pokegames-logo.jpeg" alt="PokeGames Logo">
 <div>
 <div class="brand-name">POKEGAMES</div>
-<span class="version">WEBSITE UPDATE 1.9</span>
+<span class="version">WEBSITE UPDATE 2.0</span>
 </div>
 </div>
 <nav id="mainMenu">
@@ -191,13 +207,14 @@ section{padding:35px 5%}
 <a href="how-to-buy.html" onclick="closeMenu()">HOW TO BUY</a>
 <a href="index.html#contact" onclick="closeMenu()">CONTACT US</a>
 </nav>
+<button class="register-button" onclick="openRegister()">👤 REGISTER</button>
 <button class="cart-button" onclick="openCart()">🛒 CART <span class="cart-count" id="cartCount">0</span></button>
 </header>
 
 <div class="xmas-banner">🎄 10% X-MAS SALE 🎄
 <span>ENJOY 10% OFF YOUR TOTAL PURCHASE!</span>
 </div>
-<div class="update">✦ POKEGAMES UPDATE 1.9 ✦</div>
+<div class="update">✦ POKEGAMES UPDATE 2.0 ✦</div>
 
 <div class="hero" id="home">
 <h1>WELCOME TO POKEGAMES PLAY!</h1>
@@ -366,6 +383,29 @@ Pokémon Trading Card Store<br>
 </div>
 </div>
 
+<!-- REGISTER MEMBER -->
+<div class="register-overlay" id="registerOverlay" onclick="registerOverlayClick(event)">
+  <div class="register-box">
+    <div class="register-header">
+      <h2>👤 POKEGAMES MEMBER</h2>
+      <button class="register-close" type="button" onclick="closeRegister()">✕</button>
+    </div>
+    <p style="text-align:center;color:#c5d6ea;margin-top:0">Create your member registration.</p>
+    <form id="registerForm" onsubmit="submitRegistration(event)">
+      <div class="register-field">
+        <label for="registerName">Full Name</label>
+        <input id="registerName" name="name" type="text" placeholder="Enter your name" maxlength="80" autocomplete="name" required>
+      </div>
+      <div class="register-field">
+        <label for="registerPhone">Phone Number</label>
+        <input id="registerPhone" name="phone" type="tel" placeholder="Example: 081234567890" maxlength="20" autocomplete="tel" inputmode="tel" pattern="[0-9+() -]{8,20}" title="Enter a valid phone number (8–20 digits or phone symbols)." required>
+      </div>
+      <button class="register-submit" type="submit">REGISTER NOW</button>
+    </form>
+    <p class="register-note">After submitting, WhatsApp will open with your registration details. Press SEND in WhatsApp to send your data to PokeGames.</p>
+  </div>
+</div>
+
 <!-- CART -->
 <div class="cart-overlay" id="cartOverlay" onclick="overlayClick(event)">
 <div class="cart-box">
@@ -398,6 +438,34 @@ window.toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
 
 function toggleMenu(){$("mainMenu").classList.toggle("show")}
 function closeMenu(){$("mainMenu").classList.remove("show")}
+
+/* REGISTER MEMBER */
+function openRegister(){
+  $("registerOverlay").classList.add("show");
+  setTimeout(()=>$("registerName").focus(),80);
+}
+function closeRegister(){
+  $("registerOverlay").classList.remove("show");
+}
+function registerOverlayClick(e){
+  if(e.target.id==="registerOverlay")closeRegister();
+}
+function submitRegistration(e){
+  e.preventDefault();
+  const name=$("registerName").value.trim();
+  const phone=$("registerPhone").value.trim();
+  if(!name||!phone){notify("Please complete your name and phone number.");return;}
+  const message="Hello PokeGames Play! I would like to register as a member.\n\nName: "+name+"\nPhone Number: "+phone+"\n\nPlease register my details. Thank you!";
+  const whatsappURL="https://wa.me/6287786198998?text="+encodeURIComponent(message);
+  const whatsappWindow=window.open(whatsappURL,"_blank");
+  if(!whatsappWindow){
+    notify("Allow pop-ups to continue registration.");
+    return;
+  }
+  closeRegister();
+  $("registerForm").reset();
+  notify("Almost done! Press SEND in WhatsApp to complete registration.");
+}
 
 /* FULL-SCREEN FILTER */
 let draftFilters=null;
