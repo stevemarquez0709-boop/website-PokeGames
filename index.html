@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -102,6 +101,28 @@ section{padding:45px 7%;scroll-margin-top:90px}
 .customer p{line-height:1.8}
 footer{text-align:center;padding:25px;background:#030814;color:#9fb5cf}
 
+/* FULL-SCREEN FILTER */
+.filter-overlay{display:none;position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% -10%,#123a68,#071326 50%,var(--bg));overflow-y:auto}
+.filter-overlay.show{display:block}
+.filter-page{width:100%;min-height:100vh;padding:22px 5%}
+.filter-page-header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #17649a;padding-bottom:18px;margin-bottom:24px}
+.filter-page-header h2{color:var(--cyan);margin:0;font-size:25px}
+.filter-page-header p{margin:6px 0 0;color:#b8cce2;font-size:13px}
+.filter-back{background:#34445b;color:white;border:0;border-radius:8px;padding:12px 16px;font-weight:bold}
+.filter-page .filter-panel{display:block;max-width:900px;margin:0 auto;background:var(--panel);border:1px solid #17649a;border-radius:14px;padding:22px}
+.filter-page .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.filter-page .filter-actions{display:flex;gap:12px;margin-top:22px}
+.filter-page .filter-actions button{flex:1;padding:14px;border:0;border-radius:8px;font-weight:900}
+.filter-page .filter-btn{margin:0;background:#34445b;color:white}
+.filter-page .confirm-filter{background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321}
+@media(max-width:600px){
+.filter-page{padding:16px 5%}
+.filter-page-header h2{font-size:20px}
+.filter-page .filter-grid{grid-template-columns:1fr;gap:15px}
+.filter-page .filter-panel{padding:16px}
+.filter-page .filter-actions{flex-direction:column}
+}
+
 .cart-overlay{display:none;position:fixed;inset:0;z-index:100;background:#000b;padding:15px;overflow:auto}
 .cart-overlay.show{display:flex;justify-content:center;align-items:center}
 .cart-box{width:100%;max-width:650px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--blue);border-radius:15px;padding:20px}
@@ -162,7 +183,7 @@ section{padding:35px 5%}
 <img class="brand-mark" src="pokegames-logo.jpeg" alt="PokeGames Logo">
 <div>
 <div class="brand-name">POKEGAMES</div>
-<span class="version">WEBSITE UPDATE 1.8</span>
+<span class="version">WEBSITE UPDATE 1.9</span>
 </div>
 </div>
 <nav id="mainMenu">
@@ -176,7 +197,7 @@ section{padding:35px 5%}
 <div class="xmas-banner">🎄 10% X-MAS SALE 🎄
 <span>ENJOY 10% OFF YOUR TOTAL PURCHASE!</span>
 </div>
-<div class="update">✦ POKEGAMES UPDATE 1.8 ✦</div>
+<div class="update">✦ POKEGAMES UPDATE 1.9 ✦</div>
 
 <div class="hero" id="home">
 <h1>WELCOME TO POKEGAMES PLAY!</h1>
@@ -193,7 +214,7 @@ section{padding:35px 5%}
 <p>Choose your favorite collection below.</p>
 </div>
 
-<button class="filter-toggle" id="filterToggle" onclick="toggleFilters()" aria-expanded="false">
+<button class="filter-toggle" id="filterToggle" onclick="openFilters()" aria-expanded="false">
 <svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M4 6h16M7 12h10M10 18h4"/>
 <path d="M8 4v4M16 10v4M12 16v4"/>
@@ -233,71 +254,6 @@ FILTER
 </div>
 </div>
 
-<div class="filter-panel" id="filterPanel">
-<h3>🔎 FIND YOUR PRODUCTS</h3>
-
-<div class="filter-grid">
-
-<div class="filter-group">
-<label>Search Product</label>
-<input id="searchInput" type="search" placeholder="Search product..." oninput="applyFilters()">
-</div>
-
-<div class="filter-group">
-<label>Sort By Price</label>
-<div class="custom-select" id="sortDropdown">
-<button class="custom-select-btn" onclick="toggleDropdown('sortDropdown')">
-<span id="sortLabel">Recommended</span><span>⌄</span>
-</button>
-<div class="custom-options">
-<button class="custom-option active" data-value="recommended" onclick="chooseOption('sort','recommended','Recommended')">Recommended</button>
-<button class="custom-option" data-value="low" onclick="chooseOption('sort','low','Price: Low to High ↑')">Price: Low to High ↑</button>
-<button class="custom-option" data-value="high" onclick="chooseOption('sort','high','Price: High to Low ↓')">Price: High to Low ↓</button>
-<button class="custom-option" data-value="newest" onclick="chooseOption('sort','newest','Newest Arrivals')">Newest Arrivals</button>
-</div>
-</div>
-</div>
-
-<div class="filter-group">
-<label>Availability</label>
-<div class="custom-select" id="stockDropdown">
-<button class="custom-select-btn" onclick="toggleDropdown('stockDropdown')">
-<span id="stockLabel">All Products</span><span>⌄</span>
-</button>
-<div class="custom-options">
-<button class="custom-option active" data-value="all" onclick="chooseOption('stock','all','All Products')">All Products</button>
-<button class="custom-option" data-value="in" onclick="chooseOption('stock','in','In Stock')">In Stock</button>
-<button class="custom-option" data-value="out" onclick="chooseOption('stock','out','Out of Stock')">Out of Stock</button>
-</div>
-</div>
-</div>
-
-<div class="filter-group">
-<label>Minimum Price (IDR)</label>
-<div class="price-input">
-<input id="minPrice" type="number" min="0" step="1000" placeholder="50000" oninput="sanitizePrice(this);applyFilters()" onkeydown="if(event.key==='-')event.preventDefault()">
-<div class="price-arrows">
-<button type="button" aria-label="Increase minimum price" onclick="changePrice('minPrice',1000)">▲</button>
-<button type="button" aria-label="Decrease minimum price" onclick="changePrice('minPrice',-1000)">▼</button>
-</div>
-</div>
-</div>
-
-<div class="filter-group">
-<label>Maximum Price (IDR)</label>
-<div class="price-input">
-<input id="maxPrice" type="number" min="0" step="1000" placeholder="500000" oninput="sanitizePrice(this);applyFilters()" onkeydown="if(event.key==='-')event.preventDefault()">
-<div class="price-arrows">
-<button type="button" aria-label="Increase maximum price" onclick="changePrice('maxPrice',1000)">▲</button>
-<button type="button" aria-label="Decrease maximum price" onclick="changePrice('maxPrice',-1000)">▼</button>
-</div>
-</div>
-</div>
-
-</div>
-<button class="filter-btn" onclick="resetFilters()">RESET FILTERS</button>
-</div>
-
 </section>
 
 <section id="product-list" style="display:none">
@@ -329,6 +285,88 @@ Pokémon Trading Card Store<br>
 © 2026 PokeGames Play. All Rights Reserved.
 </footer>
 
+<!-- FULL-SCREEN FILTER PAGE -->
+<div class="filter-overlay" id="filterOverlay">
+<div class="filter-page">
+  <div class="filter-page-header">
+    <button class="filter-back" onclick="cancelFilters()">← BACK</button>
+    <div>
+      <h2>🔎 FILTER PRODUCTS</h2>
+      <p>Choose your preferences and confirm to apply filters.</p>
+    </div>
+  </div>
+
+  <div class="filter-panel">
+    <h3>FIND YOUR PRODUCTS</h3>
+    <div class="filter-grid">
+
+      <div class="filter-group">
+        <label>Search Product</label>
+        <input id="searchInput" type="search" placeholder="Search product...">
+      </div>
+
+      <div class="filter-group">
+        <label>Sort By Price</label>
+        <div class="custom-select" id="sortDropdown">
+          <button class="custom-select-btn" onclick="toggleDropdown('sortDropdown')">
+            <span id="sortLabel">Recommended</span><span>⌄</span>
+          </button>
+          <div class="custom-options">
+            <button class="custom-option active" data-value="recommended" onclick="chooseOption('sort','recommended','Recommended')">Recommended</button>
+            <button class="custom-option" data-value="low" onclick="chooseOption('sort','low','Price: Low to High ↑')">Price: Low to High ↑</button>
+            <button class="custom-option" data-value="high" onclick="chooseOption('sort','high','Price: High to Low ↓')">Price: High to Low ↓</button>
+            <button class="custom-option" data-value="newest" onclick="chooseOption('sort','newest','Newest Arrivals')">Newest Arrivals</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Availability</label>
+        <div class="custom-select" id="stockDropdown">
+          <button class="custom-select-btn" onclick="toggleDropdown('stockDropdown')">
+            <span id="stockLabel">All Products</span><span>⌄</span>
+          </button>
+          <div class="custom-options">
+            <button class="custom-option active" data-value="all" onclick="chooseOption('stock','all','All Products')">All Products</button>
+            <button class="custom-option" data-value="in" onclick="chooseOption('stock','in','In Stock')">In Stock</button>
+            <button class="custom-option" data-value="out" onclick="chooseOption('stock','out','Out of Stock')">Out of Stock</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Minimum Price (IDR)</label>
+        <div class="price-input">
+          <input id="minPrice" type="number" min="0" step="1000" placeholder="50000" oninput="sanitizePrice(this)" onkeydown="if(event.key==='-')event.preventDefault()">
+          <div class="price-arrows">
+            <button type="button" aria-label="Increase minimum price" onclick="changePrice('minPrice',1000)">▲</button>
+            <button type="button" aria-label="Decrease minimum price" onclick="changePrice('minPrice',-1000)">▼</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Maximum Price (IDR)</label>
+        <div class="price-input">
+          <input id="maxPrice" type="number" min="0" step="1000" placeholder="500000" oninput="sanitizePrice(this)" onkeydown="if(event.key==='-')event.preventDefault()">
+          <div class="price-arrows">
+            <button type="button" aria-label="Increase maximum price" onclick="changePrice('maxPrice',1000)">▲</button>
+            <button type="button" aria-label="Decrease maximum price" onclick="changePrice('maxPrice',-1000)">▼</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="filter-actions">
+      <button class="filter-btn" onclick="resetFilters(false)">RESET FILTERS</button>
+      <button class="confirm-filter" onclick="confirmFilters()">✓ CONFIRM FILTER</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CART -->
 <div class="cart-overlay" id="cartOverlay" onclick="overlayClick(event)">
 <div class="cart-box">
 <div class="cart-header">
@@ -361,13 +399,78 @@ window.toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
 function toggleMenu(){$("mainMenu").classList.toggle("show")}
 function closeMenu(){$("mainMenu").classList.remove("show")}
 
-/* FILTER BUTTON */
-function toggleFilters(){
-const panel=$("filterPanel");
-const button=$("filterToggle");
-const isOpen=panel.classList.toggle("show");
-button.classList.toggle("active",isOpen);
-button.setAttribute("aria-expanded",isOpen);
+/* FULL-SCREEN FILTER */
+let draftFilters=null;
+
+function getFilterValues(){
+return {
+search:$("searchInput").value,
+sort:sortValue,
+stock:stockValue,
+min:$("minPrice").value,
+max:$("maxPrice").value
+};
+}
+
+function setFilterValues(f){
+$("searchInput").value=f.search||"";
+sortValue=f.sort||"recommended";
+stockValue=f.stock||"all";
+$("minPrice").value=f.min||"";
+$("maxPrice").value=f.max||"";
+
+$("sortLabel").textContent={
+recommended:"Recommended",
+low:"Price: Low to High ↑",
+high:"Price: High to Low ↓",
+newest:"Newest Arrivals"
+}[sortValue]||"Recommended";
+
+$("stockLabel").textContent={
+all:"All Products",
+in:"In Stock",
+out:"Out of Stock"
+}[stockValue]||"All Products";
+
+document.querySelectorAll("#sortDropdown .custom-option").forEach(b=>{
+b.classList.toggle("active",b.dataset.value===sortValue);
+});
+
+document.querySelectorAll("#stockDropdown .custom-option").forEach(b=>{
+b.classList.toggle("active",b.dataset.value===stockValue);
+});
+}
+
+function openFilters(){
+draftFilters=getFilterValues();
+$("filterOverlay").classList.add("show");
+$("filterToggle").classList.add("active");
+$("filterToggle").setAttribute("aria-expanded","true");
+}
+
+function cancelFilters(){
+if(draftFilters){
+setFilterValues(draftFilters);
+if(currentCategory)applyFilters();
+}
+$("filterOverlay").classList.remove("show");
+$("filterToggle").classList.remove("active");
+$("filterToggle").setAttribute("aria-expanded","false");
+document.querySelectorAll(".custom-select").forEach(el=>el.classList.remove("open"));
+}
+
+function confirmFilters(){
+applyFilters();
+draftFilters=getFilterValues();
+$("filterOverlay").classList.remove("show");
+$("filterToggle").classList.remove("active");
+$("filterToggle").setAttribute("aria-expanded","false");
+
+if(currentCategory){
+$("product-list").scrollIntoView({behavior:"smooth"});
+}else{
+notify("Filters saved. Select a collection to view results.");
+}
 }
 
 /* SNOW EFFECT */
@@ -419,7 +522,6 @@ if(!Number.isFinite(value))value=0;
 value=Math.max(0,value+amount);
 value=Math.floor(value/1000)*1000;
 input.value=value;
-applyFilters();
 }
 
 function toggleDropdown(id){
@@ -443,7 +545,6 @@ $(id).querySelectorAll(".custom-option").forEach(btn=>{
 btn.classList.toggle("active",btn.dataset.value===value);
 });
 $(id).classList.remove("open");
-applyFilters();
 }
 
 document.addEventListener("click",function(e){
@@ -467,7 +568,6 @@ booster:"BOOSTER PACK"
 
 $("product-subtitle").textContent="Available Pokémon TCG Collection";
 
-resetFilters(false);
 applyFilters();
 
 $("product-list").scrollIntoView({behavior:"smooth"});
