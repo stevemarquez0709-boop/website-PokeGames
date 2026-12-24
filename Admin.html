@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PokeGames Play | Admin Dashboard</title>
+
+<style>
+:root {
+  --bg:#050b18;
+  --panel:#0b1830;
+  --blue:#16baff;
+  --cyan:#69e8ff;
+  --white:#f4f8ff;
+  --muted:#91a6c5;
+  --border:#193657;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 22px;
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+}
+
+.logo {
+  color:var(--cyan);
+  font-size:21px;
+  font-weight:bold;
+}
+
+.status {
+  color:#ffc857;
+  font-size:12px;
+}
+
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:25px 18px;
+}
+
+h1 {
+  margin:0 0 8px;
+  font-size:26px;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin-bottom:25px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+}
+
+.card small {
+  color:var(--muted);
+}
+
+.card h2 {
+  color:var(--cyan);
+  margin:12px 0 0;
+  font-size:27px;
+}
+
+.section {
+  margin-top:25px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+}
+
+.section h3 {
+  margin-top:0;
+}
+
+.menu {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.menu button {
+  background:#102744;
+  border:1px solid #245078;
+  color:white;
+  border-radius:10px;
+  padding:16px;
+  text-align:left;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.menu button:hover {
+  border-color:var(--cyan);
+  background:#153657;
+}
+
+.notice {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.back {
+  display:inline-block;
+  margin-top:20px;
+  color:var(--cyan);
+  text-decoration:none;
+}
+
+@media(max-width:650px) {
+  .cards {
+    grid-template-columns:1fr;
+  }
+
+  .menu {
+    grid-template-columns:1fr;
+  }
+
+  header {
+    padding:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">POKEGAMES PLAY</div>
+  <div class="status">ADMIN PANEL • SETUP</div>
+</header>
+
+<main class="container">
+
+  <h1>Admin Dashboard</h1>
+  <div class="subtitle">Pusat pengelolaan toko PokeGames Play</div>
+
+  <div class="cards">
+    <div class="card">
+      <small>Total Produk</small>
+      <h2>6</h2>
+    </div>
+
+    <div class="card">
+      <small>Total Pesanan</small>
+      <h2>—</h2>
+    </div>
+
+    <div class="card">
+      <small>Registrasi Customer</small>
+      <h2>—</h2>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Pengelolaan Toko</h3>
+
+    <div class="menu">
+      <button onclick="alert('Fitur produk akan diaktifkan setelah database tersambung.')">
+        📦 Kelola Produk
+      </button>
+
+      <button onclick="alert('Fitur stok akan diaktifkan setelah database tersambung.')">
+        📊 Kelola Stok
+      </button>
+
+      <button onclick="alert('Fitur pesanan akan diaktifkan setelah database tersambung.')">
+        🛒 Data Pesanan
+      </button>
+
+      <button onclick="alert('Fitur customer akan diaktifkan setelah database tersambung.')">
+        👤 Data Customer
+      </button>
+
+      <button onclick="alert('Fitur diskon akan diaktifkan setelah database tersambung.')">
+        🎟️ Kode Diskon
+      </button>
+
+      <button onclick="alert('Fitur pengaturan akan diaktifkan setelah database tersambung.')">
+        ⚙️ Pengaturan Toko
+      </button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Informasi</h3>
+    <p class="notice">
+      Dashboard ini belum terhubung ke database. Pada tahap berikutnya,
+      kita akan memasang login admin dengan email dan password,
+      kemudian menghubungkan data produk, stok, customer, dan pesanan
+      agar bisa dikelola dari HP maupun komputer.
+    </p>
+  </div>
+
+  <a class="back" href="index.html">← Kembali ke Website Toko</a>
+
+</main>
+
+</body>
+</html>
