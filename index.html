@@ -2,130 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PokeGames Play | Pokémon TCG Store</title>
 <style>
 :root{--bg:#050b18;--panel:#0b1830;--blue:#16baff;--cyan:#69e8ff;--white:#f4f8ff}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 50% -10%,#123a68,#071326 50%,var(--bg));font-family:Arial,sans-serif;color:var(--white);overflow-x:hidden}
-header{position:sticky;top:0;z-index:20;background:rgba(4,11,25,.96);border-bottom:1px solid #1679b8;padding:14px 6%;display:flex;align-items:center;flex-wrap:wrap;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:62px;height:62px;object-fit:contain}
-.brand-name{font-weight:900;color:var(--cyan);font-size:20px}
-.version{display:block;color:#dffaff;font-size:10px;margin-top:5px}
-.menu-button,.cart-button{background:#0b1830;border:1px solid var(--blue);color:var(--cyan);border-radius:8px;cursor:pointer;font-weight:bold}
-.menu-button{font-size:26px;padding:7px 14px}
-.cart-button{margin-left:auto;padding:11px 15px;font-size:14px}
-.cart-count{display:inline-flex;align-items:center;justify-content:center;background:#e83d55;color:white;border-radius:50%;min-width:21px;height:21px;padding:0 5px;margin-left:5px}
-nav{display:none;position:absolute;top:calc(100% + 8px);left:6%;min-width:190px;background:#0b1830;border:1px solid var(--blue);border-radius:10px;padding:10px;flex-direction:column;box-shadow:0 0 18px #16baff55}
-nav.show{display:flex}
-nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold;padding:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#123a68,#071326 50%,var(--bg));font-family:Arial;color:var(--white);overflow-x:hidden}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#040b19f5;border-bottom:1px solid #1679b8;padding:12px 5%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:55px;height:55px;object-fit:contain}
+.brand-name{font-weight:900;color:var(--cyan);font-size:19px}.version{font-size:10px;color:#dffaff}
+.menu-button,.cart-button{background:var(--panel);border:1px solid var(--blue);color:var(--cyan);border-radius:8px;padding:10px;font-weight:bold}
+.menu-button{font-size:23px}.cart-button{margin-left:auto}
+.cart-count{background:#e83d55;border-radius:50%;padding:4px 8px;color:white}
+nav{display:none;position:absolute;top:100%;left:5%;background:var(--panel);border:1px solid var(--blue);border-radius:10px;padding:10px;min-width:180px;flex-direction:column}
+nav.show{display:flex}nav a{padding:13px;color:white;text-decoration:none;font-weight:bold}
 nav a:hover{color:var(--cyan);background:#123a68}
-.xmas-banner{text-align:center;padding:13px 10px;background:linear-gradient(100deg,#8b111d,#d49a24,#8b111d);color:#fff8d8;font-weight:900;letter-spacing:2px;text-shadow:0 2px 5px #000}
+.xmas-banner{text-align:center;padding:13px;background:linear-gradient(100deg,#8b111d,#d49a24,#8b111d);font-weight:bold;letter-spacing:2px}
 .xmas-banner span{display:block;font-size:12px;margin-top:5px}
-#snowContainer{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
-.snowflake{position:absolute;top:-20px;color:white;opacity:.8;text-shadow:0 0 8px white;animation:snowfall linear infinite}
-@keyframes snowfall{to{transform:translateY(110vh) translateX(45px) rotate(360deg)}}
-.xmas-decoration{position:fixed;z-index:4;pointer-events:none;font-size:25px;filter:drop-shadow(0 0 8px #ffd45e);animation:float 4s infinite ease-in-out}
-.xmas-left{left:8px;top:15%}.xmas-right{right:8px;top:22%}
-.xmas-top{position:absolute;right:20px;top:12px;font-size:25px}
-@keyframes float{0%,100%{transform:translateY(-5px)}50%{transform:translateY(7px)}}
-.cart-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);padding:20px;overflow-y:auto}
-.cart-overlay.show{display:flex;justify-content:center;align-items:center}
-.cart-box{width:100%;max-width:650px;max-height:90vh;overflow-y:auto;background:#0b1830;border:1px solid var(--blue);border-radius:16px;padding:22px;box-shadow:0 0 30px #16baff44}
-.cart-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #17649a;padding-bottom:15px;margin-bottom:18px}
-.cart-header h2,.customer h3{color:var(--cyan)}
-.close-cart,.clear-cart{background:#34445b;color:white;border:0;border-radius:7px;padding:10px;cursor:pointer}
-.cart-item{display:grid;grid-template-columns:75px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid #24415f}
-.cart-item img{width:75px;height:85px;object-fit:contain;background:#071326;border-radius:8px}
-.cart-item h3{color:var(--cyan);font-size:15px}
-.cart-item p{color:#d1e3f8;font-size:13px}
-.cart-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.qty-btn{width:29px;height:29px;border:1px solid #16baff;border-radius:6px;background:#071326;color:white;cursor:pointer}
-.remove-btn{border:0;background:#713344;color:white;padding:7px 10px;border-radius:6px;cursor:pointer}
-.cart-empty{text-align:center;padding:35px 10px;color:#c5d6ea}
-.cart-summary{border-top:1px solid #17649a;margin-top:18px;padding-top:18px}
-.cart-summary p{color:#c5d6ea;display:flex;justify-content:space-between;gap:10px}
-.discount-line{color:#65e6a5!important;font-weight:bold}
-.cart-total{font-size:21px;font-weight:bold;color:var(--cyan)!important}
-.checkout-btn{width:100%;padding:15px;margin-top:12px;border:0;border-radius:8px;background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321;font-weight:900;cursor:pointer}
-.checkout-btn:disabled{opacity:.4;cursor:not-allowed}
-.clear-cart{width:100%;padding:11px;margin-top:9px}
-.hero{text-align:center;padding:80px 20px;background:linear-gradient(120deg,#061329,#0c3152)}
-.hero h1{color:var(--cyan);font-size:clamp(32px,6vw,54px)}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(120deg,#061329,#0c3152)}
+.hero h1{color:var(--cyan);font-size:clamp(30px,6vw,52px)}
 .hero p{color:#d1e3f8;line-height:1.7}
-.btn{display:inline-block;background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321;font-weight:bold;padding:13px 22px;border-radius:8px;text-decoration:none;margin-top:12px}
-.update{background:#087fc1;color:white;text-align:center;padding:9px;font-weight:bold;letter-spacing:2px}
-section{padding:50px 7%;scroll-margin-top:100px}
-.heading{text-align:center;margin-bottom:30px}
-.heading h2{color:var(--cyan)}
-.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.category,.card{background:var(--panel);border:1px solid #17649a;border-radius:12px;padding:20px;text-align:center}
-.category{cursor:pointer;transition:.3s}
-.category:hover{transform:translateY(-6px);box-shadow:0 0 20px #16baff55}
-.category .symbol{font-size:45px}
-.category h3,.card h3{color:var(--cyan)}
-.games-feature{width:100%;margin:0 auto 25px;padding:20px;border-radius:15px;border:2px solid #ffe18a;background:linear-gradient(110deg,#50320b,#b88625,#f5d879,#9b6919);color:#241500;box-shadow:0 0 20px #f4c75c88,inset 0 0 15px #fff3b0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.games-title{font-size:27px;font-weight:1000;letter-spacing:4px;color:#fff5c4}
-.games-info{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.games-icon{font-size:55px}
-.games-product{background:#fff6d8;border:1px solid #fff0a8;border-radius:10px;padding:13px 18px;min-width:190px;color:#3b2600}
-.games-product h3{margin:0 0 7px;color:#80520a}
-.games-product p{margin:5px 0;font-weight:bold}
-.games-product button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:7px;background:#54320a;color:#fff2bf;font-weight:bold;cursor:pointer}
-.card img{width:100%;height:220px;object-fit:contain;background:#071326;border-radius:8px}
-.card p{color:#c5d6ea}
-.stock{color:#65e6a5!important;font-weight:bold}
-.sold-out{color:#ff7777!important;font-weight:bold}
-.price{line-height:1.8}
-.order{display:block;width:100%;background:#078bc7;color:white;padding:12px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:12px;border:0;cursor:pointer}
-.order.disabled{background:#465365;color:#c4cedb;pointer-events:none}
-.customer{background:#0b1830;border:1px solid #16baff;border-radius:15px;max-width:750px;margin:auto;padding:25px;text-align:center}
-.customer img{width:100%;max-height:400px;object-fit:contain}
+.btn{display:inline-block;background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px}
+.update{text-align:center;background:#087fc1;padding:9px;font-weight:bold;letter-spacing:2px}
+section{padding:45px 7%;scroll-margin-top:90px}
+.heading{text-align:center;margin-bottom:25px}.heading h2,.customer h3{color:var(--cyan)}
+.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.category,.card{background:var(--panel);border:1px solid #17649a;border-radius:12px;padding:18px;text-align:center}
+.category{cursor:pointer}.category:hover{transform:translateY(-5px);box-shadow:0 0 18px #16baff55}
+.symbol{font-size:42px}.category h3,.card h3{color:var(--cyan)}
+.games-feature{padding:20px;margin-bottom:25px;border:2px solid #ffe18a;border-radius:15px;background:linear-gradient(110deg,#50320b,#b88625,#f5d879,#9b6919);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;color:#241500}
+.games-title{font-size:26px;font-weight:900;color:#fff5c4;letter-spacing:3px}
+.games-product{background:#fff6d8;border-radius:10px;padding:13px 18px;color:#3b2600}
+.games-product h3{color:#80520a}.games-product button{padding:10px;background:#54320a;color:white;border:0;border-radius:7px}
+.card img{width:100%;height:210px;object-fit:contain;background:#071326;border-radius:8px}
+.card p{color:#c5d6ea}.stock{color:#65e6a5!important;font-weight:bold}.sold-out{color:#ff7777!important}
+.order{width:100%;padding:12px;background:#078bc7;color:white;border:0;border-radius:7px;font-weight:bold;margin-top:10px}
+.filter-panel,.customer{background:var(--panel);border:1px solid #17649a;border-radius:13px;padding:20px;margin-bottom:22px}
+.filter-panel h3{color:var(--cyan)}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px}
+.filter-group label{display:block;font-size:13px;margin-bottom:7px}
+.filter-group input,.filter-group select{width:100%;padding:11px;background:#071326;color:white;border:1px solid #17649a;border-radius:7px}
+.filter-btn{padding:10px 17px;background:#087fc1;color:white;border:0;border-radius:7px;margin-top:14px}
+.result-count{color:#a9c6df;font-size:13px}.empty{text-align:center;padding:30px;background:var(--panel);border-radius:10px}
+.customer{max-width:750px;margin:auto;text-align:center}.customer img{width:100%;max-height:400px;object-fit:contain}
 .customer p{line-height:1.8}
-footer{text-align:center;padding:25px;background:#030814;color:#9fb5cf;border-top:1px solid #1679b8}
-.filter-panel{background:rgba(11,24,48,.95);border:1px solid #17649a;border-radius:14px;padding:22px;margin:0 0 25px}
-.filter-panel h3{color:var(--cyan);margin-top:0}
-.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
-.filter-group label{display:block;color:#d1e3f8;font-size:13px;font-weight:bold;margin-bottom:8px}
-.filter-group input,.filter-group select{width:100%;padding:12px;border-radius:7px;border:1px solid #17649a;background:#071326;color:white;outline:none}
-.filter-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.filter-btn{border:0;padding:11px 18px;border-radius:7px;background:#087fc1;color:white;font-weight:bold;cursor:pointer}
-.filter-btn.reset{background:#34445b}
-.result-count{color:#a9c6df;font-size:13px;margin:15px 0}
-.empty{grid-column:1/-1;text-align:center;padding:35px 15px;background:#0b1830;border:1px solid #17649a;border-radius:12px;color:#d1e3f8}
-.page-side-decor{position:fixed;top:0;bottom:0;width:40px;z-index:3;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
-.page-side-decor.left{left:2px}.page-side-decor.right{right:2px}
-.ornament{font-size:25px;filter:drop-shadow(0 0 8px #16baff);animation:float 4s infinite ease-in-out}
-.ball{width:22px;height:22px;border:2px solid white;border-radius:50%;background:linear-gradient(red 45%,white 45%);box-shadow:0 0 10px #16baff}
-@media(max-width:600px){
-header{justify-content:flex-start;padding:12px 4%;gap:10px}
-.brand{gap:7px}.brand-mark{width:42px;height:42px}
-.brand-name{font-size:15px}.version{font-size:9px}
-.menu-button{font-size:22px;padding:6px 10px}
-.cart-button{padding:9px 10px;font-size:12px}
-.page-side-decor{width:18px;opacity:.5}
-.ornament{font-size:14px}
-section{padding:40px 6%}
-.cart-overlay{padding:10px}.cart-box{padding:16px}
-.games-feature{justify-content:center;text-align:center}
-.games-info{justify-content:center}.games-title{width:100%}
-}
+footer{text-align:center;padding:25px;background:#030814;color:#9fb5cf}
+.cart-overlay{display:none;position:fixed;inset:0;z-index:100;background:#000b;padding:15px;overflow:auto}
+.cart-overlay.show{display:flex;justify-content:center;align-items:center}
+.cart-box{width:100%;max-width:650px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--blue);border-radius:15px;padding:20px}
+.cart-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #17649a;padding-bottom:12px}
+.cart-header h2{color:var(--cyan)}
+.close-cart,.clear-cart{background:#34445b;color:white;border:0;border-radius:7px;padding:10px}
+.cart-item{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #24415f}
+.cart-item img{width:70px;height:80px;object-fit:contain;background:#071326}
+.cart-item h3{color:var(--cyan);font-size:15px}.cart-item p{font-size:13px;color:#d1e3f8}
+.cart-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qty-btn{background:#071326;color:white;border:1px solid var(--blue);border-radius:5px;padding:6px 10px}
+.remove-btn{background:#713344;color:white;border:0;padding:7px;border-radius:5px}
+.cart-summary{border-top:1px solid #17649a;margin-top:15px;padding-top:12px}
+.cart-summary p{display:flex;justify-content:space-between;color:#c5d6ea}
+.discount-line{color:#65e6a5!important}.cart-total{font-size:20px;font-weight:bold;color:var(--cyan)!important}
+.checkout-btn{width:100%;padding:14px;background:linear-gradient(100deg,#087fc1,#20c6ed);border:0;border-radius:8px;font-weight:bold}
+.checkout-btn:disabled{opacity:.4}.clear-cart{width:100%;margin-top:8px}
+.cart-empty{text-align:center;padding:25px}
+#toast{position:fixed;top:90px;right:18px;z-index:200;background:#0b1830;color:white;border:1px solid var(--cyan);border-left:5px solid #16baff;border-radius:9px;padding:14px 20px;box-shadow:0 0 20px #16baff66;opacity:0;transform:translateX(130%);transition:.3s;max-width:85%;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(0)}
+#snowContainer{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.snowflake{position:absolute;top:-20px;color:white;animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translateY(110vh) translateX(40px)}}
+@media(max-width:600px){header{padding:10px 4%;gap:8px}.brand-mark{width:40px;height:40px}.brand-name{font-size:14px}.menu-button{font-size:20px}.cart-button{font-size:12px;padding:8px}.games-feature{justify-content:center;text-align:center}.games-title{width:100%}section{padding:35px 5%}}
 </style>
 </head>
 <body>
 <div id="snowContainer"></div>
-<div class="xmas-decoration xmas-left">🎄</div>
-<div class="xmas-decoration xmas-right">🎅</div>
-<div class="page-side-decor left">
-<span class="ornament">⚡</span><span class="ball"></span><span class="ornament">⭐</span><span class="ornament">🔥</span><span class="ball"></span><span class="ornament">💧</span>
-</div>
-<div class="page-side-decor right">
-<span class="ornament">⭐</span><span class="ornament">⚡</span><span class="ball"></span><span class="ornament">🌿</span><span class="ornament">🎴</span><span class="ball"></span>
-</div>
+<div id="toast"></div>
+
 <header>
-<button class="menu-button" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+<button class="menu-button" onclick="toggleMenu()">☰</button>
 <div class="brand">
 <img class="brand-mark" src="pokegames-logo.jpeg" alt="PokeGames Logo">
 <div><div class="brand-name">POKEGAMES PLAY</div><span class="version">WEBSITE UPDATE 1.7</span></div>
@@ -137,7 +91,62 @@ section{padding:40px 6%}
 </nav>
 <button class="cart-button" onclick="openCart()">🛒 CART <span class="cart-count" id="cartCount">0</span></button>
 </header>
+
 <div class="xmas-banner">🎄 10% X-MAS SALE 🎄<span>ENJOY 10% OFF YOUR TOTAL PURCHASE!</span></div>
+<div class="update">✦ POKEGAMES PLAY UPDATE 1.7 ✦</div>
+
+<div class="hero" id="home">
+<h1>WELCOME TO POKEGAMES PLAY!</h1>
+<p>Your Destination for Pokémon Trading Card Collection.</p>
+<p>Collect Your Favorite Cards and Discover Something Special!</p>
+<a href="#shop" class="btn">EXPLORE COLLECTION</a>
+</div>
+
+<section id="shop">
+<div class="heading"><h2>OUR PRODUCTS</h2><p>Choose your favorite collection below.</p></div>
+<div class="games-feature">
+<div class="games-title">✨ GAMES ✨</div>
+<div class="games-product">
+<h3>🎁 MYSTERY PACK</h3><p>STOCK: UNLIMITED ∞</p><p>USD $0.81</p><p>Rp15.000</p>
+<button onclick="addToCart('games',0)">🛒 ADD TO CART</button>
+</div>
+</div>
+<div class="categories">
+<div class="category" onclick="showProducts('single')"><div class="symbol">⚡</div><h3>SINGLE CARDS</h3><p>Explore individual Pokémon cards.</p></div>
+<div class="category" onclick="showProducts('special')"><div class="symbol">💎</div><h3>SPECIAL SET</h3><p>Discover exclusive collections.</p></div>
+<div class="category" onclick="showProducts('booster')"><div class="symbol">🎴</div><h3>BOOSTER PACK</h3><p>Open your next Pokémon adventure.</p></div>
+</div>
+</section>
+
+<section id="product-list">
+<div class="heading"><h2 id="product-title">SELECT YOUR COLLECTION</h2><p id="product-subtitle">Click a category to explore products.</p></div>
+<div class="filter-panel">
+<h3>🔎 FIND YOUR PRODUCTS</h3>
+<div class="filter-grid">
+<div class="filter-group"><label>Search Product</label><input id="searchInput" type="search" placeholder="Search product..." oninput="applyFilters()"></div>
+<div class="filter-group"><label>Sort By Price</label><select id="sortSelect" onchange="applyFilters()"><option value="recommended">Recommended</option><option value="low">Lowest Price</option><option value="high">Highest Price</option><option value="newest">Newest Arrivals</option></select></div>
+<div class="filter-group"><label>Availability</label><select id="stockSelect" onchange="applyFilters()"><option value="all">All Products</option><option value="in">In Stock</option><option value="out">Out of Stock</option></select></div>
+<div class="filter-group"><label>Minimum Price (IDR)</label><input id="minPrice" type="number" placeholder="50000" oninput="applyFilters()"></div>
+<div class="filter-group"><label>Maximum Price (IDR)</label><input id="maxPrice" type="number" placeholder="500000" oninput="applyFilters()"></div>
+</div>
+<button class="filter-btn" onclick="resetFilters()">RESET FILTERS</button>
+</div>
+<p class="result-count" id="resultCount"></p>
+<div class="products" id="products"></div>
+</section>
+
+<section id="contact">
+<div class="heading"><h2>CONTACT US</h2><p>Need help? Our customer service is ready to assist you!</p></div>
+<div class="customer">
+<img src="images/CS%20pokegames.jpeg" alt="PokeGames Customer Service" onerror="this.alt='Image not found - check file location'">
+<h3>POKEGAMES CUSTOMER SERVICE</h3>
+<p>WhatsApp: 0877-8619-8998</p>
+<a class="btn" href="https://wa.me/6287786198998">CONTACT CUSTOMER SERVICE</a>
+</div>
+</section>
+
+<footer><strong>POKEGAMES PLAY</strong><br>🎄 Merry Christmas & Happy Collecting! 🎄<br>Pokémon Trading Card Store<br>© 2026 PokeGames Play. All Rights Reserved.</footer>
+
 <div class="cart-overlay" id="cartOverlay" onclick="overlayClick(event)">
 <div class="cart-box">
 <div class="cart-header"><h2>🛒 YOUR SHOPPING CART</h2><button class="close-cart" onclick="closeCart()">✕</button></div>
@@ -152,189 +161,90 @@ section{padding:40px 6%}
 </div>
 </div>
 </div>
-<div class="update">✦ POKEGAMES PLAY UPDATE 1.7 ✦</div>
-<div class="hero" id="home">
-<div class="xmas-top">🎄</div>
-<h1>WELCOME TO POKEGAMES PLAY!</h1>
-<p>Your Destination for Pokémon Trading Card Collection.</p>
-<p>Collect Your Favorite Cards and Discover Something Special!</p>
-<a href="#shop" class="btn">EXPLORE COLLECTION</a>
-</div>
-<section id="shop">
-<div class="heading"><h2>OUR PRODUCTS</h2><p>Choose your favorite collection below.</p></div>
-<div class="games-feature">
-<div class="games-title">✨ GAMES ✨</div>
-<div class="games-info">
-<div class="games-icon">🎁</div>
-<div class="games-product">
-<h3>MYSTERY PACK</h3><p>STOCK: UNLIMITED ∞</p><p>USD $0.81</p><p>Rp15.000</p>
-<button onclick="addToCart('games',0)">🛒 ADD TO CART</button>
-</div>
-</div>
-</div>
-<div class="categories">
-<div class="category" onclick="showProducts('single')"><div class="symbol">⚡</div><h3>SINGLE CARDS</h3><p>Explore individual Pokémon cards.</p></div>
-<div class="category" onclick="showProducts('special')"><div class="symbol">💎</div><h3>SPECIAL SET</h3><p>Discover exclusive collections.</p></div>
-<div class="category" onclick="showProducts('booster')"><div class="symbol">🎴</div><h3>BOOSTER PACK</h3><p>Open your next Pokémon adventure.</p></div>
-</div>
-</section>
-<section id="product-list">
-<div class="heading"><h2 id="product-title">SELECT YOUR COLLECTION</h2><p id="product-subtitle">Click a category to explore products.</p></div>
-<div class="filter-panel">
-<h3>🔎 FIND YOUR PRODUCTS</h3>
-<div class="filter-grid">
-<div class="filter-group"><label for="searchInput">Search Product</label><input id="searchInput" type="search" placeholder="Search product name..." oninput="applyFilters()"></div>
-<div class="filter-group"><label for="sortSelect">Sort By Price</label><select id="sortSelect" onchange="applyFilters()"><option value="recommended">Recommended</option><option value="low">Price: Lowest to Highest</option><option value="high">Price: Highest to Lowest</option><option value="newest">Newest Arrivals</option></select></div>
-<div class="filter-group"><label for="stockSelect">Availability</label><select id="stockSelect" onchange="applyFilters()"><option value="all">All Products</option><option value="in">In Stock Only</option><option value="out">Out of Stock</option></select></div>
-<div class="filter-group"><label for="minPrice">Minimum Price (IDR)</label><input id="minPrice" type="number" min="0" placeholder="e.g. 50000" oninput="applyFilters()"></div>
-<div class="filter-group"><label for="maxPrice">Maximum Price (IDR)</label><input id="maxPrice" type="number" min="0" placeholder="e.g. 500000" oninput="applyFilters()"></div>
-</div>
-<div class="filter-actions"><button class="filter-btn reset" onclick="resetFilters()">RESET FILTERS</button></div>
-</div>
-<p class="result-count" id="resultCount"></p>
-<div class="products" id="products"></div>
-</section>
-<section id="contact">
-<div class="heading"><h2>CONTACT US</h2><p>Need help? Our customer service is ready to assist you!</p></div>
-<div class="customer">
-<img src="images/CS%20pokegames.jpeg" alt="PokeGames Customer Service">
-<h3>POKEGAMES CUSTOMER SERVICE</h3>
-<p>WhatsApp: 0877-8619-8998</p>
-<a class="btn" href="https://wa.me/6287786198998">CONTACT CUSTOMER SERVICE</a>
-</div>
-</section>
-<footer><strong>POKEGAMES PLAY</strong><br>🎄 Merry Christmas & Happy Collecting! 🎄<br>Pokémon Trading Card Store<br>© 2026 PokeGames Play. All Rights Reserved.</footer>
+
 <script>
-function toggleMenu(){document.getElementById("mainMenu").classList.toggle("show")}
-function closeMenu(){document.getElementById("mainMenu").classList.remove("show")}
-const snowContainer=document.getElementById("snowContainer");
-for(let i=0;i<45;i++){const snow=document.createElement("span");snow.className="snowflake";snow.textContent="❄";snow.style.left=Math.random()*100+"%";snow.style.fontSize=(Math.random()*12+8)+"px";snow.style.animationDuration=(Math.random()*8+6)+"s";snow.style.animationDelay=(Math.random()*10)+"s";snowContainer.appendChild(snow)}
+const $=id=>document.getElementById(id);
+function notify(message){const t=$("toast");t.textContent="✦ "+message;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function toggleMenu(){$("mainMenu").classList.toggle("show")}
+function closeMenu(){$("mainMenu").classList.remove("show")}
+for(let i=0;i<30;i++){let s=document.createElement("span");s.className="snowflake";s.textContent="❄";s.style.left=Math.random()*100+"%";s.style.fontSize=8+Math.random()*10+"px";s.style.animationDuration=6+Math.random()*8+"s";s.style.animationDelay=Math.random()*8+"s";$("snowContainer").appendChild(s)}
+
 const products={
 single:[
 {name:"Metagross SAR English",usd:"$51.54",price:950000,stock:1,img:"metagross-sar.jpg"},
 {name:"Canari SAR English",usd:"$29.84",price:600000,stock:1,img:"canari-sar.jpg"},
 {name:"Palkia X 30th",usd:"$4.88",price:90000,stock:1,img:"palkia-x.jpg"},
-{name:"All 30th Pikachu",usd:"$0.016",price:300000,stock:1,img:"pikachu-30th.jpg"}
-],
+{name:"All 30th Pikachu",usd:"$0.016",price:300000,stock:1,img:"pikachu-30th.jpg"}],
 special:[{name:"Aura Badai",usd:"$2.98",price:55000,stock:3,img:"aura-badai.jpg"}],
 booster:[{name:"30th Booster Pack",usd:"$3.26",price:60000,stock:42,img:"booster-30th.jpg"}],
 games:[{name:"Mystery Pack",usd:"$0.81",price:15000,stock:Infinity,img:"mystery-pack.jpg"}]
 };
-let currentCategory=null;
-let cart=[];
-function formatPrice(price){return "Rp"+price.toLocaleString("id-ID")}
-function showProducts(category){
-currentCategory=category;
-const names={single:"SINGLE CARDS",special:"SPECIAL SET",booster:"BOOSTER PACK"};
-document.getElementById("product-title").textContent=names[category];
-document.getElementById("product-subtitle").textContent="Available Pokémon TCG Collection";
-resetFilters(false);applyFilters();
-document.getElementById("product-list").scrollIntoView({behavior:"smooth"})
+let currentCategory=null,cart=[];
+const money=n=>"Rp"+n.toLocaleString("id-ID");
+function showProducts(c){
+currentCategory=c;
+$("product-title").textContent={single:"SINGLE CARDS",special:"SPECIAL SET",booster:"BOOSTER PACK"}[c];
+$("product-subtitle").textContent="Available Pokémon TCG Collection";
+resetFilters(false);applyFilters();$("product-list").scrollIntoView({behavior:"smooth"});
 }
-function addToCart(category,index){
-const item=products[category][index];
-const existing=cart.find(product=>product.name===item.name);
-const currentQuantity=existing?existing.quantity:0;
-if(currentQuantity>=item.stock){alert("Sorry! Maximum available stock is "+item.stock+".");return}
-if(existing){existing.quantity++}else{cart.push({name:item.name,price:item.price,img:item.img,stock:item.stock,quantity:1})}
-updateCart();alert(item.name+" added to your cart!")
+function addToCart(c,i){
+let p=products[c][i],old=cart.find(x=>x.name===p.name);
+if((old?.quantity||0)>=p.stock){notify("Maximum stock reached!");return}
+if(old)old.quantity++;else cart.push({...p,quantity:1});
+updateCart();notify(p.name+" added to cart!");
 }
 function updateCart(){
-const totalItems=cart.reduce((sum,item)=>sum+item.quantity,0);
-const subtotal=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-const discount=Math.round(subtotal*.10);
-const finalTotal=subtotal-discount;
-document.getElementById("cartCount").textContent=totalItems;
-document.getElementById("cartTotalItems").textContent=totalItems;
-document.getElementById("cartSubtotal").textContent=formatPrice(subtotal);
-document.getElementById("cartDiscount").textContent="-"+formatPrice(discount);
-document.getElementById("cartTotalPrice").textContent=formatPrice(finalTotal);
-const area=document.getElementById("cartItems");
-const checkout=document.getElementById("checkoutButton");
-checkout.disabled=cart.length===0;
-if(cart.length===0){area.innerHTML='<div class="cart-empty"><div style="font-size:45px">🛒</div><h3>Your cart is empty</h3><p>Add your favorite Pokémon cards to get started!</p></div>';return}
-area.innerHTML=cart.map((item,index)=>`
-<div class="cart-item"><img src="images/${item.img}" alt="${item.name}"><div>
-<h3>${item.name}</h3><p>Unit Price: ${formatPrice(item.price)}</p>
-<p>Subtotal: <strong>${formatPrice(item.price*item.quantity)}</strong></p>
+let count=cart.reduce((s,x)=>s+x.quantity,0),sub=cart.reduce((s,x)=>s+x.price*x.quantity,0),off=Math.round(sub*.1);
+$("cartCount").textContent=count;$("cartTotalItems").textContent=count;
+$("cartSubtotal").textContent=money(sub);$("cartDiscount").textContent="-"+money(off);
+$("cartTotalPrice").textContent=money(sub-off);$("checkoutButton").disabled=!cart.length;
+$("cartItems").innerHTML=cart.length?cart.map((x,i)=>`
+<div class="cart-item"><img src="images/${x.img}" alt="${x.name}"><div>
+<h3>${x.name}</h3><p>Unit Price: ${money(x.price)}</p><p>Subtotal: ${money(x.price*x.quantity)}</p>
 <div class="cart-controls">
-<button class="qty-btn" onclick="changeQuantity(${index},-1)">−</button>
-<span>${item.quantity}</span>
-<button class="qty-btn" onclick="changeQuantity(${index},1)">+</button>
-<button class="remove-btn" onclick="removeFromCart(${index})">REMOVE</button>
-</div></div></div>`).join("")
+<button class="qty-btn" onclick="changeQuantity(${i},-1)">−</button><span>${x.quantity}</span>
+<button class="qty-btn" onclick="changeQuantity(${i},1)">+</button>
+<button class="remove-btn" onclick="removeFromCart(${i})">REMOVE</button>
+</div></div></div>`).join(""):`<div class="cart-empty">🛒<h3>Your cart is empty</h3><p>Add your favorite Pokémon cards!</p></div>`;
 }
-function changeQuantity(index,amount){
-const item=cart[index];
-if(amount>0&&item.quantity>=item.stock){alert("Maximum available stock is "+item.stock+".");return}
-item.quantity+=amount;
-if(item.quantity<=0)cart.splice(index,1);
-updateCart()
+function changeQuantity(i,n){
+let x=cart[i];if(n>0&&x.quantity>=x.stock){notify("Maximum stock reached!");return}
+x.quantity+=n;if(x.quantity<=0){cart.splice(i,1);notify("Item removed from cart")}else notify("Cart quantity updated");
+updateCart();
 }
-function removeFromCart(index){cart.splice(index,1);updateCart()}
-function clearCart(){
-if(cart.length===0)return;
-if(confirm("Are you sure you want to clear your cart?")){cart=[];updateCart()}
-}
-function openCart(){document.getElementById("cartOverlay").classList.add("show");updateCart()}
-function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
-function overlayClick(event){if(event.target.id==="cartOverlay")closeCart()}
+function removeFromCart(i){let name=cart[i].name;cart.splice(i,1);updateCart();notify(name+" removed")}
+function clearCart(){if(!cart.length)return;cart=[];updateCart();notify("Your cart has been cleared")}
+function openCart(){$("cartOverlay").classList.add("show");updateCart()}
+function closeCart(){$("cartOverlay").classList.remove("show")}
+function overlayClick(e){if(e.target.id==="cartOverlay")closeCart()}
 function checkoutWhatsApp(){
-if(cart.length===0)return;
-const subtotal=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-const discount=Math.round(subtotal*.10);
-const finalTotal=subtotal-discount;
-let message="Hello PokeGames Play! I would like to place an order:\n\n";
-cart.forEach((item,index)=>{message+=(index+1)+". "+item.name+"\nQuantity: "+item.quantity+"\nUnit Price: "+formatPrice(item.price)+"\nSubtotal: "+formatPrice(item.price*item.quantity)+"\n\n"});
-message+="TOTAL ITEMS: "+cart.reduce((sum,item)=>sum+item.quantity,0)+"\n";
-message+="SUBTOTAL: "+formatPrice(subtotal)+"\n";
-message+="X-MAS DISCOUNT (10%): -"+formatPrice(discount)+"\n";
-message+="FINAL PAYMENT: "+formatPrice(finalTotal)+"\n\nPlease confirm my order. Thank you!";
-window.open("https://wa.me/6287786198998?text="+encodeURIComponent(message),"_blank")
+if(!cart.length)return;
+let sub=cart.reduce((s,x)=>s+x.price*x.quantity,0),off=Math.round(sub*.1);
+let msg="Hello PokeGames Play! I would like to place an order:\n\n";
+cart.forEach((x,i)=>msg+=(i+1)+". "+x.name+"\nQuantity: "+x.quantity+"\nUnit Price: "+money(x.price)+"\nSubtotal: "+money(x.price*x.quantity)+"\n\n");
+msg+="SUBTOTAL: "+money(sub)+"\nX-MAS DISCOUNT (10%): -"+money(off)+"\nFINAL PAYMENT: "+money(sub-off)+"\n\nPlease confirm my order. Thank you!";
+window.open("https://wa.me/6287786198998?text="+encodeURIComponent(msg),"_blank");
 }
 function applyFilters(){
-if(!currentCategory){
-document.getElementById("products").innerHTML='<div class="empty">Please select a product category above first.</div>';
-document.getElementById("resultCount").textContent="";return
-}
-const search=document.getElementById("searchInput").value.trim().toLowerCase();
-const sort=document.getElementById("sortSelect").value;
-const stockFilter=document.getElementById("stockSelect").value;
-const min=document.getElementById("minPrice").value;
-const max=document.getElementById("maxPrice").value;
-let list=products[currentCategory].map((item,index)=>({...item,index}));
-list=list.filter(item=>{
-const matchesSearch=item.name.toLowerCase().includes(search);
-const matchesStock=stockFilter==="all"||(stockFilter==="in"&&item.stock>0)||(stockFilter==="out"&&item.stock===0);
-const matchesMin=min===""||item.price>=Number(min);
-const matchesMax=max===""||item.price<=Number(max);
-return matchesSearch&&matchesStock&&matchesMin&&matchesMax
-});
+if(!currentCategory){$("products").innerHTML='<div class="empty">Please select a product category above first.</div>';$("resultCount").textContent="";return}
+let search=$("searchInput").value.toLowerCase().trim(),sort=$("sortSelect").value,stock=$("stockSelect").value,min=$("minPrice").value,max=$("maxPrice").value;
+let list=products[currentCategory].map((p,i)=>({...p,index:i})).filter(p=>
+p.name.toLowerCase().includes(search)&&(stock==="all"||(stock==="in"&&p.stock>0)||(stock==="out"&&p.stock===0))&&
+(min===""||p.price>=+min)&&(max===""||p.price<=+max));
 if(sort==="low")list.sort((a,b)=>a.price-b.price);
-else if(sort==="high")list.sort((a,b)=>b.price-a.price);
-else if(sort==="newest")list.reverse();
-document.getElementById("resultCount").textContent="Showing "+list.length+" of "+products[currentCategory].length+" products";
-const area=document.getElementById("products");
-if(list.length===0){area.innerHTML='<div class="empty">No products found. Try changing your filters.</div>';return}
-area.innerHTML=list.map(item=>{
-const available=item.stock>0;
-const stockText=item.stock===Infinity?"UNLIMITED STOCK ∞":"IN STOCK: "+item.stock+"x";
-return `<div class="card">
-<img src="images/${item.img}" alt="${item.name}" onerror="this.style.opacity='0.3'">
-<h3>${item.name}</h3>
-<p class="${available?'stock':'sold-out'}">${available?stockText:'SOLD OUT'}</p>
-<div class="price">USD ${item.usd}<br>IDR ${formatPrice(item.price)}</div>
-${available?`<button class="order" onclick="addToCart('${currentCategory}',${item.index})">🛒 ADD TO CART</button>`:`<span class="order disabled">SOLD OUT</span>`}
-</div>`
-}).join("")
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+if(sort==="newest")list.reverse();
+$("resultCount").textContent=`Showing ${list.length} of ${products[currentCategory].length} products`;
+$("products").innerHTML=list.length?list.map(p=>`
+<div class="card"><img src="images/${p.img}" alt="${p.name}" onerror="this.style.opacity='.3'">
+<h3>${p.name}</h3><p class="${p.stock>0?'stock':'sold-out'}">${p.stock===Infinity?'UNLIMITED STOCK ∞':p.stock>0?'IN STOCK: '+p.stock+'x':'SOLD OUT'}</p>
+<div>USD ${p.usd}<br>IDR ${money(p.price)}</div>
+${p.stock>0?`<button class="order" onclick="addToCart('${currentCategory}',${p.index})">🛒 ADD TO CART</button>`:'<p class="sold-out">SOLD OUT</p>'}</div>`).join(""):'<div class="empty">No products found.</div>';
 }
 function resetFilters(refresh=true){
-document.getElementById("searchInput").value="";
-document.getElementById("sortSelect").value="recommended";
-document.getElementById("stockSelect").value="all";
-document.getElementById("minPrice").value="";
-document.getElementById("maxPrice").value="";
-if(refresh)applyFilters()
+["searchInput","minPrice","maxPrice"].forEach(id=>$(id).value="");
+$("sortSelect").value="recommended";$("stockSelect").value="all";
+if(refresh)applyFilters();
 }
 updateCart();
 </script>
