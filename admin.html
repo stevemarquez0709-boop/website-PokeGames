@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PokeGames Play | Admin Dashboard</title>
+<title>PokeGames | Admin Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -166,7 +165,7 @@ td{color:#e4efff}
 <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
 <button class="nav-btn" data-page="products">▣ Products</button>
 <button class="nav-btn" data-page="customers">♙ Customers</button>
-<button class="nav-btn" data-page="orders">▤ Orders</button>
+<button class="nav-btn" data-page="orders">▤ Transactions</button>
 <button class="nav-btn chat-nav" data-page="livechat">
 <span>☏ Live Chat</span><span id="chatBadge" class="chat-count hidden">0</span>
 </button>
@@ -271,14 +270,14 @@ td{color:#e4efff}
 
 <section class="page" id="page-orders">
 <div class="page-heading">
-<div><h1>Orders</h1><div class="page-desc">View customer orders.</div></div>
+<div><h1>Transactions</h1><div class="page-desc">View and manage customer payments and shipments.</div></div>
 <button class="secondary-btn" id="refreshOrders">Refresh</button>
 </div>
 <div class="panel">
 <div class="table-wrap">
 <table>
-<thead><tr><th>Customer</th><th>Phone</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
-<tbody id="orderTable"><tr><td colspan="5" class="empty">Loading orders...</td></tr></tbody>
+<thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Order Status</th><th>Actions</th></tr></thead>
+<tbody id="orderTable"><tr><td colspan="7" class="empty">Loading transactions...</td></tr></tbody>
 </table>
 </div>
 </div>
@@ -314,7 +313,7 @@ td{color:#e4efff}
 </div>
 <div class="chat-status" id="chatStatus">Live chat is ready.</div>
 <form class="chat-compose" id="chatReplyForm">
-<textarea id="chatReplyInput" placeholder="Select a conversation first..." disabled maxlength="2000"></textarea>
+<textarea id="chatReplyInput" placeholder="Select a conversation first..." disabled maxlength="2000"></textarea><label class="secondary-btn" style="display:flex;align-items:center;cursor:pointer">📷<input id="adminChatPhoto" type="file" accept="image/*" style="display:none"></label>
 <button class="primary-btn" id="sendReplyBtn" type="submit" disabled>SEND</button>
 </form>
 </div>
@@ -328,7 +327,7 @@ td{color:#e4efff}
 <div id="toast" class="toast hidden"></div>
 
 <script>
-const SUPABASE_URL="https://fklfcnunlfovjakhofej.supabase.co";
+  const SUPABASE_URL="https://fklfcnunlfovjakhofej.supabase.co";
 const SUPABASE_KEY="sb_publishable_v-TGdvuh1aa1vUg6Ju32eA_ybeKpHSr";
 const STORAGE_BUCKET="product-images";
 
@@ -476,7 +475,7 @@ try{
 const [p,c,o]=await Promise.all([
 db.from("products").select("id,stock"),
 db.from("customers").select("id",{count:"exact",head:true}),
-db.from("orders").select("id",{count:"exact",head:true})
+db.from("transactions").select("id",{count:"exact",head:true})
 ]);
 if(p.error)throw p.error;
 if(c.error)console.error("CUSTOMERS COUNT:",c.error);
@@ -627,329 +626,369 @@ return;
 
 $("productTable").innerHTML=productsCache.map(p=>{
 const image=p.image
-?'<img class="product-thumb" src="'+escapeHTML(p.image)+'" alt="" onerror="this.style.display=\'none\'">'
+?'<img class="product-thumb" src="'+escapeHTML(p.image)+'" alt="" onerror="this.style.display=\\'none\\'">'
 :'<span class="page-desc">No image</span>';
 
-return `<tr>
-<td>${image}</td>
-<td>${escapeHTML(p.name)}</td>
-<td>${escapeHTML(p.category)}</td>
-<td>${rupiah(p.price)}</td>
-<td>${escapeHTML(p.stock)}</td>
-<td><div class="action-row">
-<button class="small-btn" data-edit="${escapeHTML(p.id)}">Edit</button>
-<button class="small-btn" data-increase="${escapeHTML(p.id)}">+ Rp1K</button>
-<button class="danger-btn" data-delete="${escapeHTML(p.id)}">Delete</button>
-</div></td>
-</tr>`;
+return `DIL0`;
 }).join("");
-
-$("productTable").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>editProduct(btn.dataset.edit)));
-$("productTable").querySelectorAll("[data-increase]").forEach(btn=>btn.addEventListener("click",()=>increasePrice(btn.dataset.increase)));
-$("productTable").querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteProduct(btn.dataset.delete)));
-}
-
-function editProduct(id){
-const p=productsCache.find(item=>String(item.id)===String(id));
-if(!p)return;
-$("productId").value=p.id;
-$("productName").value=p.name||"";
-$("productCategory").value=p.category||"single";
-$("productPrice").value=p.price??0;
-$("productStock").value=p.stock??0;
-$("productUsd").value=p.usd??"";
-existingImageUrl=p.image||"";
-selectedImageFile=null;
-$("productImageFile").value="";
-const preview=$("imagePreview");
-if(existingImageUrl){preview.src=existingImageUrl;preview.classList.remove("hidden");}
-else preview.classList.add("hidden");
-$("productFormTitle").textContent="Edit Product";
-$("saveProductBtn").textContent="UPDATE PRODUCT";
-$("cancelEditBtn").classList.remove("hidden");
-showPage("products");
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
-async function increasePrice(id){
-try{
-await checkAdminAccess();
-const p=productsCache.find(item=>String(item.id)===String(id));
-if(!p)return;
-const {error}=await db.from("products").update({price:Number(p.price||0)+1000}).eq("id",p.id);
-if(error)throw error;
-toast("Price increased by Rp1,000!");
-await loadProducts();
-await loadDashboard();
-}catch(error){console.error(error);toast(error.message,true);}
-}
-
-async function deleteProduct(id){
-const p=productsCache.find(item=>String(item.id)===String(id));
-if(!p)return;
-if(!confirm("Delete "+p.name+"?"))return;
-try{
-await checkAdminAccess();
-const {error}=await db.from("products").delete().eq("id",p.id);
-if(error)throw error;
-toast("Product deleted.");
-await loadProducts();
-await loadDashboard();
-}catch(error){console.error(error);toast(error.message,true);}
-}
-
-/* CUSTOMERS */
-async function loadCustomers(){
-$("customerTable").innerHTML='<tr><td colspan="3" class="loading">Loading customers...</td></tr>';
-const {data,error}=await db.from("customers").select("*").order("created_at",{ascending:false});
-if(error){
-$("customerTable").innerHTML='<tr><td colspan="3" class="empty">Could not load customers: '+escapeHTML(error.message)+'</td></tr>';
-return;
-}
-if(!data?.length){
-$("customerTable").innerHTML='<tr><td colspan="3" class="empty">No registered customers yet.</td></tr>';
-return;
-}
-$("customerTable").innerHTML=data.map(c=>`
-<tr><td>${escapeHTML(c.name)}</td><td>${escapeHTML(c.phone)}</td>
-<td>${c.created_at?new Date(c.created_at).toLocaleString("id-ID"):"-"}</td></tr>`).join("");
-}
-$("refreshCustomers").addEventListener("click",loadCustomers);
-
-/* ORDERS */
-async function loadOrders(){
-$("orderTable").innerHTML='<tr><td colspan="5" class="loading">Loading orders...</td></tr>';
-const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
-if(error){
-$("orderTable").innerHTML='<tr><td colspan="5" class="empty">Could not load orders: '+escapeHTML(error.message)+'</td></tr>';
-return;
-}
-if(!data?.length){
-$("orderTable").innerHTML='<tr><td colspan="5" class="empty">No orders yet.</td></tr>';
-return;
-}
-$("orderTable").innerHTML=data.map(o=>`
-<tr><td>${escapeHTML(o.customer_name)}</td><td>${escapeHTML(o.phone)}</td>
-<td>${rupiah(o.total)}</td><td>${escapeHTML(o.status)}</td>
-<td>${o.created_at?new Date(o.created_at).toLocaleString("id-ID"):"-"}</td></tr>`).join("");
-}
-$("refreshOrders").addEventListener("click",loadOrders);
-
-/* LIVE CHAT: LOAD CONVERSATIONS */
+  /* LIVE CHAT: LOAD CONVERSATIONS */
 async function loadConversations(){
-$("conversationList").innerHTML='<div class="chat-empty">Loading conversations...</div>';
+  $("conversationList").innerHTML =
+    '<div class="chat-empty">Loading conversations...</div>';
 
-const {data,error}=await db.from("live_chat_conversations")
-.select("id,customer_id,customer_name,created_at")
-.order("created_at",{ascending:false});
+  const {data,error}=await db
+    .from("live_chat_conversations")
+    .select("id,customer_id,customer_name,created_at")
+    .order("created_at",{ascending:false});
 
-if(error){
-console.error("CHAT CONVERSATIONS:",error);
-$("conversationList").innerHTML='<div class="chat-empty">Could not load chats: '+escapeHTML(error.message)+'</div>';
-return;
-}
+  if(error){
+    console.error(error);
+    $("conversationList").innerHTML =
+      '<div class="chat-empty">Could not load chats: '+escapeHTML(error.message)+'</div>';
+    return;
+  }
 
-conversationsCache=data||[];
-await updateConversationPreviews();
-renderConversationList();
+  conversationsCache=data||[];
+  await updateConversationPreviews();
+  renderConversationList();
 }
 
 async function updateConversationPreviews(){
-if(!conversationsCache.length)return;
+  if(!conversationsCache.length)return;
 
-const ids=conversationsCache.map(c=>c.id);
-const {data,error}=await db.from("live_chat_messages")
-.select("conversation_id,message,sender_role,created_at")
-.in("conversation_id",ids)
-.order("created_at",{ascending:false});
+  const ids=conversationsCache.map(c=>c.id);
 
-if(error){
-console.error("CHAT PREVIEWS:",error);
-return;
-}
+  const {data,error}=await db
+    .from("live_chat_messages")
+    .select("conversation_id,message,sender_role,created_at")
+    .in("conversation_id",ids)
+    .order("created_at",{ascending:false});
 
-const latest={};
-(data||[]).forEach(m=>{
-if(!latest[m.conversation_id])latest[m.conversation_id]=m;
-});
-conversationsCache=conversationsCache.map(c=>({...c,lastMessage:latest[c.id]||null}));
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  const latest={};
+
+  (data||[]).forEach(m=>{
+    if(!latest[m.conversation_id]){
+      latest[m.conversation_id]=m;
+    }
+  });
+
+  conversationsCache=conversationsCache.map(c=>({
+    ...c,
+    lastMessage:latest[c.id]||null
+  }));
 }
 
 function renderConversationList(){
-const search=$("chatSearch").value.trim().toLowerCase();
-const filtered=conversationsCache.filter(c=>
-String(c.customer_name||"Guest").toLowerCase().includes(search)
-);
+  const search=$("chatSearch").value.trim().toLowerCase();
 
-if(!filtered.length){
-$("conversationList").innerHTML='<div class="chat-empty">No conversations found yet.</div>';
-return;
-}
+  const filtered=conversationsCache.filter(c=>
+    String(c.customer_name||"Guest").toLowerCase().includes(search)
+  );
 
-$("conversationList").innerHTML=filtered.map(c=>{
-const last=c.lastMessage;
-const preview=last?last.message:"No messages yet";
-const date=last?.created_at||c.created_at;
-return `<div class="conversation-item ${activeConversationId===c.id?"selected":""}" data-conversation="${escapeHTML(c.id)}">
-<div class="conversation-name">${escapeHTML(c.customer_name||"Guest")}</div>
-<div class="conversation-preview">${escapeHTML(preview)}</div>
-<div class="conversation-date">${date?new Date(date).toLocaleString("id-ID"):""}</div>
-</div>`;
-}).join("");
+  if(!filtered.length){
+    $("conversationList").innerHTML =
+      '<div class="chat-empty">No conversations found yet.</div>';
+    return;
+  }
 
-$("conversationList").querySelectorAll("[data-conversation]").forEach(item=>{
-item.addEventListener("click",()=>openConversation(item.dataset.conversation));
-});
+  $("conversationList").innerHTML=filtered.map(c=>{
+    const last=c.lastMessage;
+
+    const preview=last
+      ?(String(last.message||"").startsWith("[[IMAGE]]")
+        ?"📷 Photo"
+        :last.message)
+      :"No messages yet";
+
+    const date=last?.created_at||c.created_at;
+
+    return `
+      <div class="conversation-item ${activeConversationId===c.id?"selected":""}"
+           data-conversation="${escapeHTML(c.id)}">
+        <div class="conversation-name">
+          ${escapeHTML(c.customer_name||"Guest")}
+        </div>
+        <div class="conversation-preview">
+          ${escapeHTML(preview)}
+        </div>
+        <div class="conversation-date">
+          ${date?new Date(date).toLocaleString("id-ID"):""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  $("conversationList")
+    .querySelectorAll("[data-conversation]")
+    .forEach(item=>{
+      item.addEventListener("click",()=>{
+        openConversation(item.dataset.conversation);
+      });
+    });
 }
 
 $("chatSearch").addEventListener("input",renderConversationList);
 $("refreshChats").addEventListener("click",loadConversations);
 
+
 /* OPEN CONVERSATION */
 async function openConversation(id){
-activeConversationId=id;
-const conversation=conversationsCache.find(c=>c.id===id);
-$("activeChatName").textContent=conversation?.customer_name||"Customer";
-$("activeChatInfo").textContent="Conversation ID: "+id;
-$("chatReplyInput").disabled=false;
-$("sendReplyBtn").disabled=false;
-$("chatReplyInput").placeholder="Type your reply...";
-unreadConversationIds.delete(id);
-updateChatBadge();
-renderConversationList();
-await loadMessages(id);
+  activeConversationId=id;
+
+  const conversation=conversationsCache.find(c=>c.id===id);
+
+  $("activeChatName").textContent=
+    conversation?.customer_name||"Customer";
+
+  $("activeChatInfo").textContent="Conversation ID: "+id;
+
+  $("chatReplyInput").disabled=false;
+  $("sendReplyBtn").disabled=false;
+  $("chatReplyInput").placeholder="Type your reply...";
+
+  unreadConversationIds.delete(id);
+  updateChatBadge();
+  renderConversationList();
+
+  await loadMessages(id);
 }
 
+
+/* LOAD MESSAGES */
 async function loadMessages(id){
-$("chatMessages").innerHTML='<div class="chat-empty">Loading messages...</div>';
+  $("chatMessages").innerHTML =
+    '<div class="chat-empty">Loading messages...</div>';
 
-const {data,error}=await db.from("live_chat_messages")
-.select("id,conversation_id,sender_role,message,created_at")
-.eq("conversation_id",id)
-.order("created_at",{ascending:true});
+  const {data,error}=await db
+    .from("live_chat_messages")
+    .select("id,conversation_id,sender_role,message,created_at")
+    .eq("conversation_id",id)
+    .order("created_at",{ascending:true});
 
-if(error){
-console.error("CHAT MESSAGES:",error);
-$("chatMessages").innerHTML='<div class="chat-empty">Could not load messages: '+escapeHTML(error.message)+'</div>';
-$("chatStatus").textContent="Error loading messages.";
-return;
+  if(error){
+    console.error(error);
+    $("chatMessages").innerHTML =
+      '<div class="chat-empty">Could not load messages: '+escapeHTML(error.message)+'</div>';
+    $("chatStatus").textContent="Error loading messages.";
+    return;
+  }
+
+  renderMessages(data||[]);
 }
 
-renderMessages(data||[]);
-}
 
+/* DISPLAY TEXT AND PHOTOS */
 function renderMessages(messages){
-if(!messages.length){
-$("chatMessages").innerHTML='<div class="chat-empty">No messages in this conversation yet.</div>';
-return;
+  if(!messages.length){
+    $("chatMessages").innerHTML =
+      '<div class="chat-empty">No messages in this conversation yet.</div>';
+    return;
+  }
+
+  $("chatMessages").innerHTML=messages.map(m=>`
+    <div class="message ${m.sender_role==="admin"?"admin":"customer"}"
+         data-message-id="${escapeHTML(m.id)}">
+      <div class="admin-message-content">
+        ${String(m.message||"").startsWith("[[IMAGE]]")
+          ?"Loading image..."
+          :escapeHTML(m.message)}
+      </div>
+      <div class="message-time">
+        ${m.created_at?new Date(m.created_at).toLocaleString("id-ID"):""}
+      </div>
+    </div>
+  `).join("");
+
+  messages
+    .filter(m=>String(m.message||"").startsWith("[[IMAGE]]"))
+    .forEach(async m=>{
+      const path=String(m.message).slice(9);
+
+      const {data,error}=await db
+        .storage
+        .from("live-chat-images")
+        .createSignedUrl(path,3600);
+
+      if(error||!data?.signedUrl)return;
+
+      const target=$("chatMessages").querySelector(
+        '[data-message-id="'+CSS.escape(String(m.id))+'"] .admin-message-content'
+      );
+
+      if(!target)return;
+
+      const img=document.createElement("img");
+      img.src=data.signedUrl;
+      img.alt="Chat attachment";
+      img.style.cssText=
+        "display:block;max-width:240px;max-height:240px;border-radius:9px;object-fit:contain";
+
+      target.replaceChildren(img);
+    });
+
+  $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
 }
 
-$("chatMessages").innerHTML=messages.map(m=>`
-<div class="message ${m.sender_role==="admin"?"admin":"customer"}">
-<div>${escapeHTML(m.message)}</div>
-<div class="message-time">${m.created_at?new Date(m.created_at).toLocaleString("id-ID"):""}</div>
-</div>`).join("");
 
-$("chatMessages").scrollTop=$("chatMessages").scrollHeight;
-}
-
-/* ADMIN REPLY */
+/* ADMIN SEND TEXT OR PHOTO */
 $("chatReplyForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const message=$("chatReplyInput").value.trim();
-if(!activeConversationId){toast("Select a conversation first.",true);return;}
-if(!message)return;
+  e.preventDefault();
 
-const button=$("sendReplyBtn");
-button.disabled=true;
-button.textContent="SENDING...";
+  const message=$("chatReplyInput").value.trim();
+  const photo=$("adminChatPhoto").files[0];
 
-try{
-await checkAdminAccess();
+  if(!activeConversationId){
+    toast("Select a conversation first.",true);
+    return;
+  }
 
-const {error}=await db.from("live_chat_messages").insert({
-conversation_id:activeConversationId,
-sender_role:"admin",
-message:message
+  if(!message&&!photo)return;
+
+  if(photo&&(!photo.type.startsWith("image/")||photo.size>5*1024*1024)){
+    toast("Choose an image under 5 MB.",true);
+    return;
+  }
+
+  const button=$("sendReplyBtn");
+  button.disabled=true;
+  button.textContent="SENDING...";
+
+  try{
+    await checkAdminAccess();
+
+    if(message){
+      const {error}=await db
+        .from("live_chat_messages")
+        .insert({
+          conversation_id:activeConversationId,
+          sender_role:"admin",
+          message:message
+        });
+
+      if(error)throw error;
+    }
+
+    if(photo){
+      const path=
+        activeConversationId+"/"+
+        Date.now()+"-"+
+        photo.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+      const upload=await db
+        .storage
+        .from("live-chat-images")
+        .upload(path,photo,{
+          upsert:false,
+          contentType:photo.type
+        });
+
+      if(upload.error)throw upload.error;
+
+      const {error}=await db
+        .from("live_chat_messages")
+        .insert({
+          conversation_id:activeConversationId,
+          sender_role:"admin",
+          message:"[[IMAGE]]"+path
+        });
+
+      if(error)throw error;
+    }
+
+    $("chatReplyInput").value="";
+    $("adminChatPhoto").value="";
+
+    await loadMessages(activeConversationId);
+    await loadConversations();
+
+    $("chatStatus").textContent="Reply sent.";
+
+  }catch(error){
+    console.error("CHAT REPLY ERROR:",error);
+    toast("Could not send reply: "+error.message,true);
+    $("chatStatus").textContent="Message failed to send.";
+  }finally{
+    button.disabled=false;
+    button.textContent="SEND";
+  }
 });
 
-if(error)throw error;
 
-$("chatReplyInput").value="";
-await loadMessages(activeConversationId);
-$("chatStatus").textContent="Reply sent.";
-}catch(error){
-console.error("CHAT REPLY ERROR:",error);
-toast("Could not send reply: "+error.message,true);
-$("chatStatus").textContent="Message failed to send.";
-}finally{
-button.disabled=false;
-button.textContent="SEND";
-}
-});
-
-/* REALTIME */
+/* REALTIME CHAT */
 function startChatRealtime(){
-stopChatRealtime();
+  stopChatRealtime();
 
-chatChannel=db.channel("admin-live-chat")
-.on("postgres_changes",{
-event:"INSERT",
-schema:"public",
-table:"live_chat_messages"
-},async payload=>{
-const message=payload.new;
-if(!message)return;
+  chatChannel=db.channel("admin-live-chat")
 
-if(message.sender_role==="customer"){
-unreadConversationIds.add(message.conversation_id);
-updateChatBadge();
-}
+    .on("postgres_changes",{
+      event:"INSERT",
+      schema:"public",
+      table:"live_chat_messages"
+    },async payload=>{
+      const message=payload.new;
+      if(!message)return;
 
-await loadConversations();
+      if(message.sender_role==="customer"){
+        unreadConversationIds.add(message.conversation_id);
+        updateChatBadge();
+      }
 
-if(activeConversationId===message.conversation_id){
-await loadMessages(activeConversationId);
-if(message.sender_role==="customer"){
-$("chatStatus").textContent="New customer message received.";
-}else{
-$("chatStatus").textContent="Reply sent.";
-}
-}
-})
-.on("postgres_changes",{
-event:"INSERT",
-schema:"public",
-table:"live_chat_conversations"
-},async()=>{
-await loadConversations();
-})
-.subscribe(status=>{
-console.log("CHAT REALTIME:",status);
-if(status==="SUBSCRIBED"){
-$("chatStatus").textContent="Realtime connected.";
-}else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
-$("chatStatus").textContent="Realtime connection issue. Use Refresh Chats.";
-}
-});
+      await loadConversations();
+
+      if(activeConversationId===message.conversation_id){
+        await loadMessages(activeConversationId);
+        $("chatStatus").textContent=
+          message.sender_role==="customer"
+            ?"New customer message received."
+            :"Reply sent.";
+      }
+    })
+
+    .on("postgres_changes",{
+      event:"INSERT",
+      schema:"public",
+      table:"live_chat_conversations"
+    },async()=>{
+      await loadConversations();
+    })
+
+    .subscribe(status=>{
+      console.log("CHAT REALTIME:",status);
+
+      if(status==="SUBSCRIBED"){
+        $("chatStatus").textContent="Realtime connected.";
+      }
+
+      if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+        $("chatStatus").textContent=
+          "Realtime connection issue. Use Refresh Chats.";
+      }
+    });
 }
 
 function stopChatRealtime(){
-if(chatChannel){
-db.removeChannel(chatChannel);
-chatChannel=null;
-}
+  if(chatChannel){
+    db.removeChannel(chatChannel);
+    chatChannel=null;
+  }
 }
 
 function updateChatBadge(){
-const badge=$("chatBadge");
-if(unreadConversationIds.size){
-badge.textContent=unreadConversationIds.size;
-badge.classList.remove("hidden");
-}else{
-badge.classList.add("hidden");
+  const badge=$("chatBadge");
+
+  if(unreadConversationIds.size){
+    badge.textContent=unreadConversationIds.size;
+    badge.classList.remove("hidden");
+  }else{
+    badge.classList.add("hidden");
+  }
 }
-}
+
 </script>
 </body>
 </html>
