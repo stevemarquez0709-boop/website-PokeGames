@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PokeGames Play | Admin Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
 --bg:#050b18;--panel:#0b1830;--panel2:#102342;
@@ -15,7 +16,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 #loginScreen{
@@ -27,8 +28,8 @@ padding:20px;background:radial-gradient(circle at 20% 20%,#10365b 0,transparent 
 .subtitle{color:var(--muted);text-align:center;font-size:13px;margin:8px 0 25px}
 .field{margin-bottom:15px}
 .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
-input,select{width:100%;border:1px solid var(--border);background:#071326;color:var(--white);border-radius:10px;padding:12px;outline:none}
-input:focus,select:focus{border-color:var(--blue)}
+input,select,textarea{width:100%;border:1px solid var(--border);background:#071326;color:var(--white);border-radius:10px;padding:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 .primary-btn{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#03101e;border:0;border-radius:10px;padding:13px 18px;font-weight:900}
 .primary-btn:hover{filter:brightness(1.1)}
 .primary-btn:disabled{opacity:.55;cursor:wait}
@@ -44,6 +45,8 @@ input:focus,select:focus{border-color:var(--blue)}
 .nav-title{color:#66809f;font-size:10px;letter-spacing:2px;padding:10px 12px}
 .nav-btn{width:100%;border:0;text-align:left;padding:13px 14px;margin:4px 0;color:#a9bdd8;background:transparent;border-radius:10px;font-weight:700}
 .nav-btn:hover,.nav-btn.active{color:var(--cyan);background:#12304d}
+.chat-nav{display:flex;justify-content:space-between;align-items:center}
+.chat-count{background:#ff526b;color:white;border-radius:20px;padding:3px 8px;font-size:11px}
 .main{flex:1;min-width:0;padding:28px}
 .page{display:none}
 .page.active{display:block}
@@ -79,16 +82,54 @@ td{color:#e4efff}
 .toast{position:fixed;bottom:22px;right:22px;z-index:20;background:#123653;border:1px solid var(--blue);color:white;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px #0008;max-width:calc(100% - 44px);overflow-wrap:anywhere}
 .toast.error{border-color:var(--red);background:#48202e}
 .loading{color:var(--muted);padding:20px;text-align:center}
-@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:190px}.main{padding:20px}}
+
+/* LIVE CHAT */
+.chat-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:15px;height:650px;max-height:calc(100vh - 190px);min-height:420px}
+.chat-list-panel,.chat-room{background:var(--panel);border:1px solid var(--border);border-radius:15px;overflow:hidden;min-width:0}
+.chat-list-header{padding:17px;border-bottom:1px solid var(--border)}
+.chat-list-header h2{margin:0 0 12px;font-size:17px}
+.chat-search{padding:10px}
+.conversation-list{overflow-y:auto;height:calc(100% - 115px)}
+.conversation-item{padding:15px;border-bottom:1px solid var(--border);cursor:pointer}
+.conversation-item:hover,.conversation-item.selected{background:#12304d}
+.conversation-name{font-weight:800;font-size:14px;margin-bottom:6px}
+.conversation-preview{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conversation-date{font-size:10px;color:#718ba9;margin-top:7px}
+.chat-room{display:flex;flex-direction:column}
+.chat-room-header{padding:16px 19px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chat-room-header strong{font-size:15px}
+.online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.chat-empty{margin:auto;text-align:center;color:var(--muted);padding:20px}
+.message{max-width:78%;padding:11px 13px;border-radius:13px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.message.customer{align-self:flex-start;background:#152b47;border:1px solid var(--border);border-bottom-left-radius:3px}
+.message.admin{align-self:flex-end;background:#07547a;border:1px solid #168bb8;border-bottom-right-radius:3px}
+.message-time{font-size:10px;color:#a6bad1;margin-top:5px}
+.message.admin .message-time{text-align:right}
+.chat-compose{padding:13px;border-top:1px solid var(--border);display:flex;gap:9px;align-items:flex-end}
+.chat-compose textarea{resize:none;min-height:45px;max-height:110px;flex:1}
+.chat-compose button{min-height:45px}
+.chat-status{font-size:11px;color:var(--muted);padding:0 15px 10px}
+@media(max-width:850px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sidebar{width:190px}.main{padding:20px}
+.chat-layout{grid-template-columns:240px minmax(0,1fr)}
+}
 @media(max-width:600px){
 .topbar{padding:0 14px}.top-logo{font-size:17px}.admin-label{display:none}
 .layout{display:block}.sidebar{width:100%;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--border)}
 .nav-title{display:none}.nav-btn{width:auto;white-space:nowrap;padding:11px 13px}
 .main{padding:15px}.stats{gap:9px}.stat-card{padding:14px}
 .stat-card strong{font-size:22px}.form-grid{grid-template-columns:1fr}.panel{padding:15px}
+.chat-layout{display:flex;flex-direction:column;height:auto;max-height:none}
+.chat-list-panel{height:230px;flex-shrink:0}
+.conversation-list{height:145px}
+.chat-room{height:470px;min-height:470px}
+.message{max-width:88%}
 }
 </style>
 </head>
+
 <body>
 
 <section id="loginScreen">
@@ -126,16 +167,16 @@ td{color:#e4efff}
 <button class="nav-btn" data-page="products">▣ Products</button>
 <button class="nav-btn" data-page="customers">♙ Customers</button>
 <button class="nav-btn" data-page="orders">▤ Orders</button>
+<button class="nav-btn chat-nav" data-page="livechat">
+<span>☏ Live Chat</span><span id="chatBadge" class="chat-count hidden">0</span>
+</button>
 </aside>
 
 <main class="main">
 
 <section class="page active" id="page-dashboard">
 <div class="page-heading">
-<div>
-<h1>Dashboard</h1>
-<div class="page-desc">Welcome to your PokeGames store admin panel.</div>
-</div>
+<div><h1>Dashboard</h1><div class="page-desc">Welcome to your PokeGames store admin panel.</div></div>
 </div>
 <div class="stats">
 <div class="stat-card"><small>Total Products</small><strong id="statProducts">0</strong></div>
@@ -145,29 +186,23 @@ td{color:#e4efff}
 </div>
 <div class="panel">
 <h2>Store Overview</h2>
-<p class="page-desc">Manage your products, customer information, and orders from this dashboard.</p>
+<p class="page-desc">Manage your products, customer information, orders, and live chat from this dashboard.</p>
 </div>
 </section>
 
 <section class="page" id="page-products">
 <div class="page-heading">
-<div>
-<h1>Products</h1>
-<div class="page-desc">Add and manage products displayed on your website.</div>
+<div><h1>Products</h1><div class="page-desc">Add and manage products displayed on your website.</div></div>
 </div>
-</div>
-
 <div class="panel">
 <h2 id="productFormTitle">Add New Product</h2>
 <form id="productForm">
 <input type="hidden" id="productId">
 <div class="form-grid">
-
 <div class="field">
 <label>Product Name</label>
 <input id="productName" required placeholder="Product name">
 </div>
-
 <div class="field">
 <label>Category</label>
 <select id="productCategory" required>
@@ -177,7 +212,6 @@ td{color:#e4efff}
 <option value="games">Games</option>
 </select>
 </div>
-
 <div class="field">
 <label>Price (IDR)</label>
 <div class="price-control">
@@ -186,17 +220,14 @@ td{color:#e4efff}
 <button type="button" class="step-btn" id="priceUp">+ Rp1K</button>
 </div>
 </div>
-
 <div class="field">
 <label>USD Price (optional)</label>
 <input id="productUsd" type="number" min="0" step="0.01" placeholder="Example: 5.50">
 </div>
-
 <div class="field">
 <label>Stock</label>
 <input id="productStock" type="number" min="0" required placeholder="Stock quantity">
 </div>
-
 <div class="field">
 <label>Product Image</label>
 <div class="image-picker">
@@ -205,7 +236,6 @@ td{color:#e4efff}
 <img id="imagePreview" class="preview hidden" alt="Product preview">
 </div>
 </div>
-
 </div>
 <div class="form-actions">
 <button class="primary-btn" type="submit" id="saveProductBtn">SAVE PRODUCT</button>
@@ -213,17 +243,12 @@ td{color:#e4efff}
 </div>
 </form>
 </div>
-
 <div class="panel">
 <h2>Product List</h2>
 <div class="table-wrap">
 <table>
-<thead>
-<tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
-</thead>
-<tbody id="productTable">
-<tr><td colspan="6" class="empty">Loading products...</td></tr>
-</tbody>
+<thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+<tbody id="productTable"><tr><td colspan="6" class="empty">Loading products...</td></tr></tbody>
 </table>
 </div>
 </div>
@@ -259,6 +284,43 @@ td{color:#e4efff}
 </div>
 </section>
 
+<section class="page" id="page-livechat">
+<div class="page-heading">
+<div><h1>Live Chat</h1><div class="page-desc">Reply to customer messages directly from your admin panel.</div></div>
+<button class="secondary-btn" id="refreshChats">Refresh Chats</button>
+</div>
+
+<div class="chat-layout">
+<div class="chat-list-panel">
+<div class="chat-list-header">
+<h2>Conversations</h2>
+<input id="chatSearch" class="chat-search" placeholder="Search customer...">
+</div>
+<div class="conversation-list" id="conversationList">
+<div class="chat-empty">Loading conversations...</div>
+</div>
+</div>
+
+<div class="chat-room">
+<div class="chat-room-header">
+<div>
+<strong id="activeChatName">Select a conversation</strong>
+<div class="page-desc" id="activeChatInfo">Customer messages will appear here.</div>
+</div>
+<span class="online-dot" title="Realtime enabled"></span>
+</div>
+<div class="chat-messages" id="chatMessages">
+<div class="chat-empty">Choose a customer on the left to open the conversation.</div>
+</div>
+<div class="chat-status" id="chatStatus">Live chat is ready.</div>
+<form class="chat-compose" id="chatReplyForm">
+<textarea id="chatReplyInput" placeholder="Select a conversation first..." disabled maxlength="2000"></textarea>
+<button class="primary-btn" id="sendReplyBtn" type="submit" disabled>SEND</button>
+</form>
+</div>
+</div>
+</section>
+
 </main>
 </div>
 </div>
@@ -271,17 +333,17 @@ const SUPABASE_KEY="sb_publishable_v-TGdvuh1aa1vUg6Ju32eA_ybeKpHSr";
 const STORAGE_BUCKET="product-images";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
-auth:{
-persistSession:true,
-autoRefreshToken:true,
-detectSessionInUrl:true
-}
+auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
 });
 
 let currentUser=null;
 let productsCache=[];
 let selectedImageFile=null;
 let existingImageUrl="";
+let conversationsCache=[];
+let activeConversationId=null;
+let chatChannel=null;
+let unreadConversationIds=new Set();
 
 const $=id=>document.getElementById(id);
 
@@ -309,38 +371,29 @@ document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
 document.querySelectorAll(".nav-btn").forEach(el=>el.classList.remove("active"));
 $("page-"+page).classList.add("active");
 document.querySelector('[data-page="'+page+'"]').classList.add("active");
+
 if(page==="products")loadProducts();
 if(page==="customers")loadCustomers();
 if(page==="orders")loadOrders();
+if(page==="livechat")loadConversations();
 }
 
 document.querySelectorAll(".nav-btn").forEach(btn=>{
 btn.addEventListener("click",()=>showPage(btn.dataset.page));
 });
 
-/* VERIFY ADMIN AND SESSION */
+/* ADMIN ACCESS */
 async function checkAdminAccess(){
 const {data:sessionData,error:sessionError}=await db.auth.getSession();
-
 if(sessionError)throw new Error("Session error: "+sessionError.message);
 if(!sessionData.session)throw new Error("Your login session has expired. Please log in again.");
 
 const user=sessionData.session.user;
-
-if(!currentUser||currentUser.id!==user.id){
 currentUser=user;
-}
 
 const {data:isAdmin,error:adminError}=await db.rpc("is_current_user_admin");
-
-if(adminError){
-throw new Error("Admin verification failed: "+adminError.message);
-}
-
-if(isAdmin!==true){
-throw new Error("Your account is logged in, but the database does not recognize it as an admin.");
-}
-
+if(adminError)throw new Error("Admin verification failed: "+adminError.message);
+if(isAdmin!==true)throw new Error("Your account is not recognized as an admin.");
 return user;
 }
 
@@ -353,24 +406,23 @@ btn.textContent="SIGNING IN...";
 $("loginMessage").textContent="Checking account...";
 
 try{
-const email=$("loginEmail").value.trim();
-const password=$("loginPassword").value;
-
-const {data,error}=await db.auth.signInWithPassword({email,password});
+const {data,error}=await db.auth.signInWithPassword({
+email:$("loginEmail").value.trim(),
+password:$("loginPassword").value
+});
 if(error)throw error;
 
 currentUser=data.user;
-
 await checkAdminAccess();
 
 $("loginScreen").classList.add("hidden");
 $("app").classList.remove("hidden");
 $("loginMessage").textContent="";
-
 toast("Admin login successful!");
+
 await loadDashboard();
 await loadProducts();
-
+startChatRealtime();
 }catch(error){
 console.error("LOGIN ERROR:",error);
 $("loginMessage").textContent=error.message||"Login failed.";
@@ -387,7 +439,6 @@ btn.textContent="LOGIN";
 async function verifyExistingSession(){
 const {data,error}=await db.auth.getSession();
 if(error||!data.session)return;
-
 currentUser=data.session.user;
 
 try{
@@ -396,6 +447,7 @@ $("loginScreen").classList.add("hidden");
 $("app").classList.remove("hidden");
 await loadDashboard();
 await loadProducts();
+startChatRealtime();
 }catch(error){
 console.error("SESSION CHECK:",error);
 toast(error.message,true);
@@ -405,8 +457,10 @@ currentUser=null;
 }
 
 $("logoutBtn").addEventListener("click",async()=>{
+stopChatRealtime();
 await db.auth.signOut();
 currentUser=null;
+activeConversationId=null;
 $("app").classList.add("hidden");
 $("loginScreen").classList.remove("hidden");
 $("loginPassword").value="";
@@ -424,7 +478,6 @@ db.from("products").select("id,stock"),
 db.from("customers").select("id",{count:"exact",head:true}),
 db.from("orders").select("id",{count:"exact",head:true})
 ]);
-
 if(p.error)throw p.error;
 if(c.error)console.error("CUSTOMERS COUNT:",c.error);
 if(o.error)console.error("ORDERS COUNT:",o.error);
@@ -443,15 +496,14 @@ toast("Dashboard: "+error.message,true);
 $("productImageFile").addEventListener("change",()=>{
 const file=$("productImageFile").files[0];
 if(!file)return;
-
 const allowed=["image/jpeg","image/png","image/webp"];
+
 if(!allowed.includes(file.type)){
 toast("Please choose a JPG, PNG, or WEBP image.",true);
 $("productImageFile").value="";
 selectedImageFile=null;
 return;
 }
-
 if(file.size>5*1024*1024){
 toast("Image must be smaller than 5 MB.",true);
 $("productImageFile").value="";
@@ -480,33 +532,24 @@ $("productPrice").value=Math.max(0,Number($("productPrice").value||0)-1000);
 async function uploadProductImage(file){
 const extension=file.name.split(".").pop().toLowerCase();
 const filePath="products/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+extension;
-
-const {data,error}=await db.storage.from(STORAGE_BUCKET).upload(filePath,file,{
-cacheControl:"3600",
-upsert:false,
-contentType:file.type
+const {error}=await db.storage.from(STORAGE_BUCKET).upload(filePath,file,{
+cacheControl:"3600",upsert:false,contentType:file.type
 });
-
 if(error)throw new Error("Image upload failed: "+error.message);
-
-const {data:publicData}=db.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
-if(!publicData?.publicUrl)throw new Error("Could not get public image URL.");
-
-return publicData.publicUrl;
+const {data}=db.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+if(!data?.publicUrl)throw new Error("Could not get public image URL.");
+return data.publicUrl;
 }
 
 /* SAVE PRODUCT */
 $("productForm").addEventListener("submit",async e=>{
 e.preventDefault();
-
 const saveBtn=$("saveProductBtn");
 saveBtn.disabled=true;
 saveBtn.textContent="CHECKING ADMIN...";
 
 try{
-/* Confirm the current session and admin permission before saving. */
 await checkAdminAccess();
-
 const id=$("productId").value;
 let imageUrl=existingImageUrl;
 
@@ -529,24 +572,16 @@ if(!Number.isFinite(product.price)||product.price<0)throw new Error("Please ente
 if(!Number.isFinite(product.stock)||product.stock<0)throw new Error("Please enter valid stock.");
 
 saveBtn.textContent="SAVING PRODUCT...";
-
 let result;
-if(id){
-result=await db.from("products").update(product).eq("id",id);
-}else{
-result=await db.from("products").insert(product);
-}
+if(id)result=await db.from("products").update(product).eq("id",id);
+else result=await db.from("products").insert(product);
 
-if(result.error){
-console.error("PRODUCT DATABASE ERROR:",result.error);
-throw new Error("Database rejected the product: "+result.error.message);
-}
+if(result.error)throw new Error("Database rejected the product: "+result.error.message);
 
 toast(id?"Product updated successfully!":"Product added successfully!");
 resetProductForm();
 await loadProducts();
 await loadDashboard();
-
 }catch(error){
 console.error("SAVE PRODUCT ERROR:",error);
 toast(error.message||"Could not save product.",true);
@@ -563,13 +598,11 @@ $("productId").value="";
 $("productFormTitle").textContent="Add New Product";
 $("saveProductBtn").textContent="SAVE PRODUCT";
 $("cancelEditBtn").classList.add("hidden");
-
 const preview=$("imagePreview");
 if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);
 preview.dataset.objectUrl="";
 preview.classList.add("hidden");
 preview.removeAttribute("src");
-
 $("productImageFile").value="";
 selectedImageFile=null;
 existingImageUrl="";
@@ -579,14 +612,12 @@ $("cancelEditBtn").addEventListener("click",resetProductForm);
 /* LOAD PRODUCTS */
 async function loadProducts(){
 $("productTable").innerHTML='<tr><td colspan="6" class="loading">Loading products...</td></tr>';
-
 const {data,error}=await db.from("products").select("*").order("id",{ascending:false});
 
 if(error){
 $("productTable").innerHTML='<tr><td colspan="6" class="empty">Could not load products: '+escapeHTML(error.message)+'</td></tr>';
 return;
 }
-
 productsCache=data||[];
 
 if(!productsCache.length){
@@ -599,39 +630,28 @@ const image=p.image
 ?'<img class="product-thumb" src="'+escapeHTML(p.image)+'" alt="" onerror="this.style.display=\'none\'">'
 :'<span class="page-desc">No image</span>';
 
-return `
-<tr>
+return `<tr>
 <td>${image}</td>
 <td>${escapeHTML(p.name)}</td>
 <td>${escapeHTML(p.category)}</td>
 <td>${rupiah(p.price)}</td>
 <td>${escapeHTML(p.stock)}</td>
-<td>
-<div class="action-row">
+<td><div class="action-row">
 <button class="small-btn" data-edit="${escapeHTML(p.id)}">Edit</button>
 <button class="small-btn" data-increase="${escapeHTML(p.id)}">+ Rp1K</button>
 <button class="danger-btn" data-delete="${escapeHTML(p.id)}">Delete</button>
-</div>
-</td>
+</div></td>
 </tr>`;
 }).join("");
 
-$("productTable").querySelectorAll("[data-edit]").forEach(btn=>{
-btn.addEventListener("click",()=>editProduct(btn.dataset.edit));
-});
-$("productTable").querySelectorAll("[data-increase]").forEach(btn=>{
-btn.addEventListener("click",()=>increasePrice(btn.dataset.increase));
-});
-$("productTable").querySelectorAll("[data-delete]").forEach(btn=>{
-btn.addEventListener("click",()=>deleteProduct(btn.dataset.delete));
-});
+$("productTable").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>editProduct(btn.dataset.edit)));
+$("productTable").querySelectorAll("[data-increase]").forEach(btn=>btn.addEventListener("click",()=>increasePrice(btn.dataset.increase)));
+$("productTable").querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteProduct(btn.dataset.delete)));
 }
 
-/* EDIT PRODUCT */
 function editProduct(id){
 const p=productsCache.find(item=>String(item.id)===String(id));
 if(!p)return;
-
 $("productId").value=p.id;
 $("productName").value=p.name||"";
 $("productCategory").value=p.category||"single";
@@ -641,15 +661,9 @@ $("productUsd").value=p.usd??"";
 existingImageUrl=p.image||"";
 selectedImageFile=null;
 $("productImageFile").value="";
-
 const preview=$("imagePreview");
-if(existingImageUrl){
-preview.src=existingImageUrl;
-preview.classList.remove("hidden");
-}else{
-preview.classList.add("hidden");
-}
-
+if(existingImageUrl){preview.src=existingImageUrl;preview.classList.remove("hidden");}
+else preview.classList.add("hidden");
 $("productFormTitle").textContent="Edit Product";
 $("saveProductBtn").textContent="UPDATE PRODUCT";
 $("cancelEditBtn").classList.remove("hidden");
@@ -657,100 +671,285 @@ showPage("products");
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* INCREASE PRICE */
 async function increasePrice(id){
 try{
 await checkAdminAccess();
-
 const p=productsCache.find(item=>String(item.id)===String(id));
 if(!p)return;
-
-const {error}=await db.from("products")
-.update({price:Number(p.price||0)+1000})
-.eq("id",p.id);
-
+const {error}=await db.from("products").update({price:Number(p.price||0)+1000}).eq("id",p.id);
 if(error)throw error;
-
 toast("Price increased by Rp1,000!");
 await loadProducts();
 await loadDashboard();
-}catch(error){
-console.error("PRICE UPDATE ERROR:",error);
-toast(error.message,true);
-}
+}catch(error){console.error(error);toast(error.message,true);}
 }
 
-/* DELETE PRODUCT */
 async function deleteProduct(id){
 const p=productsCache.find(item=>String(item.id)===String(id));
 if(!p)return;
 if(!confirm("Delete "+p.name+"?"))return;
-
 try{
 await checkAdminAccess();
 const {error}=await db.from("products").delete().eq("id",p.id);
 if(error)throw error;
-
 toast("Product deleted.");
 await loadProducts();
 await loadDashboard();
-}catch(error){
-console.error("DELETE ERROR:",error);
-toast(error.message,true);
-}
+}catch(error){console.error(error);toast(error.message,true);}
 }
 
 /* CUSTOMERS */
 async function loadCustomers(){
 $("customerTable").innerHTML='<tr><td colspan="3" class="loading">Loading customers...</td></tr>';
-
 const {data,error}=await db.from("customers").select("*").order("created_at",{ascending:false});
-
 if(error){
 $("customerTable").innerHTML='<tr><td colspan="3" class="empty">Could not load customers: '+escapeHTML(error.message)+'</td></tr>';
 return;
 }
-
 if(!data?.length){
 $("customerTable").innerHTML='<tr><td colspan="3" class="empty">No registered customers yet.</td></tr>';
 return;
 }
-
 $("customerTable").innerHTML=data.map(c=>`
-<tr>
-<td>${escapeHTML(c.name)}</td>
-<td>${escapeHTML(c.phone)}</td>
-<td>${c.created_at?new Date(c.created_at).toLocaleString("id-ID"):"-"}</td>
-</tr>`).join("");
+<tr><td>${escapeHTML(c.name)}</td><td>${escapeHTML(c.phone)}</td>
+<td>${c.created_at?new Date(c.created_at).toLocaleString("id-ID"):"-"}</td></tr>`).join("");
 }
 $("refreshCustomers").addEventListener("click",loadCustomers);
 
 /* ORDERS */
 async function loadOrders(){
 $("orderTable").innerHTML='<tr><td colspan="5" class="loading">Loading orders...</td></tr>';
-
 const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
-
 if(error){
 $("orderTable").innerHTML='<tr><td colspan="5" class="empty">Could not load orders: '+escapeHTML(error.message)+'</td></tr>';
 return;
 }
-
 if(!data?.length){
 $("orderTable").innerHTML='<tr><td colspan="5" class="empty">No orders yet.</td></tr>';
 return;
 }
-
 $("orderTable").innerHTML=data.map(o=>`
-<tr>
-<td>${escapeHTML(o.customer_name)}</td>
-<td>${escapeHTML(o.phone)}</td>
-<td>${rupiah(o.total)}</td>
-<td>${escapeHTML(o.status)}</td>
-<td>${o.created_at?new Date(o.created_at).toLocaleString("id-ID"):"-"}</td>
-</tr>`).join("");
+<tr><td>${escapeHTML(o.customer_name)}</td><td>${escapeHTML(o.phone)}</td>
+<td>${rupiah(o.total)}</td><td>${escapeHTML(o.status)}</td>
+<td>${o.created_at?new Date(o.created_at).toLocaleString("id-ID"):"-"}</td></tr>`).join("");
 }
 $("refreshOrders").addEventListener("click",loadOrders);
+
+/* LIVE CHAT: LOAD CONVERSATIONS */
+async function loadConversations(){
+$("conversationList").innerHTML='<div class="chat-empty">Loading conversations...</div>';
+
+const {data,error}=await db.from("live_chat_conversations")
+.select("id,customer_id,customer_name,created_at")
+.order("created_at",{ascending:false});
+
+if(error){
+console.error("CHAT CONVERSATIONS:",error);
+$("conversationList").innerHTML='<div class="chat-empty">Could not load chats: '+escapeHTML(error.message)+'</div>';
+return;
+}
+
+conversationsCache=data||[];
+await updateConversationPreviews();
+renderConversationList();
+}
+
+async function updateConversationPreviews(){
+if(!conversationsCache.length)return;
+
+const ids=conversationsCache.map(c=>c.id);
+const {data,error}=await db.from("live_chat_messages")
+.select("conversation_id,message,sender_role,created_at")
+.in("conversation_id",ids)
+.order("created_at",{ascending:false});
+
+if(error){
+console.error("CHAT PREVIEWS:",error);
+return;
+}
+
+const latest={};
+(data||[]).forEach(m=>{
+if(!latest[m.conversation_id])latest[m.conversation_id]=m;
+});
+conversationsCache=conversationsCache.map(c=>({...c,lastMessage:latest[c.id]||null}));
+}
+
+function renderConversationList(){
+const search=$("chatSearch").value.trim().toLowerCase();
+const filtered=conversationsCache.filter(c=>
+String(c.customer_name||"Guest").toLowerCase().includes(search)
+);
+
+if(!filtered.length){
+$("conversationList").innerHTML='<div class="chat-empty">No conversations found yet.</div>';
+return;
+}
+
+$("conversationList").innerHTML=filtered.map(c=>{
+const last=c.lastMessage;
+const preview=last?last.message:"No messages yet";
+const date=last?.created_at||c.created_at;
+return `<div class="conversation-item ${activeConversationId===c.id?"selected":""}" data-conversation="${escapeHTML(c.id)}">
+<div class="conversation-name">${escapeHTML(c.customer_name||"Guest")}</div>
+<div class="conversation-preview">${escapeHTML(preview)}</div>
+<div class="conversation-date">${date?new Date(date).toLocaleString("id-ID"):""}</div>
+</div>`;
+}).join("");
+
+$("conversationList").querySelectorAll("[data-conversation]").forEach(item=>{
+item.addEventListener("click",()=>openConversation(item.dataset.conversation));
+});
+}
+
+$("chatSearch").addEventListener("input",renderConversationList);
+$("refreshChats").addEventListener("click",loadConversations);
+
+/* OPEN CONVERSATION */
+async function openConversation(id){
+activeConversationId=id;
+const conversation=conversationsCache.find(c=>c.id===id);
+$("activeChatName").textContent=conversation?.customer_name||"Customer";
+$("activeChatInfo").textContent="Conversation ID: "+id;
+$("chatReplyInput").disabled=false;
+$("sendReplyBtn").disabled=false;
+$("chatReplyInput").placeholder="Type your reply...";
+unreadConversationIds.delete(id);
+updateChatBadge();
+renderConversationList();
+await loadMessages(id);
+}
+
+async function loadMessages(id){
+$("chatMessages").innerHTML='<div class="chat-empty">Loading messages...</div>';
+
+const {data,error}=await db.from("live_chat_messages")
+.select("id,conversation_id,sender_role,message,created_at")
+.eq("conversation_id",id)
+.order("created_at",{ascending:true});
+
+if(error){
+console.error("CHAT MESSAGES:",error);
+$("chatMessages").innerHTML='<div class="chat-empty">Could not load messages: '+escapeHTML(error.message)+'</div>';
+$("chatStatus").textContent="Error loading messages.";
+return;
+}
+
+renderMessages(data||[]);
+}
+
+function renderMessages(messages){
+if(!messages.length){
+$("chatMessages").innerHTML='<div class="chat-empty">No messages in this conversation yet.</div>';
+return;
+}
+
+$("chatMessages").innerHTML=messages.map(m=>`
+<div class="message ${m.sender_role==="admin"?"admin":"customer"}">
+<div>${escapeHTML(m.message)}</div>
+<div class="message-time">${m.created_at?new Date(m.created_at).toLocaleString("id-ID"):""}</div>
+</div>`).join("");
+
+$("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+}
+
+/* ADMIN REPLY */
+$("chatReplyForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const message=$("chatReplyInput").value.trim();
+if(!activeConversationId){toast("Select a conversation first.",true);return;}
+if(!message)return;
+
+const button=$("sendReplyBtn");
+button.disabled=true;
+button.textContent="SENDING...";
+
+try{
+await checkAdminAccess();
+
+const {error}=await db.from("live_chat_messages").insert({
+conversation_id:activeConversationId,
+sender_role:"admin",
+message:message
+});
+
+if(error)throw error;
+
+$("chatReplyInput").value="";
+await loadMessages(activeConversationId);
+$("chatStatus").textContent="Reply sent.";
+}catch(error){
+console.error("CHAT REPLY ERROR:",error);
+toast("Could not send reply: "+error.message,true);
+$("chatStatus").textContent="Message failed to send.";
+}finally{
+button.disabled=false;
+button.textContent="SEND";
+}
+});
+
+/* REALTIME */
+function startChatRealtime(){
+stopChatRealtime();
+
+chatChannel=db.channel("admin-live-chat")
+.on("postgres_changes",{
+event:"INSERT",
+schema:"public",
+table:"live_chat_messages"
+},async payload=>{
+const message=payload.new;
+if(!message)return;
+
+if(message.sender_role==="customer"){
+unreadConversationIds.add(message.conversation_id);
+updateChatBadge();
+}
+
+await loadConversations();
+
+if(activeConversationId===message.conversation_id){
+await loadMessages(activeConversationId);
+if(message.sender_role==="customer"){
+$("chatStatus").textContent="New customer message received.";
+}else{
+$("chatStatus").textContent="Reply sent.";
+}
+}
+})
+.on("postgres_changes",{
+event:"INSERT",
+schema:"public",
+table:"live_chat_conversations"
+},async()=>{
+await loadConversations();
+})
+.subscribe(status=>{
+console.log("CHAT REALTIME:",status);
+if(status==="SUBSCRIBED"){
+$("chatStatus").textContent="Realtime connected.";
+}else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+$("chatStatus").textContent="Realtime connection issue. Use Refresh Chats.";
+}
+});
+}
+
+function stopChatRealtime(){
+if(chatChannel){
+db.removeChannel(chatChannel);
+chatChannel=null;
+}
+}
+
+function updateChatBadge(){
+const badge=$("chatBadge");
+if(unreadConversationIds.size){
+badge.textContent=unreadConversationIds.size;
+badge.classList.remove("hidden");
+}else{
+badge.classList.add("hidden");
+}
+}
 </script>
 </body>
 </html>
