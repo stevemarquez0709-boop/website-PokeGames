@@ -200,7 +200,7 @@ section{padding:35px 5%}
 <img class="brand-mark" src="pokegames-logo.jpeg" alt="PokeGames Logo">
 <div>
 <div class="brand-name">POKEGAMES</div>
-<span class="version">WEBSITE UPDATE 2.1</span>
+<span class="version">WEBSITE UPDATE 2.2</span>
 </div>
 </div>
 
@@ -217,7 +217,7 @@ section{padding:35px 5%}
 <div class="xmas-banner">🎄 10% X-MAS SALE 🎄
 <span>ENJOY 10% OFF YOUR TOTAL PURCHASE!</span>
 </div>
-<div class="update">✦ POKEGAMES UPDATE 2.1 ✦</div>
+<div class="update">✦ POKEGAMES UPDATE 2.2 ✦</div>
 
 <div class="hero" id="home">
 <h1>WELCOME TO POKEGAMES PLAY!</h1>
@@ -501,62 +501,84 @@ $("registerReview").classList.remove("show");
 $("registerEntry").style.display="block";
 }
 
+/* REGISTRATION: SAVE CUSTOMER NAME AND PHONE */
 async function confirmRegistration(){
 const button=$("confirmRegister");
 const errorBox=$("registerError");
 button.disabled=true;
 button.textContent="SAVING...";
 errorBox.textContent="";
+
 try{
-const {data:existing,error:checkError}=await db.from("customers").select("phone").eq("phone",pendingRegistration.phone).maybeSingle();
+const {data:existing,error:checkError}=await db
+.from("customers")
+.select("name,phone")
+.eq("phone",pendingRegistration.phone)
+.maybeSingle();
+
 if(checkError)throw checkError;
+
+let savedName=pendingRegistration.name;
+let savedPhone=pendingRegistration.phone;
+
 if(existing){
-localStorage.setItem("pg_registered_phone",pendingRegistration.phone);
+savedName=existing.name||pendingRegistration.name;
+savedPhone=existing.phone;
+}else{
+const {error:insertError}=await db.from("customers").insert([{
+name:savedName,
+phone:savedPhone
+}]);
+if(insertError)throw insertError;
+}
+
+localStorage.setItem("pg_registered_phone",savedPhone);
+localStorage.setItem("pg_registered_name",savedName);
 localStorage.removeItem("pg_registration_skipped");
-$("registerButton").style.display="none";
-closeRegister();
-notify("This phone number is already registered. Welcome back!");
-return;
-}
-const {error:insertError}=await db.from("customers").insert([{name:pendingRegistration.name,phone:pendingRegistration.phone}]);
-if(insertError){
-if(insertError.code==="23505"){
-localStorage.setItem("pg_registered_phone",pendingRegistration.phone);
-$("registerButton").style.display="none";
-closeRegister();
-notify("This phone number is already registered. Welcome back!");
-return;
-}
-throw insertError;
-}
-localStorage.setItem("pg_registered_phone",pendingRegistration.phone);
-localStorage.removeItem("pg_registration_skipped");
+
 $("registerButton").style.display="none";
 $("registerForm").reset();
 updateRegisterValidity();
 closeRegister();
+
+/* Update existing chat name if customer already opened chat */
+if(liveChatConversationId){
+const {error:updateError}=await db
+.from("live_chat_conversations")
+.update({customer_name:savedName})
+.eq("id",liveChatConversationId);
+
+if(updateError)console.error("Chat name update:",updateError);
+}
+
 notify("Registration successful! Welcome to PokeGames.");
+
 }catch(error){
 console.error("Registration error:",error);
-errorBox.textContent="Could not complete registration. Please try again. "+(error.message||"");
-notify("Registration failed. Please check your connection or Supabase settings.");
+errorBox.textContent="Could not complete registration. "+(error.message||"");
+notify("Registration failed. Please check Supabase settings.");
 }finally{
 button.disabled=false;
 button.textContent="CONFIRM & REGISTER";
 }
 }
+
 function skipRegistration(){
 localStorage.setItem("pg_registration_skipped","1");
 closeRegister();
 notify("You can register anytime using the REGISTER button.");
 }
+
 function updateRegisterButton(){
 const registered=!!localStorage.getItem("pg_registered_phone");
 $("registerButton").style.display=registered?"none":"inline-block";
 }
+
 function initializeRegistration(){
 updateRegisterButton();
-if(!localStorage.getItem("pg_registered_phone")&&!localStorage.getItem("pg_registration_skipped"))$("registerOverlay").classList.add("show");
+if(!localStorage.getItem("pg_registered_phone")&&!localStorage.getItem("pg_registration_skipped")){
+$("registerOverlay").classList.add("show");
+}
 }
 
 /* FILTER */
@@ -734,12 +756,40 @@ container.appendChild(item);
 container.scrollTop=container.scrollHeight;
 }
 
+/* GET REGISTERED CUSTOMER NAME */
+async function getRegisteredCustomerName(){
+let customerName="Guest";
+const registeredPhone=localStorage.getItem("pg_registered_phone");
+const savedName=localStorage.getItem("pg_registered_name");
+
+if(savedName)customerName=savedName;
+
+if(registeredPhone){
+const result=await db.from("customers")
+.select("name,phone")
+.eq("phone",registeredPhone)
+.maybeSingle();
+
+if(result.error)throw result.error;
+
+if(result.data){
+customerName=result.data.name||customerName;
+localStorage.setItem("pg_registered_name",customerName);
+localStorage.setItem("pg_registered_phone",result.data.phone);
+}
+}
+
+return customerName;
+}
+
+/* CONNECT LIVE CHAT WITH CUSTOMER NAME */
 async function initializeLiveChat(){
 if(liveChatReady)return true;
 if(liveChatInitPromise)return liveChatInitPromise;
 
 liveChatInitPromise=(async()=>{
 chatStatus("Connecting to PokeGames...");
+
 try{
 let {data:{session},error}=await db.auth.getSession();
 if(error)throw error;
@@ -750,9 +800,11 @@ if(result.error)throw result.error;
 session=result.data.session;
 }
 
-if(!session||!session.user)throw new Error("Customer session unavailable.");
+if(!session||!session.user)
+throw new Error("Customer session unavailable.");
 
 const customerId=session.user.id;
+const customerName=await getRegisteredCustomerName();
 const savedId=localStorage.getItem("pg_live_chat_conversation");
 
 if(savedId){
@@ -761,22 +813,36 @@ const result=await db.from("live_chat_conversations")
 .eq("id",savedId)
 .eq("customer_id",customerId)
 .maybeSingle();
+
 if(result.error)throw result.error;
 if(result.data)liveChatConversationId=result.data.id;
 }
 
 if(!liveChatConversationId){
 const result=await db.from("live_chat_conversations")
-.insert([{customer_id:customerId,customer_name:"Guest"}])
+.insert([{
+customer_id:customerId,
+customer_name:customerName
+}])
 .select("id")
 .single();
+
 if(result.error)throw result.error;
+
 liveChatConversationId=result.data.id;
 localStorage.setItem("pg_live_chat_conversation",liveChatConversationId);
+}else{
+const updateResult=await db.from("live_chat_conversations")
+.update({customer_name:customerName})
+.eq("id",liveChatConversationId)
+.eq("customer_id",customerId);
+
+if(updateResult.error)throw updateResult.error;
 }
 
 await loadLiveChatMessages();
 subscribeLiveChat();
+
 liveChatReady=true;
 chatStatus("Connected • PokeGames Customer Service");
 return true;
@@ -814,6 +880,7 @@ welcome.textContent="Hello! Welcome to PokeGames. How can we help you?";
 container.appendChild(welcome);
 return;
 }
+
 result.data.forEach(renderChatMessage);
 }
 
