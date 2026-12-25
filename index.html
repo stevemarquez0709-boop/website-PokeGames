@@ -1,913 +1,379 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PokeGames Play | Pokémon TCG Store</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- POKEGAMES PLAY - UPDATE 2.1 -->
+<!-- LIVE CHAT CUSTOMER WIDGET -->
+<!--
+Tambahkan kode berikut ke index.html versi 2.0 kamu.
+Letakkan CSS di dalam <style>, HTML sebelum </body>,
+dan JavaScript di dalam <script> yang sudah ada.
+-->
 
+<!-- 1. CSS LIVE CHAT: letakkan sebelum </style> -->
 <style>
-:root{--bg:#050b18;--panel:#0b1830;--blue:#16baff;--cyan:#69e8ff;--white:#f4f8ff}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 50% -10%,#123a68,#071326 50%,var(--bg));font-family:Arial;color:var(--white);overflow-x:hidden}
-button{cursor:pointer}
-header{position:sticky;top:0;z-index:20;background:#040b19f5;border-bottom:1px solid #1679b8;padding:12px 5%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-mark{width:55px;height:55px;object-fit:contain}
-.brand-name{font-weight:900;color:var(--cyan);font-size:19px}
-.version{font-size:10px;color:#dffaff}
-.menu-button,.cart-button{background:var(--panel);border:1px solid var(--blue);color:var(--cyan);border-radius:8px;padding:10px;font-weight:bold}
-.menu-button{font-size:23px}
-.register-button{background:linear-gradient(100deg,#087fc1,#20c6ed);border:0;color:#001321;border-radius:8px;padding:10px 13px;font-weight:900}
-.cart-count{background:#e83d55;border-radius:50%;padding:4px 8px;color:white}
-nav{display:none;position:absolute;top:100%;left:5%;background:var(--panel);border:1px solid var(--blue);border-radius:10px;padding:10px;min-width:180px;flex-direction:column}
-nav.show{display:flex}
-nav a{padding:13px;color:white;text-decoration:none;font-weight:bold}
-nav a:hover{color:var(--cyan);background:#123a68}
-.xmas-banner{text-align:center;padding:13px;background:linear-gradient(100deg,#8b111d,#d49a24,#8b111d);font-weight:bold;letter-spacing:2px}
-.xmas-banner span{display:block;font-size:12px;margin-top:5px}
-.hero{text-align:center;padding:75px 20px;background:linear-gradient(120deg,#061329,#0c3152)}
-.hero h1{color:var(--cyan);font-size:clamp(30px,6vw,52px)}
-.hero p{color:#d1e3f8;line-height:1.7}
-.btn{display:inline-block;background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px}
-.update{text-align:center;background:#087fc1;padding:9px;font-weight:bold;letter-spacing:2px}
-section{padding:45px 7%;scroll-margin-top:90px}
-.heading{text-align:center;margin-bottom:25px}
-.heading h2,.customer h3{color:var(--cyan)}
-.collection-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
-.collection-top .heading{flex:1;margin:0}
-.filter-toggle{padding:11px 17px;background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321;border:0;border-radius:8px;font-weight:900}
-.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.category,.card{background:var(--panel);border:1px solid #17649a;border-radius:12px;padding:18px;text-align:center}
-.category{cursor:pointer}
-.category:hover{transform:translateY(-5px);box-shadow:0 0 18px #16baff55}
-.symbol{font-size:42px}
-.category h3,.card h3{color:var(--cyan)}
-.games-feature{padding:20px;margin-bottom:25px;border:2px solid #ffe18a;border-radius:15px;background:linear-gradient(110deg,#50320b,#b88625,#f5d879,#9b6919);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;color:#241500}
-.games-title{font-size:42px;font-weight:900;color:#fff5c4;letter-spacing:5px}
-.games-product{background:#fff6d8;border-radius:10px;padding:13px 18px;color:#3b2600;min-width:200px}
-.games-product h3{color:#80520a}
-.games-product button{padding:10px;background:#54320a;color:white;border:0;border-radius:7px}
-.card img{width:100%;height:210px;object-fit:contain;background:#071326;border-radius:8px}
-.card p{color:#c5d6ea}
-.stock{color:#65e6a5!important;font-weight:bold}
-.sold-out{color:#ff7777!important}
-.order{width:100%;padding:12px;background:#078bc7;color:white;border:0;border-radius:7px;font-weight:bold;margin-top:10px}
-.filter-overlay,.cart-overlay,.register-overlay{display:none;position:fixed;inset:0;z-index:110;background:#000d;padding:15px;overflow:auto}
-.filter-overlay.show,.cart-overlay.show,.register-overlay.show{display:flex;justify-content:center;align-items:center}
-.filter-page,.cart-box,.register-box{width:100%;max-width:650px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--blue);border-radius:15px;padding:20px}
-.filter-page{max-width:900px}
-.filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.filter-group label,.register-field label{display:block;margin-bottom:7px}
-.filter-group input,.filter-group select,.register-field input{width:100%;padding:13px;background:#071326;color:white;border:1px solid #17649a;border-radius:7px;font-size:16px}
-.filter-actions{display:flex;gap:10px;margin-top:18px}
-.filter-actions button,.register-submit{flex:1;padding:13px;border:0;border-radius:8px;font-weight:bold}
-.filter-btn{background:#34445b;color:white}
-.confirm-filter,.register-submit{background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321}
-.customer{background:var(--panel);border:1px solid #17649a;border-radius:13px;padding:20px;margin:auto;max-width:750px;text-align:center}
-.customer img{width:100%;max-height:400px;object-fit:contain}
-.customer p{line-height:1.8}
-footer{text-align:center;padding:25px;background:#030814;color:#9fb5cf}
-.cart-header,.register-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #17649a;padding-bottom:12px}
-.cart-header h2,.register-header h2{color:var(--cyan)}
-.cart-item{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #24415f}
-.cart-item img{width:70px;height:80px;object-fit:contain}
-.cart-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.qty-btn,.remove-btn,.close-cart,.register-close{background:#34445b;color:white;border:0;border-radius:5px;padding:8px}
-.cart-summary p{display:flex;justify-content:space-between}
-.cart-total{font-size:20px;font-weight:bold;color:var(--cyan)}
-.checkout-btn,.clear-cart{width:100%;padding:13px;border:0;border-radius:8px;margin-top:8px}
-.checkout-btn{background:linear-gradient(100deg,#087fc1,#20c6ed)}
-.checkout-btn:disabled{opacity:.5;cursor:not-allowed}
-.clear-cart{background:#34445b;color:white}
-
-/* CHRISTMAS REGISTRATION DECORATION */
-.register-overlay{background:radial-gradient(ellipse at center,#123b60ee 0%,#020817f5 72%);padding:22px;isolation:isolate}
-.register-stage{position:relative;width:min(1120px,100%);min-height:min(690px,92vh);display:flex;align-items:center;justify-content:center}
-.register-box{position:relative;z-index:2;width:min(470px,100%);max-height:88vh;overflow:auto;background:linear-gradient(155deg,#102b4b,#08162c 72%);border:1px solid #55dfff;border-radius:20px;padding:25px;box-shadow:0 0 35px #16baff38,0 20px 70px #0009}
-.register-box:before{content:"";position:absolute;inset:7px;border:1px solid #69e8ff30;border-radius:14px;pointer-events:none}
-.register-header{position:relative}
-.register-header h2{margin:0;font-size:21px}
-.register-intro{color:#d5e8fa;line-height:1.6;text-align:center;margin:17px 0}
-.register-field{margin:14px 0}
-.register-field input{outline:none}
-.register-field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #16baff22}
-.register-submit{width:100%;margin-top:10px;min-height:46px}
-.register-submit:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.5)}
-.register-secondary{width:100%;margin-top:9px;padding:12px;border:1px solid #4b7297;background:#132b47;color:#e7f5ff;border-radius:8px;font-weight:bold}
-.register-skip{display:block;text-align:center;margin:15px auto 0;background:none;border:0;color:#c5d9ed;text-decoration:underline;padding:8px}
-.register-note{font-size:12px;color:#b8cce2;line-height:1.6;text-align:center}
-.register-decor{position:absolute;z-index:1;top:50%;transform:translateY(-50%);width:240px;text-align:center;pointer-events:none;filter:drop-shadow(0 8px 18px #0009)}
-.register-decor.left{left:0}
-.register-decor.right{right:0}
-.decor-tree{font-size:clamp(100px,13vw,170px);line-height:1.2;display:block;animation:floaty 4s ease-in-out infinite}
-.decor-gift{font-size:clamp(70px,9vw,115px);display:block;animation:floaty 4.5s ease-in-out infinite}
-.decor-caption{color:#d9f8ff;font-weight:bold;letter-spacing:2px;text-shadow:0 2px 8px #000}
-.decor-star{position:absolute;color:#fff2a8;font-size:25px;animation:twinkle 2s ease-in-out infinite alternate}
-.decor-star.s1{top:10%;left:25%}
-.decor-star.s2{top:25%;right:20%;animation-delay:.7s}
-.decor-star.s3{bottom:15%;left:18%;animation-delay:1.2s}
-.register-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.register-snow span{position:absolute;top:-25px;color:#eafaff;animation:regSnow linear infinite;text-shadow:0 0 8px #8beaff}
-@keyframes regSnow{to{transform:translateY(110vh) translateX(35px)}}
-@keyframes floaty{50%{transform:translateY(-10px)}}
-@keyframes twinkle{to{opacity:.35;transform:scale(.7) rotate(25deg)}}
-.register-review{display:none}
-.register-review.show{display:block}
-.review-line{padding:12px;margin:10px 0;background:#07182e;border:1px solid #24577d;border-radius:8px;overflow-wrap:anywhere}
-.review-line strong{display:block;color:#8feaff;font-size:12px;margin-bottom:5px}
-.register-error{color:#ff9b9b;text-align:center;font-size:13px;line-height:1.5;min-height:18px;margin-top:10px}
-
-/* CHRISTMAS SOCIAL ICONS */
-.social-section{padding:55px 7%;text-align:center;background:radial-gradient(ellipse at center,#102d4b,#071326 75%);border-top:1px solid #17649a;border-bottom:1px solid #17649a;overflow:hidden}
-.social-icons{display:flex;justify-content:center;align-items:center;gap:38px;flex-wrap:wrap;max-width:600px;margin:auto}
-.social-icon{position:relative;width:92px;height:92px;display:flex;align-items:center;justify-content:center;border-radius:25px;text-decoration:none;transition:transform .3s,box-shadow .3s;animation:socialFloat 3s ease-in-out infinite;box-shadow:0 0 22px #16baff55}
-.social-icon:nth-child(2){animation-delay:.5s}
-.social-icon:nth-child(3){animation-delay:1s}
-.social-icon svg{width:48px;height:48px;fill:white;position:relative;z-index:2}
-.social-icon.whatsapp{background:linear-gradient(145deg,#36e878,#079b4b)}
-.social-icon.instagram{background:linear-gradient(45deg,#ffd776,#ff7b35,#e13086,#833ab4)}
-.social-icon.tiktok{background:linear-gradient(145deg,#252525,#050505);border:1px solid #45eaff}
-.social-icon:hover{transform:translateY(-10px) scale(1.12);box-shadow:0 0 30px #69e8ff}
-.social-santa{position:absolute;top:-25px;right:-10px;font-size:30px;z-index:4;animation:santaWiggle 2s ease-in-out infinite;filter:drop-shadow(0 3px 4px #000)}
-.social-sparkle{position:absolute;color:#fff3a5;font-size:18px;animation:socialTwinkle 1.5s infinite alternate;pointer-events:none}
-.social-sparkle.one{top:-15px;left:-12px}
-.social-sparkle.two{bottom:-12px;right:-12px;animation-delay:.7s}
-@keyframes socialFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes santaWiggle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
-@keyframes socialTwinkle{from{opacity:.3;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
-
-#toast{position:fixed;top:90px;right:18px;z-index:200;background:#0b1830;border:1px solid var(--cyan);border-radius:9px;padding:14px;opacity:0;pointer-events:none;transition:.3s;max-width:90%}
-#toast.show{opacity:1}
-#snowContainer{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
-.snowflake{position:absolute;top:-20px;color:white;animation:snowfall linear infinite}
-@keyframes snowfall{to{transform:translateY(110vh) translateX(40px)}}
-
-/* LIVE CHAT */
-.chat-launcher{
-position:fixed;right:22px;bottom:22px;z-index:250;
-border:1px solid #69e8ff;background:linear-gradient(110deg,#087fc1,#20c6ed);
-color:#001321;border-radius:50px;padding:15px 20px;font-size:15px;
-font-weight:900;box-shadow:0 5px 25px #0008;
+#liveChatButton{
+  position:fixed;right:22px;bottom:22px;z-index:300;
+  border:0;border-radius:50px;padding:15px 20px;
+  color:#001321;font-weight:900;font-size:15px;
+  background:linear-gradient(100deg,#16baff,#69e8ff);
+  box-shadow:0 5px 25px #16baff66;
 }
-.chat-panel{
-display:none;position:fixed;right:22px;bottom:88px;z-index:251;
-width:min(370px,calc(100vw - 28px));height:min(520px,calc(100vh - 120px));
-background:#08172c;border:1px solid #16baff;border-radius:15px;
-box-shadow:0 10px 40px #000b;overflow:hidden;flex-direction:column;
+#liveChatPanel{
+  display:none;position:fixed;right:20px;bottom:85px;
+  z-index:301;width:min(370px,calc(100vw - 30px));
+  height:500px;max-height:75vh;background:#0b1830;
+  border:1px solid #16baff;border-radius:15px;
+  overflow:hidden;box-shadow:0 10px 40px #000b;
 }
-.chat-panel.open{display:flex}
-.chat-top{
-background:linear-gradient(100deg,#07558a,#087fc1);
-padding:15px;display:flex;align-items:center;justify-content:space-between;
+#liveChatPanel.show{display:flex;flex-direction:column}
+.live-head{
+  background:#071326;padding:15px;display:flex;
+  justify-content:space-between;align-items:center;
+  border-bottom:1px solid #17649a;
 }
-.chat-top h3{margin:0;color:white;font-size:17px}
-.chat-top p{margin:5px 0 0;font-size:12px;color:#d5f5ff}
-.chat-close{background:#12304d;color:white;border:0;border-radius:6px;padding:8px 11px}
-.chat-messages{
-flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:10px;
-background:radial-gradient(circle at top,#102c49,#071326);
+.live-head strong{color:#69e8ff}
+.live-head button{
+  background:#34445b;color:white;border:0;
+  border-radius:6px;padding:7px 10px;
 }
-.chat-welcome{font-size:13px;color:#b8d5ec;text-align:center;padding:10px}
-.chat-message{max-width:85%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
-.chat-message.customer{align-self:flex-end;background:#087fc1;color:white;border-bottom-right-radius:3px}
-.chat-message.admin{align-self:flex-start;background:#183653;color:#f2f8ff;border-bottom-left-radius:3px}
-.chat-time{display:block;font-size:10px;opacity:.7;margin-top:5px}
-.chat-compose{padding:11px;background:#0b1830;border-top:1px solid #17649a}
-.chat-compose form{display:flex;gap:8px}
-.chat-compose textarea{
-flex:1;min-width:0;resize:none;height:43px;max-height:90px;
-padding:11px;background:#071326;color:white;border:1px solid #17649a;
-border-radius:8px;font:14px Arial;outline:none;
+#liveChatMessages{
+  flex:1;overflow-y:auto;padding:13px;
+  display:flex;flex-direction:column;gap:10px;
 }
-.chat-compose textarea:focus{border-color:#69e8ff}
-.chat-send{
-background:linear-gradient(100deg,#087fc1,#20c6ed);color:#001321;
-border:0;border-radius:8px;padding:0 15px;font-weight:900;
+.live-message{
+  max-width:85%;padding:10px 12px;border-radius:12px;
+  line-height:1.45;overflow-wrap:anywhere;font-size:14px;
 }
-.chat-send:disabled{opacity:.5;cursor:not-allowed}
-.chat-status{font-size:11px;color:#9ebbd5;text-align:center;margin-top:7px;min-height:14px}
-
-@media(max-width:760px){
-.register-stage{min-height:92vh}
-.register-decor{width:90px;opacity:.65}
-.register-decor.left{left:-8px}
-.register-decor.right{right:-8px}
-.decor-tree{font-size:75px}
-.decor-gift{font-size:58px}
-.decor-caption{font-size:9px;letter-spacing:1px}
-.register-box{padding:20px;max-width:440px}
+.live-message.customer{
+  align-self:flex-end;background:#087fc1;color:white;
+  border-bottom-right-radius:3px;
 }
-@media(max-width:600px){
-header{padding:10px 4%;gap:8px}
-.brand-mark{width:40px;height:40px}
-.brand-name{font-size:14px}
-.menu-button{font-size:20px}
-.cart-button,.register-button{font-size:11px;padding:8px}
-section{padding:35px 5%}
-.games-feature{text-align:center;justify-content:center}
-.games-title{width:100%;font-size:36px}
-.filter-grid{grid-template-columns:1fr}
-.filter-actions{flex-direction:column}
-.register-overlay{padding:8px}
-.register-decor{top:auto;bottom:7px;transform:none}
-.decor-tree{font-size:54px}
-.decor-gift{font-size:44px}
-.decor-caption{display:none}
-.register-box{max-height:94vh}
-.social-section{padding:45px 5%}
-.social-icons{gap:25px}
-.social-icon{width:75px;height:75px;border-radius:20px}
-.social-icon svg{width:39px;height:39px}
-.social-santa{font-size:25px;top:-22px}
-.chat-launcher{right:13px;bottom:13px;padding:13px 16px;font-size:13px}
-.chat-panel{right:8px;bottom:72px;width:calc(100vw - 16px);height:min(500px,calc(100vh - 95px))}
+.live-message.admin{
+  align-self:flex-start;background:#193553;color:white;
+  border-bottom-left-radius:3px;
+}
+.live-time{font-size:10px;opacity:.7;margin-top:5px}
+.live-chat-form{
+  display:flex;gap:7px;padding:11px;
+  border-top:1px solid #17649a;background:#071326;
+}
+#liveChatInput{
+  min-width:0;flex:1;padding:12px;border-radius:8px;
+  border:1px solid #17649a;background:#0b1830;
+  color:white;outline:none;
+}
+#liveChatSend{
+  padding:0 15px;border:0;border-radius:8px;
+  background:linear-gradient(100deg,#087fc1,#20c6ed);
+  color:#001321;font-weight:900;
+}
+#liveChatSend:disabled{opacity:.5}
+#liveChatStatus{
+  padding:7px 12px;font-size:11px;color:#a9c9df;
+  background:#071326;
 }
 </style>
-</head>
 
-<body>
-<div id="snowContainer"></div>
-<div id="toast"></div>
+<!-- 2. HTML LIVE CHAT: letakkan sebelum </body> -->
+<button id="liveChatButton" type="button" onclick="toggleLiveChat()">
+  💬 LIVE CHAT
+</button>
 
-<header>
-<button class="menu-button" onclick="toggleMenu()">☰</button>
-<div class="brand">
-<img class="brand-mark" src="pokegames-logo.jpeg" alt="PokeGames Logo">
-<div>
-<div class="brand-name">POKEGAMES</div>
-<span class="version">WEBSITE UPDATE 2.0</span>
-</div>
-</div>
-<nav id="mainMenu">
-<a href="index.html#home" onclick="closeMenu()">HOME</a>
-<a href="how-to-buy.html" onclick="closeMenu()">HOW TO BUY</a>
-<a href="index.html#contact" onclick="closeMenu()">CONTACT US</a>
-</nav>
-<button class="register-button" id="registerButton" onclick="openRegister()">👤 REGISTER</button>
-<button class="cart-button" onclick="openCart()">🛒 CART <span class="cart-count" id="cartCount">0</span></button>
-</header>
+<div id="liveChatPanel">
+  <div class="live-head">
+    <strong>💬 POKEGAMES LIVE CHAT</strong>
+    <button type="button" onclick="toggleLiveChat()">✕</button>
+  </div>
 
-<div class="xmas-banner">🎄 10% X-MAS SALE 🎄
-<span>ENJOY 10% OFF YOUR TOTAL PURCHASE!</span>
-</div>
-<div class="update">✦ POKEGAMES UPDATE 2.0 ✦</div>
+  <div id="liveChatStatus">Connecting to customer service...</div>
+  <div id="liveChatMessages">
+    <div class="live-message admin">
+      Hello! Welcome to PokeGames. How can we help you?
+    </div>
+  </div>
 
-<div class="hero" id="home">
-<h1>WELCOME TO POKEGAMES PLAY!</h1>
-<p>Your Destination for Pokémon Trading Card Collection.</p>
-<p>Collect Your Favorite Cards and Discover Something Special!</p>
-<a href="#shop" class="btn">EXPLORE COLLECTIONS</a>
+  <form class="live-chat-form" onsubmit="sendLiveChatMessage(event)">
+    <input
+      id="liveChatInput"
+      maxlength="500"
+      placeholder="Type your message..."
+      autocomplete="off"
+      required
+    >
+    <button id="liveChatSend" type="submit">SEND</button>
+  </form>
 </div>
 
-<section id="shop">
-<div class="collection-top">
-<div class="heading">
-<h2>OUR COLLECTIONS</h2>
-<p>Choose your favorite collection below.</p>
-</div>
-<button class="filter-toggle" onclick="openFilters()">☷ FILTER</button>
-</div>
-<div class="games-feature">
-<div class="games-title">✨ GAMES ✨</div>
-<div class="games-product" id="gamesProduct"><h3>Loading products...</h3></div>
-</div>
-<div class="categories">
-<div class="category" onclick="showProducts('single')"><div class="symbol">⚡</div><h3>SINGLE CARDS</h3><p>Explore individual Pokémon cards.</p></div>
-<div class="category" onclick="showProducts('special')"><div class="symbol">💎</div><h3>SPECIAL SET</h3><p>Discover exclusive collections.</p></div>
-<div class="category" onclick="showProducts('booster')"><div class="symbol">🎴</div><h3>BOOSTER PACK</h3><p>Open your next Pokémon adventure.</p></div>
-</div>
-</section>
-
-<section id="product-list" style="display:none">
-<div class="heading">
-<h2 id="product-title">SELECT YOUR COLLECTION</h2>
-<p id="product-subtitle">Click a category to explore products.</p>
-</div>
-<p id="resultCount"></p>
-<div class="products" id="products"></div>
-</section>
-
-<section id="contact" class="social-section">
-<div class="social-icons">
-<a class="social-icon whatsapp" href="https://wa.me/6287786198998" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-<span class="social-santa">🎅</span><span class="social-sparkle one">✦</span><span class="social-sparkle two">✧</span>
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.7-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-1-2.2-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.9 4.3 2.9 1.1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg>
-</a>
-<a class="social-icon instagram" href="https://www.instagram.com/pokegroub_play/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-<span class="social-santa">🎅</span><span class="social-sparkle one">✦</span><span class="social-sparkle two">✧</span>
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
-</a>
-<a class="social-icon tiktok" href="https://www.tiktok.com/@pokegroub_play" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-<span class="social-santa">🎅</span><span class="social-sparkle one">✦</span><span class="social-sparkle two">✧</span>
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.2c-1.3-.1-2.5-.8-3.2-1.9-.4-.6-.6-1.3-.7-2.1h-3.4v13.1c0 1.5-1.2 2.7-2.7 2.7s-2.7-1.2-2.7-2.7 1.2-2.7 2.7-2.7c.3 0 .6 0 .8.1V9.3c-.3 0-.5-.1-.8-.1-3.4 0-6.1 2.7-6.1 6.1s2.7 6.1 6.1 6.1 6.1-2.7 6.1-6.1V8.6c1.2.9 2.6 1.4 4.1 1.4V6.6c-.1 0-.2 0-.2 0Z"/></svg>
-</a>
-</div>
-</section>
-
-<footer>
-<strong>POKEGAMES PLAY</strong><br>
-🎄 Merry Christmas & Happy Collecting! 🎄<br>
-Pokémon Trading Card Store<br>
-© 2026 PokeGames Play. All Rights Reserved.
-</footer>
-
-<!-- FILTER PAGE -->
-<div class="filter-overlay" id="filterOverlay">
-<div class="filter-page">
-<div class="cart-header"><h2>🔎 FILTER PRODUCTS</h2><button class="close-cart" onclick="closeFilters()">✕</button></div>
-<div class="filter-grid">
-<div class="filter-group"><label>Search Product</label><input id="searchInput" type="search" placeholder="Search product..."></div>
-<div class="filter-group"><label>Sort By</label><select id="sortSelect"><option value="recommended">Recommended</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="newest">Newest Arrivals</option></select></div>
-<div class="filter-group"><label>Availability</label><select id="stockSelect"><option value="all">All Products</option><option value="in">In Stock</option><option value="out">Out of Stock</option></select></div>
-<div class="filter-group"><label>Minimum Price (IDR)</label><input id="minPrice" type="number" min="0" step="1000"></div>
-<div class="filter-group"><label>Maximum Price (IDR)</label><input id="maxPrice" type="number" min="0" step="1000"></div>
-</div>
-<div class="filter-actions"><button class="filter-btn" onclick="resetFilters()">RESET FILTERS</button><button class="confirm-filter" onclick="confirmFilters()">✓ CONFIRM FILTER</button></div>
-</div>
-</div>
-
-<!-- REGISTRATION -->
-<div class="register-overlay" id="registerOverlay">
-<div class="register-snow" id="registerSnow"></div>
-<div class="register-stage">
-<div class="register-decor left" aria-hidden="true"><span class="decor-star s1">✦</span><span class="decor-star s2">✧</span><span class="decor-tree">🎄</span><div class="decor-caption">MERRY CHRISTMAS</div><span class="decor-star s3">✦</span></div>
-<div class="register-box">
-<div class="register-header"><h2>🎁 POKEGAMES MEMBER</h2><button class="register-close" type="button" onclick="closeRegister()">✕</button></div>
-<div id="registerEntry">
-<p class="register-intro">Join the PokeGames community! Enter your details to become a member.</p>
-<form id="registerForm" onsubmit="showRegistrationReview(event)">
-<div class="register-field"><label for="registerName">Full Name</label><input id="registerName" required maxlength="80" autocomplete="name" placeholder="Enter your full name"></div>
-<div class="register-field"><label for="registerPhone">Phone Number</label><input id="registerPhone" type="tel" required maxlength="20" pattern="[0-9+() -]{8,20}" autocomplete="tel" placeholder="Example: 087786198998"></div>
-<button class="register-submit" id="registerNext" type="submit" disabled>CHECK AGAIN</button>
-</form>
-<button class="register-skip" type="button" onclick="skipRegistration()">Skip for now</button>
-<p class="register-note">Your name and phone number will be saved as PokeGames member information.</p>
-</div>
-<div class="register-review" id="registerReview">
-<p class="register-intro">Please check your information before submitting.</p>
-<div class="review-line"><strong>FULL NAME</strong><span id="reviewName"></span></div>
-<div class="review-line"><strong>PHONE NUMBER</strong><span id="reviewPhone"></span></div>
-<button class="register-submit" id="confirmRegister" type="button" onclick="confirmRegistration()">CONFIRM & REGISTER</button>
-<button class="register-secondary" type="button" onclick="editRegistration()">EDIT MY DETAILS</button>
-<p class="register-error" id="registerError" role="status"></p>
-</div>
-</div>
-<div class="register-decor right" aria-hidden="true"><span class="decor-star s1">✧</span><span class="decor-star s2">✦</span><span class="decor-gift">🎁</span><div class="decor-caption">SEASON OF GIVING</div><span class="decor-star s3">✧</span></div>
-</div>
-</div>
-
-<!-- SHOPPING CART -->
-<div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
-<div class="cart-box">
-<div class="cart-header"><h2>🛒 YOUR SHOPPING CART</h2><button class="close-cart" onclick="closeCart()">✕</button></div>
-<div id="cartItems"></div>
-<div class="cart-summary">
-<p><span>Total Items</span><strong id="cartTotalItems">0</strong></p>
-<p><span>Subtotal</span><strong id="cartSubtotal">Rp0</strong></p>
-<p><span>🎄 X-MAS DISCOUNT (10%)</span><strong id="cartDiscount">-Rp0</strong></p>
-<p class="cart-total"><span>TOTAL PAYMENT</span><span id="cartTotalPrice">Rp0</span></p>
-<button class="checkout-btn" id="checkoutButton" onclick="checkoutWhatsApp()" disabled>ORDER NOW VIA WHATSAPP</button>
-<button class="clear-cart" onclick="clearCart()">CLEAR CART</button>
-</div>
-</div>
-</div>
-
-<!-- CUSTOMER LIVE CHAT -->
-<button class="chat-launcher" id="chatLauncher" onclick="toggleLiveChat()">💬 LIVE CHAT</button>
-<div class="chat-panel" id="chatPanel">
-<div class="chat-top">
-<div><h3>💬 PokeGames Support</h3><p>Send us a message. Our admin will reply here.</p></div>
-<button class="chat-close" onclick="toggleLiveChat()">✕</button>
-</div>
-<div class="chat-messages" id="chatMessages">
-<div class="chat-welcome">Welcome to PokeGames! Send us a message to start chatting.</div>
-</div>
-<div class="chat-compose">
-<form id="chatForm" onsubmit="sendChatMessage(event)">
-<textarea id="chatInput" maxlength="1000" placeholder="Type your message..." required></textarea>
-<button class="chat-send" id="chatSend" type="submit">SEND</button>
-</form>
-<div class="chat-status" id="chatStatus">Connecting to support...</div>
-</div>
-</div>
+<!-- 3. JAVASCRIPT LIVE CHAT:
+     Masukkan fungsi ini di dalam <script> yang sudah ada,
+     sebelum pemanggilan initializeRegistration(); -->
 
 <script>
-const $ = id => document.getElementById(id);
+let liveChatConversationId = null;
+let liveChatChannel = null;
+let liveChatReady = false;
+let liveChatSending = false;
+let liveChatLastSent = [];
 
-const SUPABASE_URL = "https://fklfcnunlfovjakhofej.supabase.co";
-const SUPABASE_KEY = "sb_publishable_v-TGdvuh1aa1vUg6Ju32eA_ybeKpHSr";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function toggleLiveChat(){
+  const panel = document.getElementById("liveChatPanel");
+  panel.classList.toggle("show");
 
-function notify(m){
-$("toast").textContent="✦ "+m;
-$("toast").classList.add("show");
-setTimeout(()=>$("toast").classList.remove("show"),3500);
+  if(panel.classList.contains("show")){
+    initializeLiveChat();
+  }
 }
 
-function toggleMenu(){$("mainMenu").classList.toggle("show")}
-function closeMenu(){$("mainMenu").classList.remove("show")}
-
-let products={single:[],special:[],booster:[],games:[]};
-let currentCategory=null;
-let cart=[];
-let sortValue="recommended";
-let stockValue="all";
-let pendingRegistration={name:"",phone:""};
-
-function money(n){return "Rp"+Number(n||0).toLocaleString("id-ID")}
-
-function normalizeCategory(category){
-const c=String(category||"").toLowerCase().trim();
-if(c.includes("single"))return "single";
-if(c.includes("special"))return "special";
-if(c.includes("booster"))return "booster";
-if(c.includes("game"))return "games";
-return c;
+function setLiveChatStatus(message){
+  document.getElementById("liveChatStatus").textContent = message;
 }
 
-function productImage(image){
-if(!image)return "";
-if(image.startsWith("http://")||image.startsWith("https://"))return image;
-if(image.startsWith("images/"))return image;
-return "images/"+image;
+function censorLiveChatMessage(message){
+  const blockedWords = [
+    "anjing","bangsat","kontol","memek","ngentot",
+    "goblok","tolol","brengsek","bajingan",
+    "fuck","shit","bitch","asshole"
+  ];
+
+  let result = message;
+
+  blockedWords.forEach(word=>{
+    const pattern = new RegExp(
+      "\\b"+word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b",
+      "gi"
+    );
+    result = result.replace(pattern,"****");
+  });
+
+  return result;
 }
 
-/* LOAD PRODUCTS */
-async function loadProducts(){
-try{
-const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
-if(error)throw error;
-products={single:[],special:[],booster:[],games:[]};
-data.forEach(p=>{
-const category=normalizeCategory(p.category);
-if(!products[category])return;
-products[category].push({id:p.id,name:p.name,usd:p.usd||"",price:Number(p.price)||0,stock:Number(p.stock)||0,img:p.image||""});
-});
-renderGames();
-if(currentCategory)applyFilters();
-}catch(error){
-console.error("Supabase product error:",error);
-$("gamesProduct").innerHTML="<h3>Products could not be loaded</h3><p>Check Supabase permissions.</p>";
-notify("Product loading error: "+error.message);
-}
+function escapeLiveChatHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
 }
 
-/* GAMES */
-function renderGames(){
-const container=$("gamesProduct");
-const games=products.games;
-if(!games.length){container.innerHTML="<h3>🎁 GAMES</h3><p>No games products available.</p>";return}
-container.innerHTML=games.map((p,i)=>`
-<div style="margin-bottom:12px">
-<h3>🎁 ${p.name}</h3>
-<p>STOCK: ${p.stock>0?p.stock+"x":"SOLD OUT"}</p>
-${p.usd?`<p>USD ${p.usd}</p>`:""}
-<p>${money(p.price)}</p>
-${p.stock>0?`<button onclick="addToCart('games',${i})">🛒 ADD TO CART</button>`:`<p class="sold-out">SOLD OUT</p>`}
-</div>`).join("");
+function renderLiveChatMessage(message){
+  const container = document.getElementById("liveChatMessages");
+  const item = document.createElement("div");
+
+  item.className =
+    "live-message "+(message.sender_role==="admin"?"admin":"customer");
+
+  const content = document.createElement("div");
+  content.innerHTML = escapeLiveChatHTML(message.message).replace(/\n/g,"<br>");
+
+  const time = document.createElement("div");
+  time.className = "live-time";
+  time.textContent = new Date(message.created_at).toLocaleTimeString(
+    "id-ID",{hour:"2-digit",minute:"2-digit"}
+  );
+
+  item.appendChild(content);
+  item.appendChild(time);
+  container.appendChild(item);
+  container.scrollTop = container.scrollHeight;
 }
 
-/* MEMBER REGISTRATION */
-function openRegister(){
-if(localStorage.getItem("pg_registered_phone")){
-$("registerButton").style.display="none";
-return notify("You are already registered!");
-}
-$("registerOverlay").classList.add("show");
-showRegistrationEntry();
-}
-function closeRegister(){$("registerOverlay").classList.remove("show")}
-function showRegistrationEntry(){
-$("registerEntry").style.display="block";
-$("registerReview").classList.remove("show");
-$("registerError").textContent="";
-updateRegisterValidity();
-}
-function isValidPhone(phone){
-const digits=phone.replace(/\D/g,"");
-return /^[0-9+() -]{8,20}$/.test(phone)&&digits.length>=8&&digits.length<=15;
-}
-function updateRegisterValidity(){
-const name=$("registerName").value.trim();
-const phone=$("registerPhone").value.trim();
-$("registerNext").disabled=!(name.length>0&&isValidPhone(phone));
-}
-$("registerName").addEventListener("input",updateRegisterValidity);
-$("registerPhone").addEventListener("input",updateRegisterValidity);
+async function initializeLiveChat(){
+  if(liveChatReady) return;
 
-function showRegistrationReview(e){
-e.preventDefault();
-const name=$("registerName").value.trim();
-const phone=$("registerPhone").value.trim();
-if(!name||!isValidPhone(phone))return;
-pendingRegistration={name,phone};
-$("reviewName").textContent=name;
-$("reviewPhone").textContent=phone;
-$("registerEntry").style.display="none";
-$("registerReview").classList.add("show");
-$("registerError").textContent="";
-}
-function editRegistration(){
-$("registerReview").classList.remove("show");
-$("registerEntry").style.display="block";
-}
-async function confirmRegistration(){
-const button=$("confirmRegister");
-const errorBox=$("registerError");
-button.disabled=true;
-button.textContent="SAVING...";
-errorBox.textContent="";
-try{
-const {data:existing,error:checkError}=await db.from("customers").select("phone").eq("phone",pendingRegistration.phone).maybeSingle();
-if(checkError)throw checkError;
-if(existing){
-localStorage.setItem("pg_registered_phone",pendingRegistration.phone);
-localStorage.removeItem("pg_registration_skipped");
-$("registerButton").style.display="none";
-closeRegister();
-notify("This phone number is already registered. Welcome back!");
-return;
-}
-const {error:insertError}=await db.from("customers").insert([{name:pendingRegistration.name,phone:pendingRegistration.phone}]);
-if(insertError){
-if(insertError.code==="23505"){
-localStorage.setItem("pg_registered_phone",pendingRegistration.phone);
-$("registerButton").style.display="none";
-closeRegister();
-notify("This phone number is already registered. Welcome back!");
-return;
-}
-throw insertError;
-}
-localStorage.setItem("pg_registered_phone",pendingRegistration.phone);
-localStorage.removeItem("pg_registration_skipped");
-$("registerButton").style.display="none";
-$("registerForm").reset();
-updateRegisterValidity();
-closeRegister();
-notify("Registration successful! Welcome to PokeGames.");
-}catch(error){
-console.error("Registration error:",error);
-errorBox.textContent="Could not complete registration. Please try again. "+(error.message||"");
-notify("Registration failed. Please check your connection or Supabase settings.");
-}finally{
-button.disabled=false;
-button.textContent="CONFIRM & REGISTER";
-}
-}
-function skipRegistration(){
-localStorage.setItem("pg_registration_skipped","1");
-closeRegister();
-notify("You can register anytime using the REGISTER button.");
-}
-function updateRegisterButton(){
-const registered=!!localStorage.getItem("pg_registered_phone");
-$("registerButton").style.display=registered?"none":"inline-block";
-}
-function initializeRegistration(){
-updateRegisterButton();
-if(!localStorage.getItem("pg_registered_phone")&&!localStorage.getItem("pg_registration_skipped")){
-$("registerOverlay").classList.add("show");
-}
+  setLiveChatStatus("Connecting...");
+
+  try{
+    let {data:{session},error:sessionError} = await db.auth.getSession();
+
+    if(sessionError) throw sessionError;
+
+    if(!session){
+      const result = await db.auth.signInAnonymously();
+      if(result.error) throw result.error;
+      session = result.data.session;
+    }
+
+    if(!session || !session.user){
+      throw new Error("Customer session could not be created.");
+    }
+
+    const customerId = session.user.id;
+    const savedId = localStorage.getItem("pg_live_chat_conversation");
+
+    if(savedId){
+      const {data:existing,error} = await db
+        .from("live_chat_conversations")
+        .select("id")
+        .eq("id",savedId)
+        .eq("customer_id",customerId)
+        .maybeSingle();
+
+      if(error) throw error;
+
+      if(existing){
+        liveChatConversationId = existing.id;
+      }
+    }
+
+    if(!liveChatConversationId){
+      const {data:newConversation,error} = await db
+        .from("live_chat_conversations")
+        .insert([{
+          customer_id:customerId,
+          customer_name:"Guest"
+        }])
+        .select("id")
+        .single();
+
+      if(error) throw error;
+
+      liveChatConversationId = newConversation.id;
+      localStorage.setItem(
+        "pg_live_chat_conversation",
+        liveChatConversationId
+      );
+    }
+
+    await loadLiveChatMessages();
+    subscribeLiveChat();
+
+    liveChatReady = true;
+    setLiveChatStatus("Connected • PokeGames Customer Service");
+
+  }catch(error){
+    console.error("Live Chat connection error:",error);
+    setLiveChatStatus("Connection failed: "+error.message);
+  }
 }
 
-/* FILTER */
-function openFilters(){$("filterOverlay").classList.add("show")}
-function closeFilters(){$("filterOverlay").classList.remove("show")}
-function confirmFilters(){
-sortValue=$("sortSelect").value;
-stockValue=$("stockSelect").value;
-applyFilters();
-closeFilters();
-if(currentCategory)$("product-list").scrollIntoView({behavior:"smooth"});
-}
-function resetFilters(){
-$("searchInput").value="";
-$("minPrice").value="";
-$("maxPrice").value="";
-$("sortSelect").value="recommended";
-$("stockSelect").value="all";
-sortValue="recommended";
-stockValue="all";
-applyFilters();
-}
-function showProducts(c){
-currentCategory=c;
-$("product-list").style.display="block";
-$("product-title").textContent={single:"SINGLE CARDS",special:"SPECIAL SET",booster:"BOOSTER PACK",games:"GAMES"}[c]||c.toUpperCase();
-$("product-subtitle").textContent="Available Pokémon TCG Collection";
-applyFilters();
-$("product-list").scrollIntoView({behavior:"smooth"});
-}
-function applyFilters(){
-if(!currentCategory)return;
-const source=products[currentCategory]||[];
-const search=$("searchInput").value.toLowerCase().trim();
-const min=$("minPrice").value;
-const max=$("maxPrice").value;
-let list=source.map((p,i)=>({...p,index:i})).filter(p=>
-p.name.toLowerCase().includes(search)&&
-(stockValue==="all"||(stockValue==="in"&&p.stock>0)||(stockValue==="out"&&p.stock<=0))&&
-(min===""||p.price>=Number(min))&&(max===""||p.price<=Number(max))
-);
-if(sortValue==="low")list.sort((a,b)=>a.price-b.price);
-if(sortValue==="high")list.sort((a,b)=>b.price-a.price);
-if(sortValue==="newest")list.reverse();
-$("resultCount").textContent=`Showing ${list.length} of ${source.length} products`;
-$("products").innerHTML=list.length?list.map(p=>`
-<div class="card">
-${p.img?`<img src="${productImage(p.img)}" alt="${p.name}">`:""}
-<h3>${p.name}</h3>
-<p class="${p.stock>0?"stock":"sold-out"}">${p.stock>0?"IN STOCK: "+p.stock+"x":"SOLD OUT"}</p>
-${p.usd?`<div>USD ${p.usd}<br></div>`:""}
-<div>IDR ${money(p.price)}</div>
-${p.stock>0?`<button class="order" onclick="addToCart('${currentCategory}',${p.index})">🛒 ADD TO CART</button>`:`<p class="sold-out">SOLD OUT</p>`}
-</div>`).join(""):'<div class="empty">No products found.</div>';
+async function loadLiveChatMessages(){
+  const {data,error} = await db
+    .from("live_chat_messages")
+    .select("id,message,sender_role,created_at")
+    .eq("conversation_id",liveChatConversationId)
+    .order("created_at",{ascending:true});
+
+  if(error) throw error;
+
+  const container = document.getElementById("liveChatMessages");
+  container.innerHTML = "";
+
+  if(!data || data.length===0){
+    const welcome = document.createElement("div");
+    welcome.className = "live-message admin";
+    welcome.textContent =
+      "Hello! Welcome to PokeGames. How can we help you?";
+    container.appendChild(welcome);
+    return;
+  }
+
+  data.forEach(renderLiveChatMessage);
 }
 
-/* CART */
-function addToCart(c,i){
-const p=products[c][i];
-if(!p)return;
-const old=cart.find(x=>x.id===p.id);
-if((old?.quantity||0)>=p.stock)return notify("Maximum stock reached!");
-if(old)old.quantity++;
-else cart.push({...p,quantity:1});
-updateCart();
-notify(p.name+" added to cart!");
-}
-function updateCart(){
-const count=cart.reduce((s,x)=>s+x.quantity,0);
-const sub=cart.reduce((s,x)=>s+x.price*x.quantity,0);
-const off=Math.round(sub*.1);
-$("cartCount").textContent=count;
-$("cartTotalItems").textContent=count;
-$("cartSubtotal").textContent=money(sub);
-$("cartDiscount").textContent="-"+money(off);
-$("cartTotalPrice").textContent=money(sub-off);
-$("checkoutButton").disabled=!cart.length;
-$("cartItems").innerHTML=cart.length?cart.map((x,i)=>`
-<div class="cart-item">
-${x.img?`<img src="${productImage(x.img)}" alt="${x.name}">`:""}
-<div>
-<h3>${x.name}</h3><p>Unit Price: ${money(x.price)}</p><p>Subtotal: ${money(x.price*x.quantity)}</p>
-<div class="cart-controls">
-<button class="qty-btn" onclick="changeQuantity(${i},-1)">−</button>
-<span>${x.quantity}</span>
-<button class="qty-btn" onclick="changeQuantity(${i},1)">+</button>
-<button class="remove-btn" onclick="removeFromCart(${i})">REMOVE</button>
-</div></div></div>`).join(""):'<div class="cart-empty">🛒<h3>Your cart is empty</h3></div>';
-}
-function changeQuantity(i,n){
-const x=cart[i];if(!x)return;
-if(n>0&&x.quantity>=x.stock)return notify("Maximum stock reached!");
-x.quantity+=n;
-if(x.quantity<=0)cart.splice(i,1);
-updateCart();
-}
-function removeFromCart(i){cart.splice(i,1);updateCart()}
-function clearCart(){cart=[];updateCart();notify("Cart cleared")}
-function openCart(){$("cartOverlay").classList.add("show");updateCart()}
-function closeCart(){$("cartOverlay").classList.remove("show")}
-function checkoutWhatsApp(){
-if(!cart.length)return;
-const sub=cart.reduce((s,x)=>s+x.price*x.quantity,0);
-const off=Math.round(sub*.1);
-let msg="Hello PokeGames Play! I would like to place an order:\n\n";
-cart.forEach((x,i)=>{
-msg+=(i+1)+". "+x.name+"\nQuantity: "+x.quantity+"\nUnit Price: "+money(x.price)+"\nSubtotal: "+money(x.price*x.quantity)+"\n\n";
-});
-msg+="SUBTOTAL: "+money(sub)+"\nX-MAS DISCOUNT (10%): -"+money(off)+"\nFINAL PAYMENT: "+money(sub-off)+"\n\nPlease confirm my order. Thank you!";
-window.open("https://wa.me/6287786198998?text="+encodeURIComponent(msg),"_blank");
+function subscribeLiveChat(){
+  if(liveChatChannel){
+    db.removeChannel(liveChatChannel);
+  }
+
+  liveChatChannel = db
+    .channel("customer-live-chat-"+liveChatConversationId)
+    .on(
+      "postgres_changes",
+      {
+        event:"INSERT",
+        schema:"public",
+        table:"live_chat_messages",
+        filter:"conversation_id=eq."+liveChatConversationId
+      },
+      payload=>{
+        const message = payload.new;
+
+        // Hindari menampilkan ulang pesan yang baru dikirim sendiri.
+        if(message.sender_role==="admin"){
+          renderLiveChatMessage(message);
+        }
+      }
+    )
+    .subscribe(status=>{
+      if(status==="SUBSCRIBED"){
+        setLiveChatStatus("Connected • PokeGames Customer Service");
+      }
+    });
 }
 
-/* CUSTOMER LIVE CHAT */
-let chatConversationId=null;
-let chatUserId=null;
-let chatChannel=null;
-let chatReady=false;
-let lastChatSend=0;
+async function sendLiveChatMessage(event){
+  event.preventDefault();
 
-function escapeChatText(value){
-return String(value).replace(/[&<>"']/g,ch=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-})[ch]);
+  if(liveChatSending) return;
+
+  if(!liveChatReady || !liveChatConversationId){
+    setLiveChatStatus("Please wait. Chat is connecting...");
+    await initializeLiveChat();
+    if(!liveChatReady) return;
+  }
+
+  const input = document.getElementById("liveChatInput");
+  const button = document.getElementById("liveChatSend");
+
+  const original = input.value.trim();
+  if(!original) return;
+
+  // Deteksi link mencurigakan.
+  if(/https?:\/\/|www\./i.test(original)){
+    notify("Links are not allowed in Live Chat.");
+    return;
+  }
+
+  // Deteksi spam sederhana.
+  const now = Date.now();
+  liveChatLastSent = liveChatLastSent.filter(t=>now-t<10000);
+
+  if(liveChatLastSent.length>=4){
+    notify("Please wait before sending more messages.");
+    return;
+  }
+
+  const previous = localStorage.getItem("pg_last_chat_message");
+  if(previous===original){
+    notify("Please do not send the same message repeatedly.");
+    return;
+  }
+
+  const cleanMessage = censorLiveChatMessage(original);
+
+  liveChatSending = true;
+  button.disabled = true;
+  button.textContent = "...";
+
+  try{
+    const {data,error} = await db
+      .from("live_chat_messages")
+      .insert([{
+        conversation_id:liveChatConversationId,
+        sender_role:"customer",
+        message:cleanMessage
+      }])
+      .select("id,message,sender_role,created_at")
+      .single();
+
+    if(error) throw error;
+
+    renderLiveChatMessage(data);
+    input.value = "";
+
+    liveChatLastSent.push(now);
+    localStorage.setItem("pg_last_chat_message",original);
+
+  }catch(error){
+    console.error("Live Chat send error:",error);
+    notify("Message could not be sent: "+error.message);
+
+  }finally{
+    liveChatSending = false;
+    button.disabled = false;
+    button.textContent = "SEND";
+    input.focus();
+  }
 }
-
-function chatTime(value){
-return new Date(value).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
-}
-
-function addChatBubble(message){
-const welcome=$("chatMessages").querySelector(".chat-welcome");
-if(welcome)welcome.remove();
-
-const bubble=document.createElement("div");
-bubble.className="chat-message "+(message.sender_role==="admin"?"admin":"customer");
-bubble.innerHTML=escapeChatText(message.message).replace(/\n/g,"<br>")+
-'<span class="chat-time">'+chatTime(message.created_at)+'</span>';
-$("chatMessages").appendChild(bubble);
-$("chatMessages").scrollTop=$("chatMessages").scrollHeight;
-}
-
-async function prepareCustomerChat(){
-if(chatReady)return true;
-
-$("chatStatus").textContent="Connecting to support...";
-
-try{
-let {data:sessionData,error:sessionError}=await db.auth.getSession();
-if(sessionError)throw sessionError;
-
-if(!sessionData.session){
-const {data,error}=await db.auth.signInAnonymously();
-if(error)throw error;
-sessionData={session:data.session};
-}
-
-if(!sessionData.session){
-const {data,error}=await db.auth.getSession();
-if(error)throw error;
-sessionData=data;
-}
-
-if(!sessionData.session||!sessionData.session.user){
-throw new Error("Could not create a customer session. Please refresh and try again.");
-}
-
-chatUserId=sessionData.session.user.id;
-
-const savedId=localStorage.getItem("pg_live_chat_conversation");
-
-if(savedId){
-const {data:existing,error}=await db
-.from("live_chat_conversations")
-.select("id")
-.eq("id",savedId)
-.eq("customer_id",chatUserId)
-.maybeSingle();
-
-if(error)throw error;
-if(existing)chatConversationId=existing.id;
-}
-
-if(!chatConversationId){
-const {data:created,error}=await db
-.from("live_chat_conversations")
-.insert([{customer_id:chatUserId,customer_name:"Website Guest"}])
-.select("id")
-.single();
-
-if(error)throw error;
-
-chatConversationId=created.id;
-localStorage.setItem("pg_live_chat_conversation",chatConversationId);
-}
-
-await loadCustomerChatMessages();
-subscribeCustomerChat();
-
-chatReady=true;
-$("chatStatus").textContent="Connected. You can send a message.";
-return true;
-
-}catch(error){
-console.error("Live chat connection error:",error);
-$("chatStatus").textContent="Could not connect: "+error.message;
-return false;
-}
-}
-
-async function loadCustomerChatMessages(){
-const {data,error}=await db
-.from("live_chat_messages")
-.select("id,sender_role,message,created_at")
-.eq("conversation_id",chatConversationId)
-.order("created_at",{ascending:true});
-
-if(error)throw error;
-
-$("chatMessages").innerHTML="";
-
-if(!data||!data.length){
-$("chatMessages").innerHTML='<div class="chat-welcome">Welcome to PokeGames! Send us a message to start chatting.</div>';
-return;
-}
-
-data.forEach(addChatBubble);
-}
-
-function subscribeCustomerChat(){
-if(chatChannel)db.removeChannel(chatChannel);
-
-chatChannel=db.channel("customer-live-chat-"+chatConversationId)
-.on("postgres_changes",{
-event:"INSERT",
-schema:"public",
-table:"live_chat_messages",
-filter:"conversation_id=eq."+chatConversationId
-},payload=>{
-const message=payload.new;
-if(message&&message.sender_role==="admin"){
-addChatBubble(message);
-}
-})
-.subscribe(status=>{
-if(status==="SUBSCRIBED"){
-$("chatStatus").textContent="Connected. Our admin can reply here.";
-}
-});
-}
-
-async function toggleLiveChat(){
-$("chatPanel").classList.toggle("open");
-
-if($("chatPanel").classList.contains("open")){
-const ready=await prepareCustomerChat();
-if(ready)$("chatInput").focus();
-}
-}
-
-async function sendChatMessage(event){
-event.preventDefault();
-
-const input=$("chatInput");
-const button=$("chatSend");
-const message=input.value.trim();
-
-if(!message)return;
-
-if(message.length>1000){
-$("chatStatus").textContent="Message is too long. Maximum 1000 characters.";
-return;
-}
-
-if(Date.now()-lastChatSend<2500){
-$("chatStatus").textContent="Please wait a moment before sending another message.";
-return;
-}
-
-button.disabled=true;
-$("chatStatus").textContent="Sending message...";
-
-try{
-const ready=await prepareCustomerChat();
-if(!ready)throw new Error("Chat is not connected yet.");
-
-const {data,error}=await db
-.from("live_chat_messages")
-.insert([{
-conversation_id:chatConversationId,
-sender_role:"customer",
-message:message
-}])
-.select("id,sender_role,message,created_at")
-.single();
-
-if(error)throw error;
-
-lastChatSend=Date.now();
-input.value="";
-addChatBubble(data);
-$("chatStatus").textContent="Message sent. Waiting for admin reply.";
-
-}catch(error){
-console.error("Live chat send error:",error);
-$("chatStatus").textContent="Message could not be sent: "+error.message;
-notify("Live chat message failed to send.");
-}finally{
-button.disabled=false;
-}
-}
-
-/* CHRISTMAS SNOW */
-for(let i=0;i<30;i++){
-const s=document.createElement("span");
-s.className="snowflake";
-s.textContent="❄";
-s.style.left=Math.random()*100+"%";
-s.style.fontSize=8+Math.random()*10+"px";
-s.style.animationDuration=6+Math.random()*8+"s";
-s.style.animationDelay=Math.random()*8+"s";
-$("snowContainer").appendChild(s);
-}
-
-for(let i=0;i<22;i++){
-const s=document.createElement("span");
-s.textContent=i%3===0?"✦":"❄";
-s.style.left=Math.random()*100+"%";
-s.style.fontSize=9+Math.random()*12+"px";
-s.style.animationDuration=7+Math.random()*9+"s";
-s.style.animationDelay=Math.random()*8+"s";
-$("registerSnow").appendChild(s);
-}
-
-updateCart();
-initializeRegistration();
-loadProducts();
 </script>
-</body>
-</html>
