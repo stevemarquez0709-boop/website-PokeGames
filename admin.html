@@ -18,10 +18,7 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetic
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-#loginScreen{
-min-height:100vh;display:flex;justify-content:center;align-items:center;
-padding:20px;background:radial-gradient(circle at 20% 20%,#10365b 0,transparent 35%),radial-gradient(circle at 80% 80%,#06354c 0,transparent 35%),var(--bg)
-}
+#loginScreen{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;background:radial-gradient(circle at 20% 20%,#10365b 0,transparent 35%),radial-gradient(circle at 80% 80%,#06354c 0,transparent 35%),var(--bg)}
 .login-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:30px;box-shadow:0 20px 70px #0008}
 .logo{color:var(--cyan);font-size:27px;font-weight:900;letter-spacing:3px;text-align:center}
 .subtitle{color:var(--muted);text-align:center;font-size:13px;margin:8px 0 25px}
@@ -81,8 +78,6 @@ td{color:#e4efff}
 .toast{position:fixed;bottom:22px;right:22px;z-index:20;background:#123653;border:1px solid var(--blue);color:white;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px #0008;max-width:calc(100% - 44px);overflow-wrap:anywhere}
 .toast.error{border-color:var(--red);background:#48202e}
 .loading{color:var(--muted);padding:20px;text-align:center}
-
-/* LIVE CHAT */
 .chat-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:15px;height:650px;max-height:calc(100vh - 190px);min-height:420px}
 .chat-list-panel,.chat-room{background:var(--panel);border:1px solid var(--border);border-radius:15px;overflow:hidden;min-width:0}
 .chat-list-header{padding:17px;border-bottom:1px solid var(--border)}
@@ -198,10 +193,7 @@ td{color:#e4efff}
 <form id="productForm">
 <input type="hidden" id="productId">
 <div class="form-grid">
-<div class="field">
-<label>Product Name</label>
-<input id="productName" required placeholder="Product name">
-</div>
+<div class="field"><label>Product Name</label><input id="productName" required placeholder="Product name"></div>
 <div class="field">
 <label>Category</label>
 <select id="productCategory" required>
@@ -219,14 +211,8 @@ td{color:#e4efff}
 <button type="button" class="step-btn" id="priceUp">+ Rp1K</button>
 </div>
 </div>
-<div class="field">
-<label>USD Price (optional)</label>
-<input id="productUsd" type="number" min="0" step="0.01" placeholder="Example: 5.50">
-</div>
-<div class="field">
-<label>Stock</label>
-<input id="productStock" type="number" min="0" required placeholder="Stock quantity">
-</div>
+<div class="field"><label>USD Price (optional)</label><input id="productUsd" type="number" min="0" step="0.01" placeholder="Example: 5.50"></div>
+<div class="field"><label>Stock</label><input id="productStock" type="number" min="0" required placeholder="Stock quantity"></div>
 <div class="field">
 <label>Product Image</label>
 <div class="image-picker">
@@ -288,18 +274,14 @@ td{color:#e4efff}
 <div><h1>Live Chat</h1><div class="page-desc">Reply to customer messages directly from your admin panel.</div></div>
 <button class="secondary-btn" id="refreshChats">Refresh Chats</button>
 </div>
-
 <div class="chat-layout">
 <div class="chat-list-panel">
 <div class="chat-list-header">
 <h2>Conversations</h2>
 <input id="chatSearch" class="chat-search" placeholder="Search customer...">
 </div>
-<div class="conversation-list" id="conversationList">
-<div class="chat-empty">Loading conversations...</div>
+<div class="conversation-list" id="conversationList"><div class="chat-empty">Loading conversations...</div></div>
 </div>
-</div>
-
 <div class="chat-room">
 <div class="chat-room-header">
 <div>
@@ -308,12 +290,11 @@ td{color:#e4efff}
 </div>
 <span class="online-dot" title="Realtime enabled"></span>
 </div>
-<div class="chat-messages" id="chatMessages">
-<div class="chat-empty">Choose a customer on the left to open the conversation.</div>
-</div>
+<div class="chat-messages" id="chatMessages"><div class="chat-empty">Choose a customer on the left to open the conversation.</div></div>
 <div class="chat-status" id="chatStatus">Live chat is ready.</div>
 <form class="chat-compose" id="chatReplyForm">
-<textarea id="chatReplyInput" placeholder="Select a conversation first..." disabled maxlength="2000"></textarea><label class="secondary-btn" style="display:flex;align-items:center;cursor:pointer">📷<input id="adminChatPhoto" type="file" accept="image/*" style="display:none"></label>
+<textarea id="chatReplyInput" placeholder="Select a conversation first..." disabled maxlength="2000"></textarea>
+<label class="secondary-btn" style="display:flex;align-items:center;cursor:pointer">📷<input id="adminChatPhoto" type="file" accept="image/*" style="display:none"></label>
 <button class="primary-btn" id="sendReplyBtn" type="submit" disabled>SEND</button>
 </form>
 </div>
@@ -327,12 +308,14 @@ td{color:#e4efff}
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const SUPABASE_URL="https://fklfcnunlfovjakhofej.supabase.co";
+"use strict";
+
+const SUPABASE_URL="https://fklfcnunlfovjakhofej.supabase.co";
 const SUPABASE_KEY="sb_publishable_v-TGdvuh1aa1vUg6Ju32eA_ybeKpHSr";
 const STORAGE_BUCKET="product-images";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
-auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
 });
 
 let currentUser=null;
@@ -347,294 +330,504 @@ let unreadConversationIds=new Set();
 const $=id=>document.getElementById(id);
 
 function toast(message,error=false){
-const el=$("toast");
-el.textContent=message;
-el.classList.toggle("error",error);
-el.classList.remove("hidden");
-clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>el.classList.add("hidden"),5000);
+  const el=$("toast");
+  el.textContent=message;
+  el.classList.toggle("error",error);
+  el.classList.remove("hidden");
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>el.classList.add("hidden"),5000);
 }
 
 function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[char]);
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
 }
 
 function rupiah(value){
-return "Rp "+Number(value||0).toLocaleString("id-ID");
+  return "Rp "+Number(value||0).toLocaleString("id-ID");
 }
 
 function showPage(page){
-document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
-document.querySelectorAll(".nav-btn").forEach(el=>el.classList.remove("active"));
-$("page-"+page).classList.add("active");
-document.querySelector('[data-page="'+page+'"]').classList.add("active");
+  document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(el=>el.classList.remove("active"));
 
-if(page==="products")loadProducts();
-if(page==="customers")loadCustomers();
-if(page==="orders")loadOrders();
-if(page==="livechat")loadConversations();
+  const target=$("page-"+page);
+  const nav=document.querySelector('[data-page="'+page+'"]');
+  if(!target||!nav)return;
+
+  target.classList.add("active");
+  nav.classList.add("active");
+
+  if(page==="products")loadProducts();
+  if(page==="customers")loadCustomers();
+  if(page==="orders")loadOrders();
+  if(page==="livechat")loadConversations();
 }
 
 document.querySelectorAll(".nav-btn").forEach(btn=>{
-btn.addEventListener("click",()=>showPage(btn.dataset.page));
+  btn.addEventListener("click",()=>showPage(btn.dataset.page));
 });
 
 /* ADMIN ACCESS */
 async function checkAdminAccess(){
-const {data:sessionData,error:sessionError}=await db.auth.getSession();
-if(sessionError)throw new Error("Session error: "+sessionError.message);
-if(!sessionData.session)throw new Error("Your login session has expired. Please log in again.");
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
 
-const user=sessionData.session.user;
-currentUser=user;
+  if(sessionError)throw new Error("Session error: "+sessionError.message);
+  if(!sessionData.session)throw new Error("Your login session has expired. Please log in again.");
 
-const {data:isAdmin,error:adminError}=await db.rpc("is_current_user_admin");
-if(adminError)throw new Error("Admin verification failed: "+adminError.message);
-if(isAdmin!==true)throw new Error("Your account is not recognized as an admin.");
-return user;
+  currentUser=sessionData.session.user;
+
+  const {data:isAdmin,error:adminError}=await db.rpc("is_current_user_admin");
+
+  if(adminError)throw new Error("Admin verification failed: "+adminError.message);
+  if(isAdmin!==true)throw new Error("Your account is not recognized as an admin.");
+
+  return currentUser;
 }
 
 /* LOGIN */
 $("loginForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const btn=$("loginBtn");
-btn.disabled=true;
-btn.textContent="SIGNING IN...";
-$("loginMessage").textContent="Checking account...";
+  e.preventDefault();
 
-try{
-const {data,error}=await db.auth.signInWithPassword({
-email:$("loginEmail").value.trim(),
-password:$("loginPassword").value
+  const btn=$("loginBtn");
+  btn.disabled=true;
+  btn.textContent="SIGNING IN...";
+  $("loginMessage").textContent="Checking account...";
+
+  try{
+    const {data,error}=await db.auth.signInWithPassword({
+      email:$("loginEmail").value.trim(),
+      password:$("loginPassword").value
+    });
+
+    if(error)throw error;
+
+    currentUser=data.user;
+    await checkAdminAccess();
+
+    $("loginScreen").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("loginMessage").textContent="";
+    toast("Admin login successful!");
+
+    await loadDashboard();
+    await loadProducts();
+    startChatRealtime();
+
+  }catch(error){
+    console.error("LOGIN ERROR:",error);
+    $("loginMessage").textContent=error.message||"Login failed.";
+    await db.auth.signOut();
+    currentUser=null;
+    $("app").classList.add("hidden");
+    $("loginScreen").classList.remove("hidden");
+
+  }finally{
+    btn.disabled=false;
+    btn.textContent="LOGIN";
+  }
 });
-if(error)throw error;
 
-currentUser=data.user;
-await checkAdminAccess();
-
-$("loginScreen").classList.add("hidden");
-$("app").classList.remove("hidden");
-$("loginMessage").textContent="";
-toast("Admin login successful!");
-
-await loadDashboard();
-await loadProducts();
-startChatRealtime();
-}catch(error){
-console.error("LOGIN ERROR:",error);
-$("loginMessage").textContent=error.message||"Login failed.";
-await db.auth.signOut();
-currentUser=null;
-$("app").classList.add("hidden");
-$("loginScreen").classList.remove("hidden");
-}finally{
-btn.disabled=false;
-btn.textContent="LOGIN";
-}
-});
-
+/* CHECK EXISTING SESSION */
 async function verifyExistingSession(){
-const {data,error}=await db.auth.getSession();
-if(error||!data.session)return;
-currentUser=data.session.user;
+  try{
+    const {data,error}=await db.auth.getSession();
+    if(error)throw error;
+    if(!data.session)return;
 
-try{
-await checkAdminAccess();
-$("loginScreen").classList.add("hidden");
-$("app").classList.remove("hidden");
-await loadDashboard();
-await loadProducts();
-startChatRealtime();
-}catch(error){
-console.error("SESSION CHECK:",error);
-toast(error.message,true);
-await db.auth.signOut();
-currentUser=null;
-}
+    currentUser=data.session.user;
+    await checkAdminAccess();
+
+    $("loginScreen").classList.add("hidden");
+    $("app").classList.remove("hidden");
+
+    await loadDashboard();
+    await loadProducts();
+    startChatRealtime();
+
+  }catch(error){
+    console.error("SESSION CHECK:",error);
+    await db.auth.signOut();
+    currentUser=null;
+  }
 }
 
+/* LOGOUT */
 $("logoutBtn").addEventListener("click",async()=>{
-stopChatRealtime();
-await db.auth.signOut();
-currentUser=null;
-activeConversationId=null;
-$("app").classList.add("hidden");
-$("loginScreen").classList.remove("hidden");
-$("loginPassword").value="";
-$("loginMessage").textContent="";
-toast("Logged out.");
-});
+  stopChatRealtime();
+  await db.auth.signOut();
+  currentUser=null;
+  activeConversationId=null;
 
-verifyExistingSession();
+  $("app").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+  $("loginPassword").value="";
+  $("loginMessage").textContent="";
+
+  toast("Logged out.");
+});
 
 /* DASHBOARD */
 async function loadDashboard(){
-try{
-const [p,c,o]=await Promise.all([
-db.from("products").select("id,stock"),
-db.from("customers").select("id",{count:"exact",head:true}),
-db.from("transactions").select("id",{count:"exact",head:true})
-]);
-if(p.error)throw p.error;
-if(c.error)console.error("CUSTOMERS COUNT:",c.error);
-if(o.error)console.error("ORDERS COUNT:",o.error);
+  try{
+    const [p,c,o]=await Promise.all([
+      db.from("products").select("id,stock"),
+      db.from("customers").select("id",{count:"exact",head:true}),
+      db.from("transactions").select("id",{count:"exact",head:true})
+    ]);
 
-$("statProducts").textContent=p.data?.length??0;
-$("statStock").textContent=(p.data||[]).reduce((sum,item)=>sum+Number(item.stock||0),0);
-$("statCustomers").textContent=c.count??0;
-$("statOrders").textContent=o.count??0;
-}catch(error){
-console.error("DASHBOARD:",error);
-toast("Dashboard: "+error.message,true);
-}
-}
+    if(p.error)throw p.error;
+    if(c.error)console.error("CUSTOMERS COUNT:",c.error);
+    if(o.error)console.error("ORDERS COUNT:",o.error);
 
-/* IMAGE PICKER */
-$("productImageFile").addEventListener("change",()=>{
-const file=$("productImageFile").files[0];
-if(!file)return;
-const allowed=["image/jpeg","image/png","image/webp"];
+    $("statProducts").textContent=p.data?.length??0;
+    $("statStock").textContent=(p.data||[]).reduce((sum,item)=>sum+Number(item.stock||0),0);
+    $("statCustomers").textContent=c.count??0;
+    $("statOrders").textContent=o.count??0;
 
-if(!allowed.includes(file.type)){
-toast("Please choose a JPG, PNG, or WEBP image.",true);
-$("productImageFile").value="";
-selectedImageFile=null;
-return;
+  }catch(error){
+    console.error("DASHBOARD:",error);
+    toast("Dashboard: "+error.message,true);
+  }
 }
-if(file.size>5*1024*1024){
-toast("Image must be smaller than 5 MB.",true);
-$("productImageFile").value="";
-selectedImageFile=null;
-return;
-}
-
-selectedImageFile=file;
-const preview=$("imagePreview");
-if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);
-const objectUrl=URL.createObjectURL(file);
-preview.dataset.objectUrl=objectUrl;
-preview.src=objectUrl;
-preview.classList.remove("hidden");
-});
 
 /* PRICE BUTTONS */
 $("priceUp").addEventListener("click",()=>{
-$("productPrice").value=Number($("productPrice").value||0)+1000;
+  $("productPrice").value=Number($("productPrice").value||0)+1000;
 });
+
 $("priceDown").addEventListener("click",()=>{
-$("productPrice").value=Math.max(0,Number($("productPrice").value||0)-1000);
+  $("productPrice").value=Math.max(0,Number($("productPrice").value||0)-1000);
+});
+
+/* IMAGE PICKER */
+$("productImageFile").addEventListener("change",()=>{
+  const file=$("productImageFile").files[0];
+  if(!file)return;
+
+  const allowed=["image/jpeg","image/png","image/webp"];
+
+  if(!allowed.includes(file.type)){
+    toast("Please choose a JPG, PNG, or WEBP image.",true);
+    $("productImageFile").value="";
+    selectedImageFile=null;
+    return;
+  }
+
+  if(file.size>5*1024*1024){
+    toast("Image must be smaller than 5 MB.",true);
+    $("productImageFile").value="";
+    selectedImageFile=null;
+    return;
+  }
+
+  selectedImageFile=file;
+
+  const preview=$("imagePreview");
+  if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);
+
+  const objectUrl=URL.createObjectURL(file);
+  preview.dataset.objectUrl=objectUrl;
+  preview.src=objectUrl;
+  preview.classList.remove("hidden");
 });
 
 /* IMAGE UPLOAD */
 async function uploadProductImage(file){
-const extension=file.name.split(".").pop().toLowerCase();
-const filePath="products/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+extension;
-const {error}=await db.storage.from(STORAGE_BUCKET).upload(filePath,file,{
-cacheControl:"3600",upsert:false,contentType:file.type
-});
-if(error)throw new Error("Image upload failed: "+error.message);
-const {data}=db.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
-if(!data?.publicUrl)throw new Error("Could not get public image URL.");
-return data.publicUrl;
+  const extension=file.name.split(".").pop().toLowerCase();
+  const filePath="products/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+extension;
+
+  const {error}=await db.storage.from(STORAGE_BUCKET).upload(filePath,file,{
+    cacheControl:"3600",
+    upsert:false,
+    contentType:file.type
+  });
+
+  if(error)throw new Error("Image upload failed: "+error.message);
+
+  const {data}=db.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+
+  if(!data?.publicUrl)throw new Error("Could not get public image URL.");
+  return data.publicUrl;
 }
+
+/* RESET PRODUCT FORM */
+function resetProductForm(){
+  $("productForm").reset();
+  $("productId").value="";
+  $("productFormTitle").textContent="Add New Product";
+  $("saveProductBtn").textContent="SAVE PRODUCT";
+  $("cancelEditBtn").classList.add("hidden");
+
+  const preview=$("imagePreview");
+  if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);
+
+  preview.dataset.objectUrl="";
+  preview.classList.add("hidden");
+  preview.removeAttribute("src");
+
+  $("productImageFile").value="";
+  selectedImageFile=null;
+  existingImageUrl="";
+}
+
+$("cancelEditBtn").addEventListener("click",resetProductForm);
 
 /* SAVE PRODUCT */
 $("productForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const saveBtn=$("saveProductBtn");
-saveBtn.disabled=true;
-saveBtn.textContent="CHECKING ADMIN...";
+  e.preventDefault();
 
-try{
-await checkAdminAccess();
-const id=$("productId").value;
-let imageUrl=existingImageUrl;
+  const saveBtn=$("saveProductBtn");
+  saveBtn.disabled=true;
+  saveBtn.textContent="CHECKING ADMIN...";
 
-if(selectedImageFile){
-saveBtn.textContent="UPLOADING IMAGE...";
-imageUrl=await uploadProductImage(selectedImageFile);
-}
+  try{
+    await checkAdminAccess();
 
-const product={
-name:$("productName").value.trim(),
-category:$("productCategory").value,
-price:Number($("productPrice").value),
-stock:Number($("productStock").value),
-image:imageUrl||null,
-usd:$("productUsd").value===""?null:Number($("productUsd").value)
-};
+    const id=$("productId").value;
+    let imageUrl=existingImageUrl;
 
-if(!product.name)throw new Error("Product name is required.");
-if(!Number.isFinite(product.price)||product.price<0)throw new Error("Please enter a valid price.");
-if(!Number.isFinite(product.stock)||product.stock<0)throw new Error("Please enter valid stock.");
+    if(selectedImageFile){
+      saveBtn.textContent="UPLOADING IMAGE...";
+      imageUrl=await uploadProductImage(selectedImageFile);
+    }
 
-saveBtn.textContent="SAVING PRODUCT...";
-let result;
-if(id)result=await db.from("products").update(product).eq("id",id);
-else result=await db.from("products").insert(product);
+    const product={
+      name:$("productName").value.trim(),
+      category:$("productCategory").value,
+      price:Number($("productPrice").value),
+      stock:Number($("productStock").value),
+      image:imageUrl||null,
+      usd:$("productUsd").value===""?null:Number($("productUsd").value)
+    };
 
-if(result.error)throw new Error("Database rejected the product: "+result.error.message);
+    if(!product.name)throw new Error("Product name is required.");
+    if(!Number.isFinite(product.price)||product.price<0)throw new Error("Please enter a valid price.");
+    if(!Number.isFinite(product.stock)||product.stock<0)throw new Error("Please enter valid stock.");
 
-toast(id?"Product updated successfully!":"Product added successfully!");
-resetProductForm();
-await loadProducts();
-await loadDashboard();
-}catch(error){
-console.error("SAVE PRODUCT ERROR:",error);
-toast(error.message||"Could not save product.",true);
-}finally{
-saveBtn.disabled=false;
-saveBtn.textContent=$("productId").value?"UPDATE PRODUCT":"SAVE PRODUCT";
-}
+    saveBtn.textContent="SAVING PRODUCT...";
+
+    let result;
+    if(id){
+      result=await db.from("products").update(product).eq("id",id);
+    }else{
+      result=await db.from("products").insert(product);
+    }
+
+    if(result.error)throw new Error("Database rejected the product: "+result.error.message);
+
+    toast(id?"Product updated successfully!":"Product added successfully!");
+    resetProductForm();
+
+    await loadProducts();
+    await loadDashboard();
+
+  }catch(error){
+    console.error("SAVE PRODUCT ERROR:",error);
+    toast(error.message||"Could not save product.",true);
+
+  }finally{
+    saveBtn.disabled=false;
+    saveBtn.textContent=$("productId").value?"UPDATE PRODUCT":"SAVE PRODUCT";
+  }
 });
-
-/* RESET FORM */
-function resetProductForm(){
-$("productForm").reset();
-$("productId").value="";
-$("productFormTitle").textContent="Add New Product";
-$("saveProductBtn").textContent="SAVE PRODUCT";
-$("cancelEditBtn").classList.add("hidden");
-const preview=$("imagePreview");
-if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);
-preview.dataset.objectUrl="";
-preview.classList.add("hidden");
-preview.removeAttribute("src");
-$("productImageFile").value="";
-selectedImageFile=null;
-existingImageUrl="";
-}
-$("cancelEditBtn").addEventListener("click",resetProductForm);
 
 /* LOAD PRODUCTS */
 async function loadProducts(){
-$("productTable").innerHTML='<tr><td colspan="6" class="loading">Loading products...</td></tr>';
-const {data,error}=await db.from("products").select("*").order("id",{ascending:false});
+  $("productTable").innerHTML='<tr><td colspan="6" class="loading">Loading products...</td></tr>';
 
-if(error){
-$("productTable").innerHTML='<tr><td colspan="6" class="empty">Could not load products: '+escapeHTML(error.message)+'</td></tr>';
-return;
+  const {data,error}=await db
+    .from("products")
+    .select("*")
+    .order("id",{ascending:false});
+
+  if(error){
+    $("productTable").innerHTML='<tr><td colspan="6" class="empty">Could not load products: '+escapeHTML(error.message)+'</td></tr>';
+    return;
+  }
+
+  productsCache=data||[];
+
+  if(!productsCache.length){
+    $("productTable").innerHTML='<tr><td colspan="6" class="empty">No products yet.</td></tr>';
+    return;
+  }
+
+  $("productTable").innerHTML=productsCache.map(p=>{
+    const image=p.image
+      ?'<img class="product-thumb" src="'+escapeHTML(p.image)+'" alt="">'
+      :'<span class="page-desc">No image</span>';
+
+    return `
+      <tr>
+        <td>${image}</td>
+        <td>${escapeHTML(p.name)}</td>
+        <td>${escapeHTML(p.category)}</td>
+        <td>${rupiah(p.price)}</td>
+        <td>${Number(p.stock||0)}</td>
+        <td>
+          <div class="action-row">
+            <button class="small-btn" data-edit="${escapeHTML(p.id)}">EDIT</button>
+            <button class="danger-btn" data-delete="${escapeHTML(p.id)}">DELETE</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  $("productTable").querySelectorAll("[data-edit]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const p=productsCache.find(item=>String(item.id)===btn.dataset.edit);
+      if(!p)return;
+
+      $("productId").value=p.id;
+      $("productName").value=p.name||"";
+      $("productCategory").value=p.category||"single";
+      $("productPrice").value=p.price||0;
+      $("productUsd").value=p.usd??"";
+      $("productStock").value=p.stock??0;
+
+      existingImageUrl=p.image||"";
+      selectedImageFile=null;
+
+      $("productFormTitle").textContent="Edit Product";
+      $("saveProductBtn").textContent="UPDATE PRODUCT";
+      $("cancelEditBtn").classList.remove("hidden");
+
+      const preview=$("imagePreview");
+
+      if(existingImageUrl){
+        preview.src=existingImageUrl;
+        preview.classList.remove("hidden");
+      }else{
+        preview.classList.add("hidden");
+      }
+
+      $("productForm").scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  $("productTable").querySelectorAll("[data-delete]").forEach(btn=>{
+    btn.addEventListener("click",async()=>{
+      if(!confirm("Delete this product?"))return;
+
+      try{
+        await checkAdminAccess();
+
+        const {error}=await db
+          .from("products")
+          .delete()
+          .eq("id",btn.dataset.delete);
+
+        if(error)throw error;
+
+        toast("Product deleted successfully!");
+        await loadProducts();
+        await loadDashboard();
+
+      }catch(error){
+        toast("Delete failed: "+error.message,true);
+      }
+    });
+  });
 }
-productsCache=data||[];
 
-if(!productsCache.length){
-$("productTable").innerHTML='<tr><td colspan="6" class="empty">No products yet.</td></tr>';
-return;
+/* LOAD CUSTOMERS */
+async function loadCustomers(){
+  $("customerTable").innerHTML='<tr><td colspan="3" class="loading">Loading customers...</td></tr>';
+
+  const {data,error}=await db
+    .from("customers")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    $("customerTable").innerHTML='<tr><td colspan="3" class="empty">Could not load customers: '+escapeHTML(error.message)+'</td></tr>';
+    return;
+  }
+
+  if(!data||!data.length){
+    $("customerTable").innerHTML='<tr><td colspan="3" class="empty">No customers registered yet.</td></tr>';
+    return;
+  }
+
+  $("customerTable").innerHTML=data.map(c=>`
+    <tr>
+      <td>${escapeHTML(c.name||"Guest")}</td>
+      <td>${escapeHTML(c.phone||"-")}</td>
+      <td>${c.created_at?new Date(c.created_at).toLocaleString("id-ID"):"-"}</td>
+    </tr>
+  `).join("");
 }
 
-$("productTable").innerHTML=productsCache.map(p=>{
-const image=p.image
-?'<img class="product-thumb" src="'+escapeHTML(p.image)+'" alt="" onerror="this.style.display=\\'none\\'">'
-:'<span class="page-desc">No image</span>';
+$("refreshCustomers").addEventListener("click",loadCustomers);
 
-return `DIL0`;
-}).join("");
-  /* LIVE CHAT: LOAD CONVERSATIONS */
+/* LOAD TRANSACTIONS */
+async function loadOrders(){
+  $("orderTable").innerHTML='<tr><td colspan="7" class="loading">Loading transactions...</td></tr>';
+
+  const {data,error}=await db
+    .from("transactions")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    $("orderTable").innerHTML='<tr><td colspan="7" class="empty">Could not load transactions: '+escapeHTML(error.message)+'</td></tr>';
+    return;
+  }
+
+  if(!data||!data.length){
+    $("orderTable").innerHTML='<tr><td colspan="7" class="empty">No transactions yet.</td></tr>';
+    return;
+  }
+
+  $("orderTable").innerHTML=data.map(o=>{
+    const items=Array.isArray(o.items)
+      ?o.items.map(i=>escapeHTML(i.name||"Product")+" x"+Number(i.quantity||1)).join("<br>")
+      :"";
+
+    return `
+      <tr>
+        <td>${escapeHTML(o.order_number||o.id)}</td>
+        <td>${escapeHTML(o.customer_name||"Guest")}<br><small>${escapeHTML(o.customer_phone||"")}</small></td>
+        <td>${items||"-"}</td>
+        <td>${rupiah(o.total_price)}</td>
+        <td>${escapeHTML(o.payment_status||"Waiting")}</td>
+        <td>${escapeHTML(o.order_status||"Processing")}</td>
+        <td><button class="small-btn" data-done="${escapeHTML(o.id)}">MARK AS DONE</button></td>
+      </tr>
+    `;
+  }).join("");
+
+  $("orderTable").querySelectorAll("[data-done]").forEach(btn=>{
+    btn.addEventListener("click",async()=>{
+      try{
+        await checkAdminAccess();
+
+        const {error}=await db
+          .from("transactions")
+          .update({order_status:"Done"})
+          .eq("id",btn.dataset.done);
+
+        if(error)throw error;
+
+        toast("Order marked as done!");
+        await loadOrders();
+        await loadDashboard();
+
+      }catch(error){
+        toast("Could not update order: "+error.message,true);
+      }
+    });
+  });
+}
+
+$("refreshOrders").addEventListener("click",loadOrders);
+
+/* LIVE CHAT: LOAD CONVERSATIONS */
 async function loadConversations(){
-  $("conversationList").innerHTML =
-    '<div class="chat-empty">Loading conversations...</div>';
+  $("conversationList").innerHTML='<div class="chat-empty">Loading conversations...</div>';
 
   const {data,error}=await db
     .from("live_chat_conversations")
@@ -643,8 +836,7 @@ async function loadConversations(){
 
   if(error){
     console.error(error);
-    $("conversationList").innerHTML =
-      '<div class="chat-empty">Could not load chats: '+escapeHTML(error.message)+'</div>';
+    $("conversationList").innerHTML='<div class="chat-empty">Could not load chats: '+escapeHTML(error.message)+'</div>';
     return;
   }
 
@@ -672,9 +864,7 @@ async function updateConversationPreviews(){
   const latest={};
 
   (data||[]).forEach(m=>{
-    if(!latest[m.conversation_id]){
-      latest[m.conversation_id]=m;
-    }
+    if(!latest[m.conversation_id])latest[m.conversation_id]=m;
   });
 
   conversationsCache=conversationsCache.map(c=>({
@@ -691,8 +881,7 @@ function renderConversationList(){
   );
 
   if(!filtered.length){
-    $("conversationList").innerHTML =
-      '<div class="chat-empty">No conversations found yet.</div>';
+    $("conversationList").innerHTML='<div class="chat-empty">No conversations found yet.</div>';
     return;
   }
 
@@ -700,41 +889,27 @@ function renderConversationList(){
     const last=c.lastMessage;
 
     const preview=last
-      ?(String(last.message||"").startsWith("[[IMAGE]]")
-        ?"📷 Photo"
-        :last.message)
+      ?(String(last.message||"").startsWith("[[IMAGE]]")?"📷 Photo":last.message)
       :"No messages yet";
 
     const date=last?.created_at||c.created_at;
 
     return `
-      <div class="conversation-item ${activeConversationId===c.id?"selected":""}"
-           data-conversation="${escapeHTML(c.id)}">
-        <div class="conversation-name">
-          ${escapeHTML(c.customer_name||"Guest")}
-        </div>
-        <div class="conversation-preview">
-          ${escapeHTML(preview)}
-        </div>
-        <div class="conversation-date">
-          ${date?new Date(date).toLocaleString("id-ID"):""}
-        </div>
+      <div class="conversation-item ${activeConversationId===c.id?"selected":""}" data-conversation="${escapeHTML(c.id)}">
+        <div class="conversation-name">${escapeHTML(c.customer_name||"Guest")}</div>
+        <div class="conversation-preview">${escapeHTML(preview)}</div>
+        <div class="conversation-date">${date?new Date(date).toLocaleString("id-ID"):""}</div>
       </div>
     `;
   }).join("");
 
-  $("conversationList")
-    .querySelectorAll("[data-conversation]")
-    .forEach(item=>{
-      item.addEventListener("click",()=>{
-        openConversation(item.dataset.conversation);
-      });
-    });
+  $("conversationList").querySelectorAll("[data-conversation]").forEach(item=>{
+    item.addEventListener("click",()=>openConversation(item.dataset.conversation));
+  });
 }
 
 $("chatSearch").addEventListener("input",renderConversationList);
 $("refreshChats").addEventListener("click",loadConversations);
-
 
 /* OPEN CONVERSATION */
 async function openConversation(id){
@@ -742,9 +917,7 @@ async function openConversation(id){
 
   const conversation=conversationsCache.find(c=>c.id===id);
 
-  $("activeChatName").textContent=
-    conversation?.customer_name||"Customer";
-
+  $("activeChatName").textContent=conversation?.customer_name||"Customer";
   $("activeChatInfo").textContent="Conversation ID: "+id;
 
   $("chatReplyInput").disabled=false;
@@ -758,11 +931,9 @@ async function openConversation(id){
   await loadMessages(id);
 }
 
-
 /* LOAD MESSAGES */
 async function loadMessages(id){
-  $("chatMessages").innerHTML =
-    '<div class="chat-empty">Loading messages...</div>';
+  $("chatMessages").innerHTML='<div class="chat-empty">Loading messages...</div>';
 
   const {data,error}=await db
     .from("live_chat_messages")
@@ -772,8 +943,7 @@ async function loadMessages(id){
 
   if(error){
     console.error(error);
-    $("chatMessages").innerHTML =
-      '<div class="chat-empty">Could not load messages: '+escapeHTML(error.message)+'</div>';
+    $("chatMessages").innerHTML='<div class="chat-empty">Could not load messages: '+escapeHTML(error.message)+'</div>';
     $("chatStatus").textContent="Error loading messages.";
     return;
   }
@@ -781,59 +951,46 @@ async function loadMessages(id){
   renderMessages(data||[]);
 }
 
-
 /* DISPLAY TEXT AND PHOTOS */
 function renderMessages(messages){
   if(!messages.length){
-    $("chatMessages").innerHTML =
-      '<div class="chat-empty">No messages in this conversation yet.</div>';
+    $("chatMessages").innerHTML='<div class="chat-empty">No messages in this conversation yet.</div>';
     return;
   }
 
   $("chatMessages").innerHTML=messages.map(m=>`
-    <div class="message ${m.sender_role==="admin"?"admin":"customer"}"
-         data-message-id="${escapeHTML(m.id)}">
+    <div class="message ${m.sender_role==="admin"?"admin":"customer"}" data-message-id="${escapeHTML(m.id)}">
       <div class="admin-message-content">
-        ${String(m.message||"").startsWith("[[IMAGE]]")
-          ?"Loading image..."
-          :escapeHTML(m.message)}
+        ${String(m.message||"").startsWith("[[IMAGE]]")?"Loading image...":escapeHTML(m.message)}
       </div>
-      <div class="message-time">
-        ${m.created_at?new Date(m.created_at).toLocaleString("id-ID"):""}
-      </div>
+      <div class="message-time">${m.created_at?new Date(m.created_at).toLocaleString("id-ID"):""}</div>
     </div>
   `).join("");
 
-  messages
-    .filter(m=>String(m.message||"").startsWith("[[IMAGE]]"))
-    .forEach(async m=>{
-      const path=String(m.message).slice(9);
+  messages.filter(m=>String(m.message||"").startsWith("[[IMAGE]]")).forEach(async m=>{
+    const path=String(m.message).slice(9);
 
-      const {data,error}=await db
-        .storage
-        .from("live-chat-images")
-        .createSignedUrl(path,3600);
+    const {data,error}=await db.storage
+      .from("live-chat-images")
+      .createSignedUrl(path,3600);
 
-      if(error||!data?.signedUrl)return;
+    if(error||!data?.signedUrl)return;
 
-      const target=$("chatMessages").querySelector(
-        '[data-message-id="'+CSS.escape(String(m.id))+'"] .admin-message-content'
-      );
+    const target=$("chatMessages").querySelector(
+      '[data-message-id="'+CSS.escape(String(m.id))+'"] .admin-message-content'
+    );
 
-      if(!target)return;
+    if(!target)return;
 
-      const img=document.createElement("img");
-      img.src=data.signedUrl;
-      img.alt="Chat attachment";
-      img.style.cssText=
-        "display:block;max-width:240px;max-height:240px;border-radius:9px;object-fit:contain";
-
-      target.replaceChildren(img);
-    });
+    const img=document.createElement("img");
+    img.src=data.signedUrl;
+    img.alt="Chat attachment";
+    img.style.cssText="display:block;max-width:240px;max-height:240px;border-radius:9px;object-fit:contain";
+    target.replaceChildren(img);
+  });
 
   $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
 }
-
 
 /* ADMIN SEND TEXT OR PHOTO */
 $("chatReplyForm").addEventListener("submit",async e=>{
@@ -862,40 +1019,30 @@ $("chatReplyForm").addEventListener("submit",async e=>{
     await checkAdminAccess();
 
     if(message){
-      const {error}=await db
-        .from("live_chat_messages")
-        .insert({
-          conversation_id:activeConversationId,
-          sender_role:"admin",
-          message:message
-        });
+      const {error}=await db.from("live_chat_messages").insert({
+        conversation_id:activeConversationId,
+        sender_role:"admin",
+        message:message
+      });
 
       if(error)throw error;
     }
 
     if(photo){
-      const path=
-        activeConversationId+"/"+
-        Date.now()+"-"+
-        photo.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const path=activeConversationId+"/"+Date.now()+"-"+photo.name.replace(/[^a-zA-Z0-9._-]/g,"_");
 
-      const upload=await db
-        .storage
-        .from("live-chat-images")
-        .upload(path,photo,{
-          upsert:false,
-          contentType:photo.type
-        });
+      const upload=await db.storage.from("live-chat-images").upload(path,photo,{
+        upsert:false,
+        contentType:photo.type
+      });
 
       if(upload.error)throw upload.error;
 
-      const {error}=await db
-        .from("live_chat_messages")
-        .insert({
-          conversation_id:activeConversationId,
-          sender_role:"admin",
-          message:"[[IMAGE]]"+path
-        });
+      const {error}=await db.from("live_chat_messages").insert({
+        conversation_id:activeConversationId,
+        sender_role:"admin",
+        message:"[[IMAGE]]"+path
+      });
 
       if(error)throw error;
     }
@@ -912,19 +1059,18 @@ $("chatReplyForm").addEventListener("submit",async e=>{
     console.error("CHAT REPLY ERROR:",error);
     toast("Could not send reply: "+error.message,true);
     $("chatStatus").textContent="Message failed to send.";
+
   }finally{
     button.disabled=false;
     button.textContent="SEND";
   }
 });
 
-
 /* REALTIME CHAT */
 function startChatRealtime(){
   stopChatRealtime();
 
   chatChannel=db.channel("admin-live-chat")
-
     .on("postgres_changes",{
       event:"INSERT",
       schema:"public",
@@ -948,7 +1094,6 @@ function startChatRealtime(){
             :"Reply sent.";
       }
     })
-
     .on("postgres_changes",{
       event:"INSERT",
       schema:"public",
@@ -956,17 +1101,13 @@ function startChatRealtime(){
     },async()=>{
       await loadConversations();
     })
-
     .subscribe(status=>{
       console.log("CHAT REALTIME:",status);
 
-      if(status==="SUBSCRIBED"){
-        $("chatStatus").textContent="Realtime connected.";
-      }
+      if(status==="SUBSCRIBED")$("chatStatus").textContent="Realtime connected.";
 
       if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
-        $("chatStatus").textContent=
-          "Realtime connection issue. Use Refresh Chats.";
+        $("chatStatus").textContent="Realtime connection issue. Use Refresh Chats.";
       }
     });
 }
@@ -988,6 +1129,9 @@ function updateChatBadge(){
     badge.classList.add("hidden");
   }
 }
+
+/* START */
+verifyExistingSession();
 
 </script>
 </body>
